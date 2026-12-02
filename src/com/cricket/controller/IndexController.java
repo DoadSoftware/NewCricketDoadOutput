@@ -57,7 +57,6 @@ import com.cricket.model.FieldersData;
 import com.cricket.model.Fixture;
 import com.cricket.model.Ground;
 import com.cricket.model.HeadToHead;
-import com.cricket.model.HeadToHeadPlayer;
 import com.cricket.model.InfobarStats;
 import com.cricket.model.Match;
 import com.cricket.model.MatchAllData;
@@ -710,7 +709,7 @@ public class IndexController
 
 	    switch (session_configuration.getBroadcaster()) {
 	        case Constants.T20_MUMBAI: case Constants.NPL: case Constants.APL: case Constants.VIDARBHA: case Constants.ODISHA:
-	        case Constants.MPL: case Constants.LEGENDS:
+	        case Constants.MPL: case Constants.LEGENDS: case Constants.ISPL_S4:
 	            this_caption.this_infobarGfx.speed(CricketFunctions.processPrintWriter(session_configuration).get(0),session_match,session_configuration, 
 	            		session_MasterCricketDirectory);
 	            break;
@@ -785,6 +784,13 @@ public class IndexController
 							break;
 						}
 						break;
+					case Constants.ISPL_S4:
+						if(this_animation.infobar.isInfobar_on_screen()) {
+							this_caption.whichSide = 2;
+						} else {
+							this_caption.whichSide = 1;
+						}
+						break;
 					default:
 						this_caption.whichSide = 2;
 						break;
@@ -800,6 +806,14 @@ public class IndexController
 					this_animation.processInfoBarPreview(valueToProcess,print_writers,this_caption.whichSide,session_configuration,this_animation.whichGraphicOnScreen);
 				}
 				break;
+			case Constants.ISPL_S4:
+				if(this_caption.status.equalsIgnoreCase(Constants.OK)) {
+					processAnimations("ANIMATE-IN-GRAPHICS",session_configuration,valueToProcess,print_writers,headToHead,session_MasterCricketDirectory);
+					this_caption.status = CricketUtil.YES;
+					return objectMapper.writeValueAsString(this_caption).toString();
+				} else {
+					return objectMapper.writeValueAsString(this_caption).toString();
+				}
 			case Constants.T20_MUMBAI:
 				switch(command) {
 				case "Control_F12": case "Shift_F12":
@@ -823,7 +837,7 @@ public class IndexController
 			}
 			break;
 		default:
-			if (Set.of(Constants.ICC_U19_2023,Constants.ISPL,Constants.BENGAL_T20,Constants.NPL,Constants.LEGENDS, Constants.ASSAM,
+			if (Set.of(Constants.ICC_U19_2023,Constants.ISPL,Constants.ISPL_S4,Constants.BENGAL_T20,Constants.NPL,Constants.LEGENDS, Constants.ASSAM,
 					Constants.MPL,Constants.APL,Constants.VIDARBHA,Constants.ODISHA,Constants.AFG_T20).contains(session_configuration.getBroadcaster())
 					&& !session_configuration.getPrimaryVariousOptions().contains(Constants.FULL_FRAMER)
 					&& graphicsType.contains(Constants.FULL_FRAMER)) {
@@ -1571,7 +1585,7 @@ public class IndexController
 	
 	public void GetVariousDBData(String typeOfUpdate,Configuration config,HeadToHead headToHead, String session_MasterCricketDirectory)throws Exception {
 
-	    if (!Set.of(Constants.ICC_U19_2023,Constants.ISPL,Constants.BENGAL_T20,Constants.NPL,Constants.LEGENDS, Constants.ASSAM,Constants.T20_MUMBAI,
+	    if (!Set.of(Constants.ICC_U19_2023,Constants.ISPL,Constants.ISPL_S4,Constants.BENGAL_T20,Constants.NPL,Constants.LEGENDS, Constants.ASSAM,Constants.T20_MUMBAI,
 	    		Constants.MPL,Constants.APL,Constants.VIDARBHA, Constants.ODISHA,Constants.AFG_T20).contains(config.getBroadcaster())) {
 	        return;
 	    }
@@ -1626,10 +1640,13 @@ public class IndexController
 	}
 
 	private void loadTournamentData(Configuration config, HeadToHead headToHead) throws Exception {
-
-	    if (config.getBroadcaster().equalsIgnoreCase(Constants.ISPL)) {
-	        past_tape = CricketFunctions.extractTapeData("PAST_MATCHES_DATA",cricketService,session_match,null,headToHead.getH2hPlayer());
-	    }
+		
+		switch(config.getBroadcaster()) {
+		case Constants.ISPL: case Constants.ISPL_S4:
+			past_tape = CricketFunctions.extractTapeData("PAST_MATCHES_DATA",cricketService,session_match,null,headToHead.getH2hPlayer());
+			break;
+		}
+		
 	    past_tournament_stats = CricketFunctions.extractTournamentData("PAST_MATCHES_DATA",false,headToHead.getH2hPlayer(),cricketService,session_match,null);
 	    past_tournament_boundaries = CricketFunctions.extracttournamentFoursAndSixesData("PAST_MATCHES_DATA",headToHead.getH2hPlayer(),session_match,null);
 	    
@@ -1756,6 +1773,16 @@ public class IndexController
 
 	private void loadScenes(String broadcaster)throws IOException, InterruptedException {
 	    switch (broadcaster) {
+	    	case Constants.ISPL_S4:
+	    		if (session_configuration.getPrimaryVariousOptions().contains(Constants.FULL_FRAMER)) {
+	                this_scene.LoadScene("FULL-FRAMERS",print_writers,session_configuration);
+	            }
+	    		this_scene.LoadScene("OVERLAYS", print_writers, session_configuration);
+                this_animation.ResetAnimation("CLEAR-ALL",print_writers,session_configuration);
+                this_caption.this_infobarGfx.TournamentColor(print_writers, session_configuration, session_match);
+                //this_caption.this_fullFramesGfx.FFTournamentColor(print_writers, session_configuration);
+                //this_caption.this_lowerThirdGfx.TournamentColor(print_writers, session_configuration);
+	    		break;
 	        case Constants.ISPL:
 	            if (session_configuration.getPrimaryVariousOptions().contains(Constants.FULL_FRAMER)) {
 	                this_scene.LoadScene("FULL-FRAMERS",print_writers,session_configuration);

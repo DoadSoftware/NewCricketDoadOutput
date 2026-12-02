@@ -512,7 +512,7 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 			case 'Alt_5':
 				switch($('#selected_broadcaster').val().toUpperCase()){
 				case 'ICC-U19-2023': case 'BENGAL-T20': case 'NPL': case 'MPL': case 'LEGENDS-90': case 'ASSAM-T20': case 'APL': case 'ISPL':
-				case 'T20_MUMBAI': case 'AFG-T20':
+				case 'T20_MUMBAI': case 'AFG-T20': case 'ISPL_S4':
 					addItemsToList(dataToProcess,null); 
 					break;
 				 }
@@ -1926,7 +1926,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			    cellCount++;
 			    
 			    switch($('#selected_broadcaster').val().toUpperCase()){
-					case 'BENGAL-T20': case 'AFG-T20':
+					case 'BENGAL-T20': case 'AFG-T20': case 'NPL':
 						select = document.createElement('select');
 						select.id = 'selectPic';
 						select.name = select.id;
@@ -3274,7 +3274,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 				cellCount = cellCount + 1;
 							
 				break;
-			case 'T20_MUMBAI':
+			case 'T20_MUMBAI': case 'ISPL_S4':
 				select = document.createElement('select');
 				select.id = 'selectMiddleStat';
 				select.name = select.id;
@@ -3346,6 +3346,71 @@ function addItemsToList(whatToProcess,dataToProcess)
 				row.insertCell(cellCount).appendChild(select);
 				setDropdownOptionToSelectOptionArray($(select),0);
 				cellCount = cellCount + 1;
+				
+				switch($('#selected_broadcaster').val().toUpperCase()){
+				case 'ISPL_S4':
+					select = document.createElement('select');
+					select.id = 'selectRightBottom';
+					select.name = select.id;
+
+					option = document.createElement('option');
+					option.value = 'OVER';
+					option.text = 'This Over';
+					select.appendChild(option);
+
+					option = document.createElement('option');
+					option.value = 'BOWLING_END';
+					option.text = 'Bowling End';
+					select.appendChild(option);
+
+					option = document.createElement('option');
+					option.value = 'ECONOMY';
+					option.text = 'Economy';
+					select.appendChild(option);
+
+					option = document.createElement('option');
+					option.value = 'BOWLING_STYLE';
+					option.text = 'Bowling Style';
+					select.appendChild(option);
+
+					session_match.match.inning.forEach(function(inn){
+						if(inn.isCurrentInning == 'YES' && session_match.setup.matchType != 'TEST' && session_match.setup.matchType != 'FC'){
+							if(inn.inningNumber == 1){
+								option = document.createElement('option');
+								option.value = 'CRR';
+								option.text = 'Current Run Rate';
+								select.appendChild(option);
+							}
+							else{
+								option = document.createElement('option');
+								option.value = 'CRR';
+								option.text = 'Current Run Rate';
+								select.appendChild(option);
+								
+								option = document.createElement('option');
+								option.value = 'RRR';
+								option.text = 'Required Run Rate';
+								select.appendChild(option);
+								
+								option = document.createElement('option');
+								option.value = 'TARGET';
+								option.text = 'Target';
+								select.appendChild(option);
+								
+								option = document.createElement('option');
+								option.value = 'EQUATION';
+								option.text = 'Equation';
+								select.appendChild(option);
+							}
+						}
+					});
+					
+					select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 1)");
+					row.insertCell(cellCount).appendChild(select);
+					setDropdownOptionToSelectOptionArray($(select),1);
+					cellCount = cellCount + 1;
+					break;
+				}
 				break;
 			case 'LEGENDS-90': case 'ASSAM-T20':
 				select = document.createElement('select');
@@ -3695,6 +3760,11 @@ function addItemsToList(whatToProcess,dataToProcess)
 								select.appendChild(option);
 								
 								option = document.createElement('option');
+								option.value = 'COMPARE';
+								option.text = 'Comparison';
+								select.appendChild(option);
+								
+								option = document.createElement('option');
 								option.value = 'RRR';
 								option.text = 'Req. Run Rate';
 								select.appendChild(option);
@@ -3715,6 +3785,11 @@ function addItemsToList(whatToProcess,dataToProcess)
 					option = document.createElement('option');
 					option.value = 'CURR_PARTNERSHIP';
 					option.text = 'Current Partnership';
+					select.appendChild(option);
+					
+					option = document.createElement('option');
+					option.value = 'BOUNDARY';
+					option.text = 'Boundary';
 					select.appendChild(option);
 					
 					option = document.createElement('option');
@@ -4616,7 +4691,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					});
 				}
 				break;
-				case 'T20_MUMBAI':
+				case 'T20_MUMBAI': case 'ISPL_S4':
 					header_text.innerHTML = 'MIDDLE INFOBAR SECTION';
 			
 					select = document.createElement('select');
@@ -5558,6 +5633,163 @@ function addItemsToList(whatToProcess,dataToProcess)
 				// Trigger once initially
 				select.dispatchEvent(new Event('change'));
 				break;
+			case 'ISPL_S4':
+				header_text.innerHTML = 'RIGHT FULL INFOBAR SECTION';
+
+				select = document.createElement('select');
+				select.id = 'selectRightFullSection';
+				select.name = select.id;
+
+				option = document.createElement('option');
+				option.value = 'BLANK';
+				option.text = 'Bowler';
+				select.appendChild(option);
+
+				option = document.createElement('option');
+				option.value = 'PARTNERSHIP';
+				option.text = 'Partnership';
+				select.appendChild(option);
+
+				option = document.createElement('option');
+				option.value = 'LAST_X_BALLS';
+				option.text = 'Last X Balls';
+				select.appendChild(option);
+
+				option = document.createElement('option');
+				option.value = 'BOUNDARY';
+				option.text = 'Innings Boundaries';
+				select.appendChild(option);
+
+				option = document.createElement('option');
+				option.value = 'BALLS_SINCE_LAST_BOUNDARY';
+				option.text = 'Ball Since Last Boundary';
+				select.appendChild(option);
+
+				option = document.createElement('option');
+				option.value = 'REVIEWS_REMAINING';
+				option.text = 'Reviews Remaining';
+				select.appendChild(option);
+
+				option = document.createElement('option');
+				option.value = 'LAST_WICKET';
+				option.text = 'Last Wicket';
+				select.appendChild(option);
+
+				/*option = document.createElement('option');
+				option.value = 'NEXT_TO_BAT';
+				option.text = 'Next To Bat';
+				select.appendChild(option);*/
+
+				option = document.createElement('option');
+				option.value = 'TEAMS_STANDINGS';
+				option.text = 'Standings';
+				select.appendChild(option);
+
+				/*option = document.createElement('option');
+				option.value = 'TEAMS_RUNS';
+				option.text = 'Team 0s,4s,6s,';
+				select.appendChild(option);*/
+
+				option = document.createElement('option');
+				option.value = 'FreeText';
+				option.text = 'FreeText';
+				select.appendChild(option);
+
+				session_match.match.inning.forEach(function(inn){
+					if(inn.isCurrentInning == 'YES'){
+						if(inn.inningNumber == 1){
+							/*option = document.createElement('option');
+							option.value = 'Projected';
+							option.text = 'Projected Score';
+							select.appendChild(option);*/
+						}
+						else if(inn.inningNumber == 2){
+							
+							option = document.createElement('option');
+							option.value = 'RUNRATE';
+							option.text = 'Run-Rate';
+							select.appendChild(option);
+							
+							option = document.createElement('option');
+							option.value = 'EQUATION';
+							option.text = 'Equation';
+							select.appendChild(option);
+							
+							option = document.createElement('option');
+							option.value = 'COMPARE';
+							option.text = 'Compare';
+							select.appendChild(option);
+						}
+					}
+				});
+
+				select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 0)");
+				row.insertCell(cellCount).appendChild(select);
+				setDropdownOptionToSelectOptionArray($(select),0);
+				cellCount = cellCount + 1
+
+				select.addEventListener('change', function () {
+					['selectFreeText', 'selectFreeText1'].forEach(id => {
+					    const el = document.getElementById(id);
+					    if (el) {
+					        id === 'selectFreeText' || id === 'selectFreeText1' ? el.parentElement.remove() : el.remove();
+					    }
+					});
+				    if (this.value === 'LAST_X_BALLS') {
+				        let label = document.createElement('label');
+				        label.setAttribute('for', 'selectFreeText');
+				        label.innerHTML = 'BALLS : ';
+
+				        let xballselect = document.createElement('input');
+				        xballselect.type = "text";
+				        xballselect.id = 'selectFreeText';
+				        xballselect.value = '10';
+
+				        xballselect.size = 3;
+				        xballselect.maxLength = 3;
+				        xballselect.style.width = "50px";
+
+				        xballselect.setAttribute('onchange', "setTextBoxOptionToSelectOptionArray(1)");
+				        let cell = row.insertCell(1);
+				        cell.style.cssText = "display:flex; align-items:center; text-align:center; vertical-align:middle; gap:5px;";
+				        cell.appendChild(label);
+				        cell.appendChild(xballselect);
+
+				        setTextBoxOptionToSelectOptionArray(1);
+				        cellCount++;
+				    }else if(this.value == 'FreeText'){
+						let label1 = document.createElement('label');
+					    label1.setAttribute('for', 'selectFreeText'); 
+					    label1.innerHTML = 'Line 1';	
+					    					    	    			
+						let ftheader1 = document.createElement('input');
+						ftheader1.type = "text";
+						ftheader1.id = 'selectFreeText';
+						ftheader1.value = '';
+						
+						ftheader1.setAttribute('onchange',"setTextBoxOptionToSelectOptionArray(1)");
+						row.insertCell(1).appendChild(label1).appendChild(ftheader1);
+					    setTextBoxOptionToSelectOptionArray(1);
+					    
+					    let label2 = document.createElement('label');
+					    label2.setAttribute('for', 'selectFreeText1'); 
+					    label2.innerHTML = 'Line 2';	
+					    					    	    			
+						let ftheader2 = document.createElement('input');
+						ftheader2.type = "text";
+						ftheader2.id = 'selectFreeText1';
+						ftheader2.value = '';
+						
+						ftheader2.setAttribute('onchange',"setTextBoxOptionToSelectOptionArray1(2)");
+						row.insertCell(2).appendChild(label2).appendChild(ftheader2);
+					    setTextBoxOptionToSelectOptionArray1(2);
+				   		cellCount = 3;
+					}
+				});
+
+				// Trigger once initially
+				select.dispatchEvent(new Event('change'));
+				break;
 			default:
 				header_text.innerHTML = 'MIDDLE INFOBAR SECTION - LAST x BALLS';
 						
@@ -6215,7 +6447,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 				select.appendChild(option);
 				
 				break;	
-			case 'T20_MUMBAI':
+			case 'T20_MUMBAI': case 'ISPL_S4':
 				select = document.createElement('select');
 				select.id = 'selectRightBottom';
 				select.name = select.id;

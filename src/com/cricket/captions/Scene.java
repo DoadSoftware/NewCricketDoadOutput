@@ -17,7 +17,7 @@ public class Scene
         CricketFunctions.DoadWriteCommandToAllViz("-1 IMAGE INFO\0", print_writers);
 		
 		switch (config.getBroadcaster().toUpperCase()) {
-		case Constants.T20_MUMBAI:
+		case Constants.T20_MUMBAI: case Constants.ISPL_S4:
 			switch (whatToProcess) {
 			case "OVERLAYS":
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER SET_OBJECT SCENE*/Default/gfx_Overlays \0", print_writers);

@@ -573,6 +573,7 @@ public class Caption
 				this_infobarGfx.infobar.setMiddle_section("");
 				this_infobarGfx.infobar.setFull_section("");
 				this_infobarGfx.infobar.setRight_full_section("");
+				this_infobarGfx.infobar.setLast_right_full_section("");
 				this_infobarGfx.infobar.setRight_bottom("");
 				this_infobarGfx.infobar.setRight_section("");
 				this_infobarGfx.infobar.setLast_right_section("");
@@ -1210,7 +1211,7 @@ public class Caption
 					break;
 				
 				case Constants.ICC_U19_2023: case Constants.LEGENDS: case Constants.ASSAM: case Constants.T20_MUMBAI: case Constants.MPL:
-				case Constants.APL:
+				case Constants.APL: case Constants.ISPL_S4:
 					if(config.getBroadcaster().equalsIgnoreCase(Constants.MPL) || config.getBroadcaster().equalsIgnoreCase(Constants.APL)) {
 						this_infobarGfx.infobar.setLeft_bottom(whatToProcess.split(",")[0]);
 					}
@@ -1227,10 +1228,8 @@ public class Caption
 				    	this_infobarGfx.FirstPlayerId = Integer.valueOf(whatToProcess.split(",")[3]);
 				        break;
 				    case "SPLIT":
-				    	System.out.println("whatToProcess = " + whatToProcess);
 				    	this_infobarGfx.whichSplt = Integer.valueOf(whatToProcess.split(",")[3]);
 				    		break;
-				    
 					}
 					
 					System.out.println("whatToProcess = " + whatToProcess);
@@ -1598,6 +1597,26 @@ public class Caption
 				
 			case "Alt_5":
 				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL_S4:
+					whichSide = (this_infobarGfx.infobar.getRight_full_section() != null && !this_infobarGfx.infobar.getRight_full_section().isEmpty() 
+		            && !this_infobarGfx.infobar.getRight_full_section().equalsIgnoreCase(whatToProcess.split(",")[2])) ? 2 : 1;
+					
+					if(!whatToProcess.split(",")[2].equalsIgnoreCase("BLANK")) {
+						
+						this_infobarGfx.infobar.setRight_full_section(whatToProcess.split(",")[2]);
+						switch(whatToProcess.split(",")[2]) {
+						case "LAST_X_BALLS":
+							this_infobarGfx.lastXballs = Integer.valueOf(whatToProcess.split(",")[3]);
+							break;
+						 case "FreeText":
+					    	this_infobarGfx.freeTextRight = whatToProcess;
+					        break;
+						}
+					}else {
+						this_infobarGfx.infobar.setRight_full_section("");
+					}
+					status = this_infobarGfx.populateVizInfobarRightFullSection(false, print_writers, matchAllData, whichSide, 1);
+					break;
 				case Constants.T20_MUMBAI:
 					if(this_infobarGfx.infobar.getRight_full_section().equalsIgnoreCase("BLANK") && 
 							whatToProcess.split(",")[2].equalsIgnoreCase("BLANK")) {
@@ -1819,7 +1838,7 @@ public class Caption
 						status = "IN Alt+2 Section BASTMAN/BOWLER NOT SELECTED";
 					}
 					break;
-				case Constants.T20_MUMBAI:
+				case Constants.T20_MUMBAI: case Constants.ISPL_S4:
 					switch(whatToProcess.split(",")[2]) {
 				    case "FreeText":
 				    	this_infobarGfx.freeTextRightBottom = whatToProcess.split(",")[3];

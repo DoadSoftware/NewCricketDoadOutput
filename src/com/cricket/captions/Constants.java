@@ -20,6 +20,24 @@ public class Constants
 	public final static String FRONT = "FRONT";
 	public final static String BACK = "BACK";
 	public final static String MIDDLE = "MIDDLE";
+	
+	public final static String ISPL_S4 = "ISPL_S4";
+	
+	public final static String ISPL_S4_LOGOS_PATH = "IMAGE*/Default/Assets/TeamLogo/";
+	public final static String ISPL_S4_LOGOS_3D_PATH = "GEOM*/Default/Assets/TeamLogo-3D/";
+	public final static String ISPL_S4_LOGOS_BW_PATH = "IMAGE*/Default/Assets/TeamLogoBW/";
+	
+	public final static String ISPL_S4_BASE1 = "IMAGE*/Default/Assets/Base1/";
+	public final static String ISPL_S4_BASE2 = "IMAGE*/Default/Assets/Base2/";
+	
+	public final static String ISPL_S4_TEXT1 = "IMAGE*/Default/Assets/Text1/";
+	public final static String ISPL_S4_TEXT2 = "IMAGE*/Default/Assets/Text2/";
+	
+	public final static String ISPL_S4_ICONS = "IMAGE*/Default/Assets/Icons/";
+	public final static String ISPL_S4_WEATHERICONS = "IMAGE*/Default/Assets/WeatherIcons/";
+	
+	public final static String ISPL_S4_LOCAL_PHOTO_PATH = "C:\\\\Images\\\\ISPL\\\\PHOTOS\\";
+	public final static String ISPL_S4_PHOTO_PATH = "\\\\c\\\\Images\\\\ISPL\\\\PHOTOS\\\\";
 
 	public final static String ISPL = "ISPL";
 	public final static String ISPL_LOGOS_PATH = "IMAGE*/Default/Essentials/TeamLogo/";

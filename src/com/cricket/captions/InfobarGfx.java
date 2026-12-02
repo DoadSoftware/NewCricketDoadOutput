@@ -70,12 +70,14 @@ public class InfobarGfx
 			prev_wicket = "", new_wicket = "", prevTeamScore = "", currTeamScore = "", freeText = "",today_sixes="",
 			logoCategory = "",phaseWiseScore = "",matchType="",today_fours="",previous_fours = "",LastOverRuns="",category = "",
 			data_Type = "",freeTextRightBottom="", freeTextRight ="";
+	String Ident_Line1 = "",Ident_Line2 = "";
 	
 	boolean isThisOverLimitExceed = false, isbatsmannotout = false,isimpactBowlIn = false,isimpactBatIn = false;
 //	int runs = 0,wicket = 0;
 //	List<String> allData = new ArrayList<String>();
 	
-	public int FirstPlayerId,lastXballs,sponsor_omo,infobarStatsId,rowId=0,challengedRuns,BallsBowledInInnings,team_id,fixtureid,whichSplt;
+	public int FirstPlayerId,lastXballs,sponsor_omo,infobarStatsId,rowId=0,challengedRuns,BallsBowledInInnings,team_id,fixtureid,whichSplt,
+				bowler_id=0;
 
 	public Inning inning = new Inning();
 	public Team team = new Team();
@@ -176,6 +178,26 @@ public class InfobarGfx
 	}
 	public String updateInfobar(List<PrintWriter> print_writers,MatchAllData matchAllData) throws Exception {
 		switch (config.getBroadcaster()) {
+		case Constants.ISPL_S4:
+			if(infobar.isInfobar_on_screen()) {
+				if(infobar.getInfobar_status().equalsIgnoreCase("IDENT")) {
+					infoIdentSection(print_writers, "", matchAllData, 1);
+				}else if(infobar.getInfobar_status().equalsIgnoreCase("INFOBAR")) {
+					if(infobar.isResult_on_screen() == false) {
+						if(CricketFunctions.GenerateMatchSummaryStatus(inning.getInningNumber(), matchAllData, 
+							CricketUtil.FULL, "|", config.getBroadcaster(), false).isMatchFinished() == true) {
+
+							this.infobar.setResult_on_screen(true);
+						}else {
+							populateInfobarTeamNameScore(true,print_writers,matchAllData,1);
+							populateCurrentBatsmen(print_writers, matchAllData, 1);
+							populateVizInfobarBowler(print_writers, matchAllData, 1);
+							populateVizInfobarMiddleSection(false,print_writers, matchAllData, 1);
+						}
+					}
+				}
+			}
+			break;
 		case Constants.VIDARBHA: 
 			inning = matchAllData.getMatch().getInning().stream().filter(
 					inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
@@ -922,6 +944,23 @@ public class InfobarGfx
 	public String populateInfobar(List<PrintWriter> print_writers,String whatToProcess, MatchAllData matchAllData) throws Exception {
 		
 		switch (config.getBroadcaster()) {
+		case Constants.ISPL_S4:
+			infobar.setPowerplay_on_screen(false);
+			infobar.setPowerplay_end(false);
+			
+			System.out.println(whatToProcess);
+			
+			status = populateInfobarTeamNameScore(false,print_writers,matchAllData,1);
+			if(status == Constants.OK) {
+				this.infobar.setMiddle_section(whatToProcess.split(",")[2]);
+				this.infobar.setRight_section(CricketUtil.BOWLER);
+				this.infobar.setRight_bottom(whatToProcess.split(",")[3]);
+				
+				populateCurrentBatsmen(print_writers, matchAllData, 1);
+				populateVizInfobarBowler(print_writers, matchAllData, 1);
+				populateVizInfobarMiddleSection(false,print_writers, matchAllData, 1);
+			}
+			break;
 		case Constants.VIDARBHA: 
 			infobar.setLast_full_section(null);
 			status = populateInfobarTeamNameScore(false,print_writers,matchAllData,1);
@@ -1963,13 +2002,78 @@ public class InfobarGfx
 		return Constants.OK;
 	}
 	
-	public String populateInfobarTeamNameScore(boolean is_this_updating,List<PrintWriter> print_writers,MatchAllData matchAllData, int whichSide) throws InterruptedException {
+	public String populateInfobarTeamNameScore(boolean is_this_updating,List<PrintWriter> print_writers,MatchAllData matchAllData, int whichSide) throws InterruptedException, IOException {
 		
 		inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
 		if(inning == null) {
 			return "populateInfobarTeamNameScore: Inning return is NULL";
 		}
 		switch(config.getBroadcaster()) {
+		case Constants.ISPL_S4:
+			if(is_this_updating == false) {
+				
+				bowlingCard = inning.getBowlingCard().stream().filter(boc -> boc.getStatus().toUpperCase().equalsIgnoreCase(CricketUtil.CURRENT+CricketUtil.BOWLER)
+						|| boc.getStatus().toUpperCase().equalsIgnoreCase(CricketUtil.LAST+CricketUtil.BOWLER)).findAny().orElse(null);
+				if(bowlingCard != null) {
+					bowler_id = bowlingCard.getPlayerId();
+				}
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$PwerPlay$txt_PowerPlay*GEOM*TEXT SET POWERPLAY\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BatterGrp$Batter1$Base$img_Base1*TEXTURE*IMAGE SET " 
+						+ Constants.ISPL_S4_BASE1 + inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BatterGrp$Batter2$Base$img_Base1*TEXTURE*IMAGE SET " 
+						+ Constants.ISPL_S4_BASE1 + inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Lowlight$Base$img_Base1*TEXTURE*IMAGE SET " 
+						+ Constants.ISPL_S4_BASE1 + inning.getBowling_team().getTeamBadge() + "\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$TeamLogos$Team1$img_TeamLogo*TEXTURE*IMAGE SET " + 
+						Constants.ISPL_S4_LOGOS_PATH + inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$TeamLogos$Team1$img_TeamLogoTrail1*TEXTURE*IMAGE SET " + 
+						Constants.ISPL_S4_LOGOS_PATH + inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$TeamLogos$Team1$img_TeamLogoTrail2*TEXTURE*IMAGE SET " + 
+						Constants.ISPL_S4_LOGOS_PATH + inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$TeamLogos$Team2$img_TeamLogo*TEXTURE*IMAGE SET " + 
+						Constants.ISPL_S4_LOGOS_PATH + inning.getBowling_team().getTeamBadge() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$TeamLogos$Team2$img_TeamLogoTrail1*TEXTURE*IMAGE SET " + 
+						Constants.ISPL_S4_LOGOS_PATH + inning.getBowling_team().getTeamBadge() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$TeamLogos$Team2$img_TeamLogoTrail2*TEXTURE*IMAGE SET " + 
+						Constants.ISPL_S4_LOGOS_PATH + inning.getBowling_team().getTeamBadge() + "\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$Score$ShiftForPowerPlay$txt_TeamFirstName*GEOM*TEXT SET " + 
+						inning.getBatting_team().getTeamName2() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$Score$ShiftForPowerPlay$txt_TeamLastName*GEOM*TEXT SET " + 
+						inning.getBatting_team().getTeamName3() + "\0", print_writers);
+			}
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$Score$Score*GEOM*TEXT SET " + 
+					CricketFunctions.getTeamScoreAddBonusRuns(matchAllData.getEventFile().getEvents(), inning, bowler_id, "-", false) + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$Score$Overs$txt_Overs*GEOM*TEXT SET " + 
+					CricketFunctions.OverBalls(inning.getTotalOvers(),inning.getTotalBalls()) + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$Score$Overs$txt_OversHead*GEOM*TEXT SET " + 
+					(inning.getTotalOvers() == 1 && inning.getTotalBalls() == 0 ? "OVER" : "OVERS") + "\0", print_writers);
+			
+			if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.SUPER_OVER)) {
+				
+			}else {
+				
+				if (!CricketFunctions.processPowerPlay(CricketUtil.MINI, matchAllData).isEmpty()) {
+					if (infobar.isPowerplay_on_screen() == true) {
+					} else {
+						infobar.setPowerplay_on_screen(true);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*STAGE*DIRECTOR*anim_Infobar$PowerPlay START \0", print_writers);
+					}
+				} else {
+					if (infobar.isPowerplay_on_screen() == true) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*STAGE*DIRECTOR*anim_Infobar$PowerPlay CONTINUE REVERSE \0", print_writers);
+						infobar.setPowerplay_on_screen(false);
+					}
+				}
+			}
+			
+			break;
 		case Constants.VIDARBHA: case Constants.ODISHA:
 			inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
 			if(inning == null) {
@@ -3263,6 +3367,46 @@ public class InfobarGfx
 			List<BattingCard> battingCardList) throws InterruptedException {
 	
 		switch(config.getBroadcaster()) {
+		case Constants.ISPL_S4:
+			if(config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST)) {
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BatterGrp$Batter" + WhichBatsman + "$PlayerImage$Side" 
+						+ WhichSide + "$img_Player*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + inning.getBatting_team().getTeamName4() + Constants.SMALL_512 
+						+ battingCardList.get(WhichBatsman-1).getPlayer().getPhoto() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+			}else {
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BatterGrp$Batter" + WhichBatsman + "$PlayerImage$Side" 
+						+ WhichSide + "$img_Player*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH + inning.getBatting_team().getTeamName4() 
+						+ Constants.SMALL_512 + battingCardList.get(WhichBatsman-1).getPlayer().getPhoto() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+			}
+			
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BatterGrp$Batter" + WhichBatsman + "$BatterData$Side" 
+					+ WhichSide + "$txt_BatterName*GEOM*TEXT SET " + battingCardList.get(WhichBatsman-1).getPlayer().getTicker_name() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BatterGrp$Batter" + WhichBatsman + "$BatterData$Side" 
+					+ WhichSide + "$txt_Runs*GEOM*TEXT SET " + battingCardList.get(WhichBatsman-1).getRuns() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BatterGrp$Batter" + WhichBatsman + "$BatterData$Side" 
+					+ WhichSide + "$txt_Balls*GEOM*TEXT SET " + battingCardList.get(WhichBatsman-1).getBalls() + "\0", print_writers);
+			
+			if((WhichBatsman == 1 && battingCardList.get(0).getStatus().equalsIgnoreCase(CricketUtil.NOT_OUT)) || 
+					(WhichBatsman == 2 && battingCardList.get(1).getStatus().equalsIgnoreCase(CricketUtil.NOT_OUT))) {
+				this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Batter_LowLight$" + WhichBatsman, "SHOW 0.0");
+			} else {
+				this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Batter_LowLight$" + WhichBatsman, "SHOW 0.500");
+			}
+			
+			if(battingCardList.get(WhichBatsman-1).getOnStrike() != null) {
+				if(battingCardList.get(WhichBatsman-1).getOnStrike().equalsIgnoreCase(CricketUtil.YES)) {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BatterGrp$Batter" + WhichBatsman + "$PlayerImage$Side"
+							+ WhichSide + "$Strike$select_Icon*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+				}else {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BatterGrp$Batter" + WhichBatsman + "$PlayerImage$Side"
+							+ WhichSide + "$Strike$select_Icon*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+				}
+			}else {
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BatterGrp$Batter" + WhichBatsman + "$PlayerImage$Side"
+						+ WhichSide + "$Strike$select_Icon*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+			}
+			
+			break;
 		case Constants.VIDARBHA: case Constants.ODISHA:
 			inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
 			
@@ -3929,6 +4073,33 @@ public class InfobarGfx
 		}
 
 		switch(config.getBroadcaster()) {
+		case Constants.ISPL_S4:
+			if(infobar.getLast_batsmen() != null && infobar.getLast_batsmen().size() >= 2) {
+				if(infobar.getLast_batsmen().get(0).getPlayerId() != battingCardList.get(0).getPlayerId()) {
+					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 2, 1, battingCardList);
+					this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Batter_Change$1", "START");
+					TimeUnit.MILLISECONDS.sleep(800);
+					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 1, 1, battingCardList);
+					this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Batter_Change$1", "SHOW 0.0");
+				} else {
+					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 1, 1, battingCardList);
+				}
+				
+				if(infobar.getLast_batsmen().get(1).getPlayerId() != battingCardList.get(1).getPlayerId()) {
+					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 2, 2, battingCardList);
+					this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Batter_Change$2", "START");
+					TimeUnit.MILLISECONDS.sleep(800);
+					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 1, 2, battingCardList);
+					this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Batter_Change$2", "SHOW 0.0");
+				} else {
+					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 1, 2, battingCardList);
+				}
+			} else {
+				populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 1, 1, battingCardList);
+				populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 1, 2, battingCardList);
+			}
+			infobar.setLast_batsmen(battingCardList);
+			break;
 		case Constants.VIDARBHA: case Constants.ODISHA:
 			if(infobar.getLast_batsmen() != null && infobar.getLast_batsmen().size() >= 2) {
 				if(infobar.getLast_batsmen().get(0).getPlayerId() != battingCardList.get(0).getPlayerId()) {
@@ -4135,6 +4306,33 @@ public class InfobarGfx
 	public void populateRightTopBowler(List<PrintWriter> print_writers, MatchAllData matchAllData,int WhichSide, int WhichSubSide) throws InterruptedException {
 	
 		switch(config.getBroadcaster()) {
+		case Constants.ISPL_S4:
+			inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
+			bowler_id = bowlingCard.getPlayerId();
+			
+			if(config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST)) {
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$OutForSection3$PlayerImage$Side" + WhichSide 
+						+ "$img_Player*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + inning.getBowling_team().getTeamName4() + Constants.SMALL_512 
+						+ bowlingCard.getPlayer().getPhoto() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+			}else {
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$OutForSection3$PlayerImage$Side" + WhichSide 
+						+ "$img_Player*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH + inning.getBowling_team().getTeamName4() 
+						+ Constants.SMALL_512 + bowlingCard.getPlayer().getPhoto() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+			}
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$OutForSection3$BowlerData$OutForSpecialOver$Side" + WhichSide 
+					+ "$txt_BowlerName*GEOM*TEXT SET " + bowlingCard.getPlayer().getTicker_name() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$OutForSection3$BowlerData$OutForSpecialOver$Side" + WhichSide 
+					+ "$txt_Runs*GEOM*TEXT SET " + bowlingCard.getWickets() + slashOrDash + bowlingCard.getRuns() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$OutForSection3$BowlerData$OutForSpecialOver$Side" + WhichSide 
+					+ "$txt_Balls*GEOM*TEXT SET " + CricketFunctions.OverBalls(bowlingCard.getOvers(), bowlingCard.getBalls()) + "\0", print_writers);
+			
+			if(bowlingCard.getStatus().equalsIgnoreCase(CricketUtil.CURRENT + CricketUtil.BOWLER)) {
+				this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Bowler_LowLight", "SHOW 0.0");
+			} else {
+				this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Bowler_LowLight", "SHOW 0.500");
+			}
+			break;
 		case Constants.VIDARBHA: case Constants.ODISHA:
 			inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
 			
@@ -4586,6 +4784,36 @@ public class InfobarGfx
 		}
 		
 		switch(config.getBroadcaster()) {
+		case Constants.ISPL_S4:
+			if(infobar.getLast_bowler() != null) {
+				if(infobar.getLast_bowler().getPlayerId() != bowlingCard.getPlayerId()) {
+					populateRightTopBowler(print_writers, matchAllData, 2, 1);
+					populateVizInfobarRightBottom(print_writers, matchAllData, 2, 1);
+					if(infobar.getRight_section().equalsIgnoreCase(CricketUtil.BOWLER)) {
+						this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Bowler_Change", "START");
+						this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section2", "START");
+					}
+					TimeUnit.MILLISECONDS.sleep(1200);
+					populateRightTopBowler(print_writers, matchAllData, 1, 1);
+					populateVizInfobarRightBottom(print_writers, matchAllData, 1, 1);
+					if(infobar.getRight_section().equalsIgnoreCase(CricketUtil.BOWLER)) {
+						this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Bowler_Change", "SHOW 0.0");
+						this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section2", "SHOW 0.0");
+					}
+				} else {
+					populateRightTopBowler(print_writers, matchAllData, 1, 1);
+					populateRightTopBowler(print_writers, matchAllData, 2, 1);
+					populateVizInfobarRightBottom(print_writers, matchAllData, 1, 1);
+					populateVizInfobarRightBottom(print_writers, matchAllData, 2, 1);
+				}
+			} else {
+				populateRightTopBowler(print_writers, matchAllData, 1, 1);
+				populateRightTopBowler(print_writers, matchAllData, 2, 1);
+				populateVizInfobarRightBottom(print_writers, matchAllData, 1, 1);
+				populateVizInfobarRightBottom(print_writers, matchAllData, 2, 1);
+			}
+			infobar.setLast_bowler(bowlingCard);
+			break;
 		case Constants.VIDARBHA: case Constants.ODISHA:
 			if(infobar.getLast_bowler() != null) {
 				if(infobar.getLast_bowler().getPlayerId() != bowlingCard.getPlayerId()) {
@@ -4735,15 +4963,25 @@ public class InfobarGfx
 	
 	public void setThisOverAndLastOverData(List<PrintWriter> print_writers, MatchAllData matchAllData,int WhichSide) {
 		switch(config.getBroadcaster()) {
-		case Constants.T20_MUMBAI:
-			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$All$Normal$BowlerSection$Section2$Side" + WhichSide 
-					+ "$ThisOver$Normal$ThisOverDataAll$select_DataType*FUNCTION*Omo*vis_con SET 1\0", print_writers);
-			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$All$Normal$BowlerSection$Section2$Side" + WhichSide 
-					+ "$ThisOver$Normal$select_ThisOverHead*FUNCTION*Omo*vis_con SET 1\0", print_writers);
-			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$All$Normal$BowlerSection$Section2$Side" + WhichSide 
-					+ "$select_DataType*FUNCTION*Omo*vis_con SET 0\0", print_writers);
-			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$All$Normal$BowlerSection$Section2$Side" + WhichSide 
-					+ "$ThisOver$select_SuperOver*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+		case Constants.T20_MUMBAI: case Constants.ISPL_S4:
+			switch(config.getBroadcaster()) {
+			case Constants.ISPL_S4:
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide 
+						+ "$This_Over$This_OverHead$select_Header*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide 
+						+ "$This_Over$This_Over_Data_All$select_DataType*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+				break;
+			case Constants.T20_MUMBAI:
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$All$Normal$BowlerSection$Section2$Side" + WhichSide 
+						+ "$ThisOver$Normal$ThisOverDataAll$select_DataType*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$All$Normal$BowlerSection$Section2$Side" + WhichSide 
+						+ "$ThisOver$Normal$select_ThisOverHead*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$All$Normal$BowlerSection$Section2$Side" + WhichSide 
+						+ "$select_DataType*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$All$Normal$BowlerSection$Section2$Side" + WhichSide 
+						+ "$ThisOver$select_SuperOver*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+				break;
+			}
 			
 			for (BowlingCard boc : inning.getBowlingCard()) {
 			   String status = boc.getStatus().toUpperCase();
@@ -4758,7 +4996,7 @@ public class InfobarGfx
 			    
 			   String overText = "";
 			   switch(config.getBroadcaster()) {
-			   case Constants.T20_MUMBAI:
+			   case Constants.T20_MUMBAI: case Constants.ISPL_S4:
 				   overText = wickets + "-" + runs;
 				   break;
 			   default:
@@ -4775,11 +5013,21 @@ public class InfobarGfx
 				   break;
 			   	}
 			    String header = status.equals(CricketUtil.CURRENT + CricketUtil.BOWLER) ? "THIS OVER" : "LAST OVER";
-
-			    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$All$Normal$BowlerSection$Section2$Side" + WhichSide +
-			        "$ThisOver$Normal$txt_ThisOverHead*GEOM*TEXT SET " + header + " \0", print_writers);
-			    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$All$Normal$BowlerSection$Section2$Side" + WhichSide +
-			        "$ThisOver$Normal$ThisOverDataAll$TotalScore$txt_ThisOverFigure*GEOM*TEXT SET " + overText + "\0", print_writers);
+			    
+			    switch(config.getBroadcaster()) {
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide +
+					        "$This_Over$This_OverHead$txt_ThisOverHead*GEOM*TEXT SET " + header + " \0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide +
+					        "$This_Over$This_Over_Data_All$TotalScore$txt_ThisOverFigure*GEOM*TEXT SET " + overText + "\0", print_writers);
+					break;
+				case Constants.T20_MUMBAI:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$All$Normal$BowlerSection$Section2$Side" + WhichSide +
+					        "$ThisOver$Normal$txt_ThisOverHead*GEOM*TEXT SET " + header + " \0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$All$Normal$BowlerSection$Section2$Side" + WhichSide +
+					        "$ThisOver$Normal$ThisOverDataAll$TotalScore$txt_ThisOverFigure*GEOM*TEXT SET " + overText + "\0", print_writers);
+					break;
+				}
 
 			    if (!status.equals(CricketUtil.CURRENT + CricketUtil.BOWLER)) {
 			        isThisOverLimitExceed = false;
@@ -4952,6 +5200,285 @@ public class InfobarGfx
 //				infobar.setLast_right_bottom(infobar.getRight_bottom());
 //			}
 //			break;
+		case Constants.ISPL_S4:
+			if(infobar.getRight_bottom() != null && !infobar.getRight_bottom().isEmpty()) {
+				switch(infobar.getRight_bottom().toUpperCase()) {
+				case "BOWLER_REPLACE":
+					isThisOverLimitExceed = true;
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$select_DataType*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+					
+					int Replaced_Player_id = CricketFunctions.SecondLastBowlerId(matchAllData,bowlingCard.getPlayerId());
+
+					if(Replaced_Player_id > 0) {
+						player = Players.stream().filter(plyr -> plyr.getPlayerId() == Replaced_Player_id).findAny().orElse(null);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+								"$FreeText$txt_Head*GEOM*TEXT SET REPLACES " + player.getTicker_name() + "\0", print_writers);
+					}
+					break;
+				case "ECONOMY":
+					isThisOverLimitExceed = true;
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$select_DataType*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$FreeText$txt_Head*GEOM*TEXT SET ECONOMY: " + bowlingCard.getEconomyRate() + "\0", print_writers);
+					break;
+				case "TARGET":
+					isThisOverLimitExceed = true;
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$select_DataType*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$FreeText$txt_Head*GEOM*TEXT SET TARGET: " + CricketFunctions.GetTargetData(matchAllData).getTargetRuns() + 
+							(matchAllData.getSetup().getTargetType() != null && !matchAllData.getSetup().getTargetType().isEmpty()? " (" + 
+							matchAllData.getSetup().getTargetType().toUpperCase()+")":"") + "\0", print_writers);
+					break;
+				case "EQUATION":
+					isThisOverLimitExceed = true;
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$select_DataType*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$FreeText$txt_Head*GEOM*TEXT SET " + "NEED " + CricketFunctions.GetTargetData(matchAllData).getRemaningRuns() + " RUN" + CricketFunctions.Plural(CricketFunctions.
+									GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " FROM " + CricketFunctions.GetTargetData(matchAllData).getRemaningBall() + " BALL" + 
+									CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase() + (matchAllData.getSetup().getTargetType() != null 
+									&& !matchAllData.getSetup().getTargetType().isEmpty() ? " (" + matchAllData.getSetup().getTargetType().toUpperCase() + ")" : "") + "\0", print_writers);
+					break;
+				case "BOWLING_END":
+					isThisOverLimitExceed = true;
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$select_DataType*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$FreeText$txt_Head*GEOM*TEXT SET " + (bowlingCard.getBowling_end() == 1 ? matchAllData.getSetup().getGround().getFirst_bowling_end() :
+								matchAllData.getSetup().getGround().getSecond_bowling_end()) + "\0", print_writers);
+					break;
+				case "FREETEXT":
+					isThisOverLimitExceed = true;
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$select_DataType*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$FreeText$txt_Head*GEOM*TEXT SET " + freeTextRightBottom + "\0", print_writers);
+					break;
+				case "LAST_BOWLER":
+					isThisOverLimitExceed = true;
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$All$Normal$BowlerSection$Section2$Side" + 
+							WhichSide + "$select_DataType*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+					inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
+					int Previous_Player_id = CricketFunctions.PreviousBowler(matchAllData, bowlingCard.getPlayerId());
+					if(Previous_Player_id <= 0) {
+						return "populateVizInfobarRightBottom: Previous_Player_id is 0";
+					}
+					
+					lastBowler = inning.getBowlingCard().stream().filter(boc -> boc.getPlayerId() == Previous_Player_id).findAny().orElse(null);
+					if(lastBowler == null) {
+						return "populateVizInfobarRightBottom: lastBowler is null";
+					}
+					LastOverRuns = CricketFunctions.PreviousBowlerRuns(matchAllData, bowlingCard.getPlayerId()).split(",")[1] + "-" + 
+							CricketFunctions.PreviousBowlerRuns(matchAllData, bowlingCard.getPlayerId()).split(",")[0];
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$select_DataType*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$FreeText$txt_Head*GEOM*TEXT SET " + "LAST OVER - " + lastBowler.getPlayer().getTicker_name() + " (" + LastOverRuns + ")" + "\0", print_writers);
+					break;
+				case "BOWLING_STYLE":
+					isThisOverLimitExceed = true;
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$select_DataType*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$FreeText$txt_Head*GEOM*TEXT SET " + CricketFunctions.getbowlingstyle(bowlingCard.getPlayer().getBowlingStyle()).toUpperCase() + "\0", print_writers);
+					break;
+				case "CRR":
+					isThisOverLimitExceed = true;
+					inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
+					if(inning == null) {
+						return "populateVizInfobarLeftBottom: Inning return is NULL";
+					}
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$select_DataType*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$FreeText$txt_Head*GEOM*TEXT SET " + "CURRENT RUN RATE: " + CricketFunctions.generateRunRate(inning.getTotalRuns(), inning.getTotalOvers(), 
+									inning.getTotalBalls(), 2,matchAllData) + "\0", print_writers);
+					break;
+				case "RRR":
+					isThisOverLimitExceed = true;
+					if(!matchAllData.getMatch().getInning().get(1).getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)) {
+						return "populateVizInfobarLeftBottom: Required run rate available in 2nd inning only";
+					}
+					inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$select_DataType*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+							"$FreeText$txt_Head*GEOM*TEXT SET " + "REQUIRED RUN RATE: " + CricketFunctions.generateRunRate(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns(), 
+									0, CricketFunctions.GetTargetData(matchAllData).getRemaningBall(),2,matchAllData) + "\0", print_writers);
+					break;	
+					
+				case CricketUtil.OVER:
+					this_data_str = new ArrayList<String>();
+					this_data_str.add(String.join(",", 
+						    new ArrayList<>(Arrays.asList(IndexController.MatchStats.getOverData().getThisOverTxt().split(",")))
+					        .stream().map(s -> s.replace("WIDE", "WD").replace("NO_BALL", "NB").replace("LEG_BYE", "LB").replace("BYE", "B")
+					        		.replace("PENALTY", "PN").replace("LOG_WICKET", "W").replace("WICKET", "W"))
+					        .collect(Collectors.collectingAndThen(Collectors.toList(), list -> {Collections.reverse(list); return list;}))
+					        .toArray(new String[0])));
+					
+					int totalOverSize = 6;
+//					for(int i=1;i<=totalOverSize;i++) {
+//						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$All$Normal$BowlerSection$Section2$Side" + WhichSide + 
+//								"$ThisOver$Balls$select_BallNumber$Ball" + i + "$select_BallType*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+//					}
+					
+					for(int i = 1; i <= 9; i++) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide
+					            + "$This_Over$This_Over_Data_All$Balls$select_BallNumber$Ball" + i + "$select_BallType*FUNCTION*Omo*vis_con SET 0\0",print_writers);
+					}
+					
+					if(this_data_str.get(this_data_str.size()-1) == null) {
+						return "populateVizInfobarRightBottom: This over data returned invalid";
+					}
+					
+					if(this_data_str.get(this_data_str.size()-1).split(",").length <= 9) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide 
+								+ "$select_DataType*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide 
+								+ "$This_Over$This_OverHead$select_Header*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide 
+								+ "$This_Over$This_Over_Data_All$select_DataType*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+						
+						for(int iBall = 0; iBall < this_data_str.get(this_data_str.size()-1).split(",").length; iBall++) {
+							switch (this_data_str.get(this_data_str.size()-1).split(",")[iBall].toUpperCase()) {
+							case CricketUtil.DOT: case CricketUtil.ONE: case CricketUtil.TWO: case CricketUtil.THREE: case CricketUtil.FIVE: 
+							case CricketUtil.FOUR:case CricketUtil.SIX: case "W":
+								switch (this_data_str.get(this_data_str.size()-1).split(",")[iBall].toUpperCase()) {
+								case "W":
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide 
+											+ "$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$Wickets$img_Base1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 
+											+ inning.getBowling_team().getTeamBadge() + "\0", print_writers);
+
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+											"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$select_BallType*FUNCTION*Omo*vis_con SET 3\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+											"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$Wicket$RunsAll$select_LineNumber*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+											"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$Wicket$RunsAll$1_Line$txt_Figures1*GEOM*TEXT SET W\0", print_writers);
+									break;
+								default: 
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+											"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$select_BallType*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+											"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$Runs$RunsAll$select_LineNumber*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+									
+									if(this_data_str.get(this_data_str.size()-1).split(",")[iBall].contains("PN")) {
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+												"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$Runs$1_Line$txt_Figures1*GEOM*TEXT SET 5PN\0", print_writers);
+									}else {
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+												"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$Runs$1_Line$txt_Figures1*GEOM*TEXT SET " + this_data_str.get(this_data_str.size()-1).
+												split(",")[iBall] + "\0", print_writers);
+									}
+									break;
+								}
+								break;
+							default:
+								if(this_data_str.get(this_data_str.size()-1).split(",")[iBall].toUpperCase().contains("BOUNDARY")) {
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide 
+											+ "$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$Boundary$img_Base1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 
+											+ inning.getBowling_team().getTeamBadge() + "\0", print_writers);
+
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+											"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$select_BallType*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+											"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$Boundary$RunsAll$select_LineNumber*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+											"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$Boundary$RunsAll$1_Line$txt_Figures1*GEOM*TEXT SET " + 
+											this_data_str.get(this_data_str.size()-1).split(",")[iBall].replace("BOUNDARY", "") +  "\0", print_writers);
+									
+								}else if(!this_data_str.get(this_data_str.size()-1).isEmpty()) {
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+											"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$select_BallType*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+									
+									if(this_data_str.get(this_data_str.size()-1).split(",")[iBall].contains("+")) {
+										String line1 = "",line2 = "";
+										String[] parts = this_data_str.get(this_data_str.size()-1).split(",")[iBall].split("\\+");
+										if (parts.length == 2) {
+									        line1 = parts[0];
+									        line2 = parts[1];
+									    } else if (parts.length == 3) {
+									        line1 = parts[0];
+									        line2 = parts[1] + "+" + parts[2];
+									    }
+										
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+												"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$Runs$RunsAll$select_LineNumber*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+										
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+												"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$Runs$2_Line$txt_Figures1*GEOM*TEXT SET " + line1.toUpperCase() + "\0", print_writers);
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+												"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$Runs$2_Line$txt_Figures2*GEOM*TEXT SET " + line2.toUpperCase() + "\0", print_writers);
+									}else {
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+												"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$Runs$RunsAll$select_LineNumber*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+										if(this_data_str.get(this_data_str.size()-1).split(",")[iBall].contains("PN")) {
+											CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+													"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$Runs$1_Line$txt_Figures1*GEOM*TEXT SET 5PN\0", print_writers);
+										}else {
+											CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide + 
+													"$This_Over$This_Over_Data_All$Ball" + (iBall+1) + "$Runs$1_Line$txt_Figures1*GEOM*TEXT SET " + this_data_str.get(this_data_str.size()-1).
+													split(",")[iBall] + "\0", print_writers);
+										}
+									}
+									
+									switch (this_data_str.get(this_data_str.size()-1).split(",")[iBall].toUpperCase()) {
+									case "1B": case "2B": case "3B": case "4B": case "5B": case "6B":
+									case "1LB": case "2LB": case "3LB": case "4LB": case "5LB": case "6LB":
+										
+										break;
+
+									default:
+										if(this_data_str.get(this_data_str.size()-1).split(",")[iBall].contains("NB") || 
+												this_data_str.get(this_data_str.size()-1).split(",")[iBall].contains("WD")||
+												this_data_str.get(this_data_str.size()-1).split(",")[iBall].contains("PN_Y")) {
+											totalOverSize++;
+										}
+										break;
+									}
+								}
+								
+								break;
+							}
+						}
+					}else {
+						if(this_data_str.get(this_data_str.size()-1).split(",").length > 9 || isThisOverLimitExceed) {
+							isThisOverLimitExceed = true;
+							if(this_data_str.get(this_data_str.size()-1).split(",").length == 10) {
+//								setThisOverAndLastOverData(print_writers, matchAllData, 2);
+//								this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Section_3_Change", "START");
+//								TimeUnit.MILLISECONDS.sleep(1000);
+								
+								setThisOverAndLastOverData(print_writers, matchAllData, 1);
+//								TimeUnit.MILLISECONDS.sleep(500);
+//								this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Section_3_Change", "SHOW 0.0");
+							}else {
+								setThisOverAndLastOverData(print_writers, matchAllData, 1);
+							}
+						}
+					}
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide
+				            + "$This_Over$This_Over_Data_All$Balls$select_BallNumber*FUNCTION*Omo*vis_con SET " + totalOverSize + "\0",print_writers);
+
+					if(totalOverSize >= 6) {
+						for(int i = totalOverSize+1;i<=9;i++) {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section2$Side" + WhichSide
+						            + "$This_Over$This_Over_Data_All$Balls$select_BallNumber$Ball" + i + "$select_BallType*FUNCTION*Omo*vis_con SET 0\0",print_writers);
+						}
+					}
+					infobar.setLast_this_over(this_data_str.get(this_data_str.size()-1));
+					break;
+				}
+			}
+			//infobar.setLast_right_bottom(infobar.getRight_bottom());
+			break;
 		case Constants.T20_MUMBAI:
 			if(infobar.getRight_bottom() != null && !infobar.getRight_bottom().isEmpty()) {
 				switch(infobar.getRight_bottom().toUpperCase()) {
@@ -7984,6 +8511,274 @@ public class InfobarGfx
 		switch(config.getBroadcaster()) {
 		case Constants.T20_MUMBAI:
 			return t20MumbaiRightFullSection(is_this_updating, print_writers, matchAllData, WhichSide, WhichSubSide);
+		case Constants.ISPL_S4:
+			if(infobar.getRight_full_section() != null && !infobar.getRight_full_section().isEmpty()) {
+				switch(infobar.getRight_full_section().toUpperCase()) {
+				case "FREETEXT":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Select_DataType"
+							+ "*FUNCTION*Omo*vis_con SET 9\0", print_writers);
+					
+					if(freeTextRight.split(",").length == 5) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Free_Text$TopText$txt_Head"
+								+ "*GEOM*TEXT SET " + freeTextRight.split(",")[3] + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Free_Text$BottomText$txt_Name"
+								+ "*GEOM*TEXT SET " + freeTextRight.split(",")[4] + "\0", print_writers);
+					}else if(freeTextRight.split(",").length == 4) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Free_Text$TopText$txt_Head"
+								+ "*GEOM*TEXT SET " + "" + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Free_Text$BottomText$txt_Name"
+								+ "*GEOM*TEXT SET " + freeTextRight.split(",")[3] + "\0", print_writers);
+					}
+					break;
+				case "RUNRATE":
+					inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)
+							&& inn.getInningNumber() == 2).findAny().orElse(null);
+					
+					if(inning == null) {
+						return "populateVizInfobarRightFullSection: 2nd Inning returned is NULL";
+					}
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Select_DataType"
+							+ "*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$RunRates$TopText$txt_Head"
+							+ "*GEOM*TEXT SET " + "RUN RATES" + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$RunRates$BottomText$Current_Grp"
+							+ "$Header_Grp$txt_Head*GEOM*TEXT SET " + "CURRENT" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$RunRates$BottomText$Current_Grp"
+							+ "$Figures_Grp$txt_Figures*GEOM*TEXT SET " + CricketFunctions.generateRunRate(inning.getTotalRuns(),inning.getTotalOvers(), inning.getTotalBalls(), 2,matchAllData) + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$RunRates$BottomText$Required_Grp"
+							+ "$Header_Grp$txt_Head*GEOM*TEXT SET " + "REQUIRED" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$RunRates$BottomText$Required_Grp"
+							+ "$Figures_Grp$txt_Figures*GEOM*TEXT SET " + CricketFunctions.generateRunRate(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns(), 0, 
+									CricketFunctions.GetTargetData(matchAllData).getRemaningBall(),2,matchAllData) + "\0", print_writers);
+					break;
+				case "COMPARE":
+					inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)
+							&& inn.getInningNumber() == 2).findAny().orElse(null);
+					
+					if(inning == null) {
+						return "populateVizInfobarRightFullSection: 2nd Inning returned is NULL";
+					}
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Select_DataType"
+							+ "*FUNCTION*Omo*vis_con SET 4\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$At_This_Stage$TopText"
+							+ "$txt_Head*GEOM*TEXT SET AT THIS STAGE" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$At_This_Stage$BottomText"
+							+ "$txt_TeamName*GEOM*TEXT SET " + inning.getBowling_team().getTeamName1() + " WERE" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$At_This_Stage$ScoreGrp"
+							+ "$txt_Runs*GEOM*TEXT SET " + CricketFunctions.compareInningData(matchAllData, "-", 1, matchAllData.getEventFile().getEvents()) + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$At_This_Stage$ScoreGrp"
+							+ "$txt_Balls*GEOM*TEXT SET \0", print_writers);
+					break;	
+				case "REVIEWS_REMAINING":
+					Review reviewRemaining = CricketFunctions.getReviewRemaining(matchAllData);
+					String[] parts = reviewRemaining.getReviewStatus().split(",");
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Select_DataType"
+							+ "*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$RunRates$TopText$txt_Head"
+							+ "*GEOM*TEXT SET " + "REVIEWS REMAINING" + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$RunRates$BottomText$Current_Grp"
+							+ "$Header_Grp$txt_Head*GEOM*TEXT SET " + matchAllData.getSetup().getHomeTeam().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$RunRates$BottomText$Current_Grp"
+							+ "$Figures_Grp$txt_Figures*GEOM*TEXT SET " + Integer.parseInt(parts[0]) + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$RunRates$BottomText$Required_Grp"
+							+ "$Header_Grp$txt_Head*GEOM*TEXT SET " + matchAllData.getSetup().getAwayTeam().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$RunRates$BottomText$Required_Grp"
+							+ "$Figures_Grp$txt_Figures*GEOM*TEXT SET " + Integer.parseInt(parts[1]) + "\0", print_writers);
+
+					break;
+					
+				case "EQUATION":
+					if(!matchAllData.getMatch().getInning().get(1).getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)&&
+							!matchAllData.getMatch().getInning().get(3).getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)) {
+						return "populateVizInfobarRightFullSection: Equation available in 2nd inning only";
+					}
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Select_DataType"
+							+ "*FUNCTION*Omo*vis_con SET 9\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Free_Text$TopText$txt_Head"
+							+ "*GEOM*TEXT SET " + inning.getBatting_team().getTeamBadge() + " NEED " + CricketFunctions.GetTargetData(matchAllData).getRemaningRuns() 
+							+ " RUN" + CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Free_Text$BottomText$txt_Name"
+							+ "*GEOM*TEXT SET " + "TO WIN FROM " + CricketFunctions.GetTargetData(matchAllData).getRemaningBall() + " BALL" 
+							+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase() + "\0", print_writers);
+					break;
+				
+				case "TEAMS_STANDINGS":
+					LeagueTable leagueTable = null;
+					rowId=0;
+					
+					if(new File(masterCricketDirectory + CricketUtil.LEAGUE_TABLE_DIRECTORY + "LeagueTable" + CricketUtil.XML_EXTENSION).exists()) {
+						leagueTable = (LeagueTable)JAXBContext.newInstance(LeagueTable.class).createUnmarshaller().unmarshal(
+								new File(masterCricketDirectory + CricketUtil.LEAGUE_TABLE_DIRECTORY + "LeagueTable" + CricketUtil.XML_EXTENSION));
+					}
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Select_DataType"
+							+ "*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$RunRates$TopText$txt_Head"
+							+ "*GEOM*TEXT SET " + "LEAGUE STANDINGS" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$RunRates$BottomText$Current_Grp"
+							+ "$Header_Grp$txt_Head*GEOM*TEXT SET " + matchAllData.getSetup().getHomeTeam().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$RunRates$BottomText$Required_Grp"
+							+ "$Header_Grp$txt_Head*GEOM*TEXT SET " + matchAllData.getSetup().getAwayTeam().getTeamBadge() + "\0", print_writers);
+					
+					for(LeagueTeam lt : leagueTable.getLeagueTeams()) {
+						rowId = rowId + 1;
+						if(lt.getTeamName().equalsIgnoreCase(matchAllData.getSetup().getHomeTeam().getTeamName4())) {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$RunRates$BottomText$Current_Grp"
+									+ "$Figures_Grp$txt_Figures*GEOM*TEXT SET " + rowId + "\0", print_writers);
+						}
+						if(lt.getTeamName().equalsIgnoreCase(matchAllData.getSetup().getAwayTeam().getTeamName4())) {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$RunRates$BottomText$Required_Grp"
+									+ "$Figures_Grp$txt_Figures*GEOM*TEXT SET " + rowId + "\0", print_writers);
+						}
+					}
+					break;
+						
+				case "LAST_WICKET": case "PARTNERSHIP": case CricketUtil.BOUNDARY: case "BALLS_SINCE_LAST_BOUNDARY": case "LAST_X_BALLS":
+					inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
+					
+					if(inning == null) {
+						return "populateVizInfobarRightFullSection: Inning returned is NULL";
+					}
+				
+					switch(infobar.getRight_full_section().toUpperCase()) {
+					case "LAST_WICKET":
+						String how_out_txt1 = "",how_out_txt2 = "";
+						if(inning.getFallsOfWickets() == null && inning.getFallsOfWickets().isEmpty()) {
+							return "populateVizInfobarRightFullSection: FoW returned is EMPTY";
+						}
+						
+						battingCardList.add(inning.getBattingCard().stream().filter(bc -> bc.getPlayerId() == 
+							inning.getFallsOfWickets().get(inning.getFallsOfWickets().size() - 1).getFowPlayerID()).findAny().orElse(null));
+						if(battingCardList.get(battingCardList.size()-1) == null) {
+							return "populateVizInfobarRightFullSection: Last wicket returned is invalid";
+						}
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Select_DataType"
+								+ "*FUNCTION*Omo*vis_con SET 3\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Last_Wicket$TopText"
+								+ "$txt_Head*GEOM*TEXT SET " + "LAST WICKET" + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Last_Wicket$TopText"
+								+ "$txt_Name*GEOM*TEXT SET " + battingCardList.get(battingCardList.size()-1).getPlayer().getTicker_name() + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Last_Wicket$ScoreGrp"
+								+ "$txt_Runs*GEOM*TEXT SET " + battingCardList.get(battingCardList.size()-1).getRuns() + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Last_Wicket$ScoreGrp"
+								+ "$txt_Balls*GEOM*TEXT SET " + battingCardList.get(battingCardList.size()-1).getBalls() + "\0", print_writers);
+							
+						how_out_txt1 = "";how_out_txt2 = "";
+						if(battingCardList.get(battingCardList.size()-1).getHowOut().equalsIgnoreCase(CricketUtil.RUN_OUT)) {
+							if(battingCardList.get(battingCardList.size()-1).getWasHowOutFielderSubstitute() != null && 
+									battingCardList.get(battingCardList.size()-1).getWasHowOutFielderSubstitute().equalsIgnoreCase(CricketUtil.YES)) {
+								how_out_txt1 = "run out " + "sub (" + battingCardList.get(battingCardList.size()-1).getHowOutFielder().getTicker_name() + ")";
+								how_out_txt2 = "";
+							} else {
+								how_out_txt1 = "run out (" + battingCardList.get(battingCardList.size()-1).getHowOutFielder().getTicker_name() + ")";
+								how_out_txt2 = "";
+							}
+						}
+						else if(battingCardList.get(battingCardList.size()-1).getHowOut().equalsIgnoreCase(CricketUtil.CAUGHT)) {
+							if(battingCardList.get(battingCardList.size()-1).getWasHowOutFielderSubstitute() != null && 
+									battingCardList.get(battingCardList.size()-1).getWasHowOutFielderSubstitute().equalsIgnoreCase(CricketUtil.YES)) {
+								how_out_txt1 = "c" + " sub (" + battingCardList.get(battingCardList.size()-1).getHowOutFielder().getTicker_name() + ")";
+								how_out_txt2 = "| " + "b " + battingCardList.get(battingCardList.size()-1).getHowOutBowler().getTicker_name();
+							} else {
+								how_out_txt1 = "c " + battingCardList.get(battingCardList.size()-1).getHowOutFielder().getTicker_name();
+								how_out_txt2 = "| " + "b " + battingCardList.get(battingCardList.size()-1).getHowOutBowler().getTicker_name();
+							}
+						}else {
+							if(!battingCardList.get(battingCardList.size()-1).getHowOutPartOne().isEmpty()) {
+								how_out_txt1 = battingCardList.get(battingCardList.size()-1).getHowOutPartOne();
+							}
+							
+							if(!battingCardList.get(battingCardList.size()-1).getHowOutPartTwo().isEmpty()) {
+								how_out_txt2 = "| " + battingCardList.get(battingCardList.size()-1).getHowOutPartTwo();
+							}
+						}
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Last_Wicket$BottomText"
+								+ "$txt_HowOut*GEOM*TEXT SET " + how_out_txt1 + " " + how_out_txt2 + "\0", print_writers);
+						break;
+					case "PARTNERSHIP":
+						if(inning.getPartnerships() != null && inning.getPartnerships().size() <= 0) {
+							return "populateVizInfobarRightFullSection: Partnership size is NULL/Zero";
+						}
+					
+						List<Partnership > part = CricketFunctions.ConcussedPartnership(matchAllData.getMatch(), inning.getInningNumber());
+						partnership = part.get(part.size()-1);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Select_DataType"
+								+ "*FUNCTION*Omo*vis_con SET 7\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Partnership$TopText"
+								+ "$txt_Head*GEOM*TEXT SET " + CricketFunctions.ordinal(partnership.getPartnershipNumber()) + " WICKET PARTNERSHIP" + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Partnership$BottomText"
+								+ "$txt_Name*GEOM*TEXT SET " + partnership.getFirstPlayer().getTicker_name() + " & " + partnership.getSecondPlayer().getTicker_name() + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Partnership$ScoreGrp"
+								+ "$txt_Runs*GEOM*TEXT SET " + partnership.getTotalRuns() + "*\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Partnership$ScoreGrp"
+								+ "$txt_Balls*GEOM*TEXT SET " + partnership.getTotalBalls() + "\0", print_writers);
+
+						break;
+					case CricketUtil.BOUNDARY:
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Select_DataType"
+								+ "*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Boundaries$TopText$"
+								+ "txt_Head*GEOM*TEXT SET " + "INNINGS BOUNDARIES" + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Boundaries$BottomText$Fours_Grp$"
+								+ "Figures_Grp$txt_Figures*GEOM*TEXT SET " + inning.getTotalFours() + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Boundaries$BottomText$Six_Grp$"
+								+ "Figures_Grp$txt_Figures*GEOM*TEXT SET " + inning.getTotalSixes() + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Boundaries$BottomText$Fours_Grp$"
+								+ "Header_Grp$txt_Head*GEOM*TEXT SET " + "FOUR" + CricketFunctions.Plural(inning.getTotalFours()).toUpperCase() + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Boundaries$BottomText$Six_Grp$"
+								+ "Header_Grp$txt_Head*GEOM*TEXT SET " + (inning.getTotalSixes() == 1 ? "SIX" : "SIXES") + "\0", print_writers);
+						break;
+					case "BALLS_SINCE_LAST_BOUNDARY":
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Select_DataType"
+								+ "*FUNCTION*Omo*vis_con SET 6\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Balls_Since$TopText"
+								+ "$txt_Head*GEOM*TEXT SET " + "BALLS SINCE LAST BOUNDARY" + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Balls_Since$ScoreGrp$"
+								+ "txt_Balls*GEOM*TEXT SET " + CricketFunctions.lastFewOversData(CricketUtil.BOUNDARY, matchAllData.getEventFile().getEvents(), inning.getInningNumber()) + "\0", print_writers);
+						break;
+					case "LAST_X_BALLS":
+						this_data_str = new ArrayList<String>();
+						this_data_str.add(CricketFunctions.getlastthirtyballsdata(matchAllData, slashOrDash, matchAllData.getEventFile().getEvents(), lastXballs));
+						
+						if(this_data_str.get(this_data_str.size()-1) == null || this_data_str.get(this_data_str.size()-1).split(slashOrDash).length > 4) {
+							return "populateVizInfobarRightFullSection: Last " + lastXballs + " Balls data returned invalid";
+						}
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Select_DataType"
+								+ "*FUNCTION*Omo*vis_con SET 6\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Last_X_Overs$TopText$"
+								+ "txt_Head*GEOM*TEXT SET " + "LAST " + lastXballs + " BALLS" + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Last_X_Overs$BottomText$Runs_Grp"
+								+ "$Figures_Grp$txt_Figures*GEOM*TEXT SET " + this_data_str.get(this_data_str.size()-1).split(slashOrDash)[0] + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Last_X_Overs$BottomText$Runs_Grp"
+								+ "$Header_Grp$txt_Head*GEOM*TEXT SET " + "RUN" + CricketFunctions.Plural(Integer.valueOf(this_data_str.get(this_data_str.size()-1).split(slashOrDash)[0])).toUpperCase() 
+								+ "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Last_X_Overs$BottomText$Wickets_Grp$"
+								+ "Figures_Grp$txt_Figures*GEOM*TEXT SET " + this_data_str.get(this_data_str.size()-1).split(slashOrDash)[1] + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Last_X_Overs$BottomText$Wickets_Grp$"
+								+ "Header_Grp$txt_Head*GEOM*TEXT SET " + "WICKET" + CricketFunctions.Plural(Integer.valueOf(this_data_str.get(this_data_str.size()-1).split(slashOrDash)[1])).toUpperCase() 
+								+ "\0", print_writers);
+						break;
+					}
+					break;
+				}
+			}
+			break;
 		}
 		return Constants.OK;
 	}
@@ -9403,6 +10198,177 @@ public class InfobarGfx
 						+ CricketFunctions.GetTargetData(matchAllData).getRemaningRuns() + "\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$All$Normal$Section1$Side" + WhichSide + "$Equation$Stats$txt_Balls*GEOM*TEXT SET "
 						+ CricketFunctions.GetTargetData(matchAllData).getRemaningBall() + "\0", print_writers);
+				break;
+			}
+		}
+		return Constants.OK;
+	}
+	public String t20IsplMiddleSection(boolean is_this_updating,List<PrintWriter> print_writers, MatchAllData matchAllData,int WhichSide) throws Exception {
+		if(infobar.getMiddle_section() != null && !infobar.getMiddle_section().isEmpty()) {
+			switch(infobar.getMiddle_section().toUpperCase()) {
+			case "CURR_PARTNERSHIP":
+				System.out.println(infobar.getMiddle_section());
+				inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
+				if(inning == null) {
+					return "populateVizInfobarMiddleSection: Inning returned is NULL";
+				}
+				if(inning.getPartnerships() != null && inning.getPartnerships().size() <= 0) {
+					return "populateVizInfobarMiddleSection: Partnership size is NULL/Zero";
+				}
+				
+				List<Partnership > part = CricketFunctions.ConcussedPartnership(matchAllData.getMatch(), inning.getInningNumber());
+				partnership = part.get(part.size()-1);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$select_DataType*FUNCTION*Omo*vis_con SET 4\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Head*GEOM*TEXT SET PARTNERSHIP\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Info*GEOM*TEXT SET " 
+						+ partnership.getTotalRuns() + "* (" + partnership.getTotalBalls() + ")\0", print_writers);
+				break;
+			case "SUPER_OVER":
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$select_DataType*FUNCTION*Omo*vis_con SET 4\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Head*GEOM*TEXT SET SUPER\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Info*GEOM*TEXT SET OVER\0", print_writers);
+				break;
+			case "TOSS":
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$select_DataType*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$Toss$txt_Head*GEOM*TEXT SET TOSS\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$Toss$txt_TeamName*GEOM*TEXT SET " 
+						+ (matchAllData.getSetup().getTossWinningTeam() == matchAllData.getSetup().getHomeTeamId() ? matchAllData.getSetup().getHomeTeam().getTeamBadge() 
+								: matchAllData.getSetup().getAwayTeam().getTeamBadge()) + "\0", print_writers);
+				break;
+			case "VENUE":
+				ground = Grounds.stream().filter(grnd -> grnd.getFullname().contains(matchAllData.getSetup().getVenueName())).findAny().orElse(null);
+				if(ground == null) {
+					return "populateVizInfobarLeftBottom: Ground Name [" + matchAllData.getSetup().getVenueName() + "] from database is returning NULL";
+				}
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$select_DataType*FUNCTION*Omo*vis_con SET 4\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Head*GEOM*TEXT SET "
+						+ ground.getShortname().split(" STADIUM")[0] + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Info*GEOM*TEXT SET "
+						+ "STADIUM" + "\0", print_writers);
+				break;
+			case "IDENT":
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$select_DataType*FUNCTION*Omo*vis_con SET 4\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Head*GEOM*TEXT SET "
+						+ matchAllData.getSetup().getMatchIdent() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Info*GEOM*TEXT SET "
+						+ "" + "\0", print_writers);
+				break;
+			case "BOUNDARY":
+				inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
+				if(inning == null) {
+					return "populateVizInfobarLeftBottom: Inning return is NULL";
+				}
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$select_DataType*FUNCTION*Omo*vis_con SET 4\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Head*GEOM*TEXT SET "
+						+ "BOUNDARIES" + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Info*GEOM*TEXT SET "
+						+ "4s: " + inning.getTotalFours() + " | 6s: " + inning.getTotalSixes() + "\0", print_writers);
+				break;
+			case "FIRST_INNING_SCORE":
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$select_DataType*FUNCTION*Omo*vis_con SET 4\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Head*GEOM*TEXT SET "
+						+ "1st INNS SCORE" + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Info*GEOM*TEXT SET "
+						+ CricketFunctions.getTeamScore(matchAllData.getMatch().getInning().get(0), "-", false) + "\0", print_writers);
+				break;
+			case "RRR":
+				if(!matchAllData.getMatch().getInning().get(1).getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)) {
+					return "populateVizInfobarLeftBottom: Required run rate available in 2nd inning only";
+				}
+				inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$select_DataType*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$RunRate$txt_Head*GEOM*TEXT SET "
+						+ "RRR" + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$RunRate$txt_Value*GEOM*TEXT SET "
+						+ CricketFunctions.generateRunRate(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns(), 0, CricketFunctions.GetTargetData(matchAllData).getRemaningBall(),
+								2,matchAllData) + "\0", print_writers);
+				break;
+			case "CRR":
+				inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
+				if(inning == null) {
+					return "populateVizInfobarLeftBottom: Inning return is NULL";
+				}
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$select_DataType*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$RunRate$txt_Head*GEOM*TEXT SET "
+						+ "CRR" + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$RunRate$txt_Value*GEOM*TEXT SET "
+						+ CricketFunctions.generateRunRate(inning.getTotalRuns(),inning.getTotalOvers(), inning.getTotalBalls(), 2,matchAllData) + "\0", print_writers);
+				break;
+			case "EXTRAS":
+				inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
+				if(inning == null) {
+					return "populateVizInfobarLeftBottom: Inning return is NULL";
+				}
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$select_DataType*FUNCTION*Omo*vis_con SET 4\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Head*GEOM*TEXT SET "
+						+ "EXTRAS" + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Info*GEOM*TEXT SET "
+						+ inning.getTotalExtras() + "\0", print_writers);
+				break;
+			case "DLS_PAR_SCORE":
+				inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
+				if(inning == null) {
+					return "populateVizInfobarMiddleSection: Inning is Not Found";
+				}
+				this_data_str = new ArrayList<String>();
+				
+				if(dls == null) {
+					return "populateVizInfobarMiddleSection: DLS is NULL";
+				}
+				
+				for(int i = 0; i<= dls.size() -1;i++) {
+					if(dls.get(i).getOver_left().split("\\.")[0].equalsIgnoreCase(String.valueOf(inning.getTotalOvers()))) {
+						for(int j=0;j<6;j++) {
+							if(inning.getTotalBalls() == j) {
+								this_data_str.add(CricketFunctions.populateDuckWorthLewis(matchAllData,masterCricketDirectory).get(i+j).getWkts_down());
+								break;
+							}
+						}
+						break;
+					}
+				}
+				if(this_data_str == null) {
+					return "populateVizInfobarMiddleSection this_data_str is null";
+				}
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$select_DataType*FUNCTION*Omo*vis_con SET 4\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Head*GEOM*TEXT SET "
+						+ "DLS PAR SCORE" + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Info*GEOM*TEXT SET "
+						+ this_data_str.get(0) + "\0", print_writers);
+				break;
+				
+			case "TARGET":
+				if(!matchAllData.getMatch().getInning().get(1).getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)&&
+						!matchAllData.getMatch().getInning().get(3).getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)) {
+					return "populateVizInfobarMiddleSection: Target available in 2nd inning only";
+				}
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$select_DataType*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$Target$txt_Head*GEOM*TEXT SET "
+						+ "TARGET" + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$Target$txt_Value*GEOM*TEXT SET "
+						+ CricketFunctions.GetTargetData(matchAllData).getTargetRuns() + "\0", print_writers);
+				break;
+			case "EQUATION":
+				if(!matchAllData.getMatch().getInning().get(1).getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)&&
+						!matchAllData.getMatch().getInning().get(3).getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)) {
+					return "populateVizInfobarMiddleSection: Target available in 2nd inning only";
+				}
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$select_DataType*FUNCTION*Omo*vis_con SET 4\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Head*GEOM*TEXT SET "
+						+ "NEED " + CricketFunctions.GetTargetData(matchAllData).getRemaningRuns() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Info*GEOM*TEXT SET "
+						+ "OFF " + CricketFunctions.GetTargetData(matchAllData).getRemaningBall() + "\0", print_writers);
 				break;
 			}
 		}
@@ -15539,6 +16505,30 @@ public class InfobarGfx
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Right$Stage2$Side" + WhichSide + "$Free_Text_Wide$txt_LongString*GEOM*TEXT SET " 
 					+ CricketFunctions.generateTossResult(matchAllData, CricketUtil.FULL, CricketUtil.FIELD, CricketUtil.FULL, CricketUtil.CHOSE).toUpperCase() + "\0", print_writers);
 				break;
+			case "BOUNDARY":
+				inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
+				if(inning == null) {
+					return "populateVizInfobarLeftBottom: Inning return is NULL";
+				}
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Right$Stage2$Side" + WhichSide + "$Select_Type*FUNCTION*Omo*vis_con SET 0 \0",print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Right$Stage2$Side" + WhichSide + "$Free_Text_Wide$txt_LongString*GEOM*TEXT SET " 
+					+ "INNINGS BOUNDARIES\nFOUR" + CricketFunctions.Plural(inning.getTotalFours()).toUpperCase() + ": " + inning.getTotalFours() + " | " + (inning.getTotalSixes() == 1 ? 
+							"SIX: " : "SIXES: ") + inning.getTotalSixes() + "\0", print_writers);
+				break;
+			case "COMPARE":
+				inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)
+						&& inn.getInningNumber() == 2).findAny().orElse(null);
+				
+				if(inning == null) {
+					return "populateVizInfobarRightSection: 2nd Inning returned is NULL";
+				}
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Right$Stage2$Side" + WhichSide + "$Select_Type*FUNCTION*Omo*vis_con SET 0 \0",print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Right$Stage2$Side" + WhichSide + "$Free_Text_Wide$txt_LongString*GEOM*TEXT SET " 
+						+ "AT THIS STAGE\n" + inning.getBowling_team().getTeamName4() + " WERE " + CricketFunctions.compareInningData(matchAllData, "-", 1, 
+							matchAllData.getEventFile().getEvents()) + "\0", print_writers);
+				break;
 			case "CRR":
 				inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
 				if(inning == null) {
@@ -16230,6 +17220,10 @@ public class InfobarGfx
 			break;
 		case Constants.T20_MUMBAI:
 			t20MumbaiMiddleSection(isThisOverLimitExceed, print_writers, matchAllData, WhichSide);
+			infobar.setLast_middle_section(infobar.getMiddle_section());
+			break;
+		case Constants.ISPL_S4:
+			t20IsplMiddleSection(isThisOverLimitExceed, print_writers, matchAllData, WhichSide);
 			infobar.setLast_middle_section(infobar.getMiddle_section());
 			break;
 		case Constants.BENGAL_T20: case Constants.AFG_T20:
@@ -20946,6 +21940,35 @@ public class InfobarGfx
 	public String populateInfobarIdent(List<PrintWriter> print_writers,String whatToProcess, MatchAllData matchAllData,int WhichSide) {
 		
 		switch (config.getBroadcaster()) {
+		case Constants.ISPL_S4:
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$TeamLogos$Team1$img_TeamLogo*TEXTURE*IMAGE SET " + 
+					Constants.ISPL_S4_LOGOS_PATH + matchAllData.getSetup().getHomeTeam().getTeamBadge() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$TeamLogos$Team1$img_TeamLogoTrail1*TEXTURE*IMAGE SET " + 
+					Constants.ISPL_S4_LOGOS_PATH + matchAllData.getSetup().getHomeTeam().getTeamBadge() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$TeamLogos$Team1$img_TeamLogoTrail2*TEXTURE*IMAGE SET " + 
+					Constants.ISPL_S4_LOGOS_PATH + matchAllData.getSetup().getHomeTeam().getTeamBadge() + "\0", print_writers);
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$TeamNames$Team1$TeamName$txt_TeamFirstName*GEOM*TEXT SET " + 
+					matchAllData.getSetup().getHomeTeam().getTeamName2() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$TeamNames$Team1$TeamName$txt_TeamLastName*GEOM*TEXT SET " + 
+					matchAllData.getSetup().getHomeTeam().getTeamName3() + "\0", print_writers);
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$TeamLogos$Team2$img_TeamLogo*TEXTURE*IMAGE SET " + 
+					Constants.ISPL_S4_LOGOS_PATH + matchAllData.getSetup().getAwayTeam().getTeamBadge() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$TeamLogos$Team2$img_TeamLogoTrail1*TEXTURE*IMAGE SET " + 
+					Constants.ISPL_S4_LOGOS_PATH + matchAllData.getSetup().getAwayTeam().getTeamBadge() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$TeamLogos$Team2$img_TeamLogoTrail2*TEXTURE*IMAGE SET " + 
+					Constants.ISPL_S4_LOGOS_PATH + matchAllData.getSetup().getAwayTeam().getTeamBadge() + "\0", print_writers);
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$TeamNames$Team2$TeamName$txt_TeamFirstName*GEOM*TEXT SET " + 
+					matchAllData.getSetup().getAwayTeam().getTeamName2() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$TeamNames$Team2$TeamName$txt_TeamLastName*GEOM*TEXT SET " + 
+					matchAllData.getSetup().getAwayTeam().getTeamName3() + "\0", print_writers);
+			
+		
+			infoIdentSection(print_writers, whatToProcess, matchAllData, WhichSide);
+			
+			break;
 		case Constants.VIDARBHA: case Constants.ODISHA:
 			inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
 			if(inning == null) {
@@ -21252,6 +22275,80 @@ public class InfobarGfx
 	public String infoIdentSection(List<PrintWriter> print_writers,String whatToProcess, MatchAllData matchAllData,int WhichSide) {
 			
 		switch (config.getBroadcaster()) {
+		case Constants.ISPL_S4:
+			switch (whatToProcess.split(",")[2]) {
+			case CricketUtil.TOSS:
+				Ident_Line1 = CricketFunctions.generateTossResult(matchAllData, CricketUtil.FULL, CricketUtil.FIELD, CricketUtil.FULL,
+						CricketUtil.CHOSE).toUpperCase().split("&")[0].trim();
+				Ident_Line2 = " & " + CricketFunctions.generateTossResult(matchAllData, CricketUtil.FULL, CricketUtil.FIELD, CricketUtil.FULL,
+						CricketUtil.CHOSE).toUpperCase().split("&")[1].trim();
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$InfoAll$TopInfo$Side" + WhichSide + "$txt_Info*GEOM*TEXT SET " 
+						+ Ident_Line1 + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$InfoAll$BottomInfo$Side" + WhichSide + "$txt_Info*GEOM*TEXT SET " 
+						+ Ident_Line2 + "\0", print_writers);
+				break;
+			case "SUPEROVER":
+				Ident_Line1 = matchAllData.getSetup().getMatchIdent();
+				Ident_Line2 = "SUPER OVER";
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$InfoAll$TopInfo$Side" + WhichSide + "$txt_Info*GEOM*TEXT SET " 
+						+ Ident_Line1 + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$InfoAll$BottomInfo$Side" + WhichSide + "$txt_Info*GEOM*TEXT SET " 
+						+ Ident_Line2 + "\0", print_writers);
+				break;
+			case "VENUE":
+				Ident_Line1 = matchAllData.getSetup().getMatchIdent();
+				Ident_Line2 = "LIVE FROM " + matchAllData.getSetup().getVenueName();
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$InfoAll$TopInfo$Side" + WhichSide + "$txt_Info*GEOM*TEXT SET " 
+						+ Ident_Line1 + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$InfoAll$BottomInfo$Side" + WhichSide + "$txt_Info*GEOM*TEXT SET " 
+						+ Ident_Line2 + "\0", print_writers);
+				break;
+			case CricketUtil.TIED:
+				Ident_Line1 = matchAllData.getSetup().getMatchIdent();
+				Ident_Line2 = "MATCH TIED";
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$InfoAll$TopInfo$Side" + WhichSide + "$txt_Info*GEOM*TEXT SET " 
+						+ Ident_Line1 + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$InfoAll$BottomInfo$Side" + WhichSide + "$txt_Info*GEOM*TEXT SET " 
+						+ Ident_Line2 + "\0", print_writers);
+				break;	
+			case CricketUtil.RESULT:
+				Ident_Line1 = matchAllData.getSetup().getMatchIdent();
+				Ident_Line2 = CricketFunctions.GenerateMatchSummaryStatus(2, matchAllData, CricketUtil.SHORT, "", config.getBroadcaster(), true).getTargetOrResult().toUpperCase();
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$InfoAll$TopInfo$Side" + WhichSide + "$txt_Info*GEOM*TEXT SET " 
+						+ Ident_Line1 + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$InfoAll$BottomInfo$Side" + WhichSide + "$txt_Info*GEOM*TEXT SET " 
+						+ Ident_Line2 + "\0", print_writers);
+				break;
+			case "TARGET":
+				inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
+				Ident_Line1 = inning.getBatting_team().getTeamName1();
+				
+				if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.SUPER_OVER) && matchAllData.getSetup().getMaxOvers() == 1) {
+					Ident_Line2 = "NEED "+ CricketFunctions.GetTargetData(matchAllData).getTargetRuns() + " RUN"
+							+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getTargetRuns()).toUpperCase()  + " TO WIN THE SUPER OVER";
+				}else {
+					if(matchAllData.getSetup().getTargetOvers() != null && !matchAllData.getSetup().getTargetOvers().isEmpty()) {
+						Ident_Line2 = " NEED "+ CricketFunctions.GetTargetData(matchAllData).getTargetRuns() + " RUNS" + " TO WIN " + String.valueOf("FROM " 
+								+ CricketFunctions.GetTargetData(matchAllData).getTargetOvers()) + " OVERS" + (matchAllData.getSetup().getTargetType() != null 
+								&& !matchAllData.getSetup().getTargetType().isEmpty() ? " ("+ matchAllData.getSetup().getTargetType().toUpperCase()+")" : "");
+					}else {
+						Ident_Line2 = "NEED "+ CricketFunctions.GetTargetData(matchAllData).getTargetRuns() + " RUNS" + " TO WIN " + String.valueOf("FROM " 
+								+ CricketFunctions.GetTargetData(matchAllData).getTargetOvers()) + " OVERS";
+					}
+				}
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$InfoAll$TopInfo$Side" + WhichSide + "$txt_Info*GEOM*TEXT SET " 
+						+ Ident_Line1 + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$InfoAll$BottomInfo$Side" + WhichSide + "$txt_Info*GEOM*TEXT SET " 
+						+ Ident_Line2 + "\0", print_writers);
+				break;
+			}
+			break;
 		case Constants.VIDARBHA: case Constants.ODISHA:
 			if(WhichSide==1) {
 				this_animation.processAnimation(Constants.FRONT, print_writers, "Anim_InfoBar$IdentInfo$Change", "SHOW 0.0");

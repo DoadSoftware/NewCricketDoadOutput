@@ -78,6 +78,13 @@ public class Animation
 	public String getTypeOfGraphicsOnScreen(Configuration config,String whatToProcess)
 	{
 		switch (config.getBroadcaster().toUpperCase()) {
+		case Constants.ISPL_S4:
+			switch (whatToProcess.split(",")[0]) {
+			case "Control_F12": case "Shift_F12":
+			case "Alt_2": case "Alt_5": case "Alt_7":
+				return Constants.INFO_BAR;
+			}
+			break;
 		case Constants.T20_MUMBAI:
 			switch (whatToProcess.split(",")[0]) {
 			case "Alt_0": case "Alt_1": case "Alt_2": case "Alt_3": case "Alt_4": case "Alt_5": case "Alt_6": case "Alt_7": case "Alt_8": case "Alt_9":
@@ -287,6 +294,46 @@ public class Animation
 	public String ISPL_AnimateIn(String whatToProcess, List<PrintWriter> print_writers, Configuration config) throws InterruptedException, IOException
 	{
 		switch (config.getBroadcaster().toUpperCase()) {
+		case Constants.ISPL_S4:
+			switch (whatToProcess.split(",")[0]) {
+			case "Control_F12":
+//				if(this.infobar.isInfobar_on_screen() == true) {
+//					processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$In_Out", "CONTINUE");
+//					TimeUnit.MILLISECONDS.sleep(500);
+//					
+//				}else {
+//					processAnimation(Constants.FRONT, print_writers, "Anim_Ident$In_Out", "SHOW 0.0");
+//				}
+				
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials", "START");
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Ident", "START");
+				
+				this.infobar.setInfobar_on_screen(true);
+				caption.this_infobarGfx.infobar.setInfobar_on_screen(true);
+				caption.this_infobarGfx.infobar.setInfobar_status("IDENT");
+				break;
+			case "F12":	
+				if(this.infobar.isInfobar_on_screen()) {
+					//Ident
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$IdentToNormal", "CONTINUE");
+					
+					TimeUnit.MILLISECONDS.sleep(1500);
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Ident", "SHOW 0.0");
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Normal", "SHOW 1.860");
+				}else {
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials", "START");
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Normal", "START");
+
+				}
+				
+				this.infobar.setInfobar_on_screen(true);
+				caption.this_infobarGfx.infobar.setInfobar_on_screen(true);
+				caption.this_infobarGfx.infobar.setInfobar_status("INFOBAR");
+				this.infobar.setInfobar_pushed(false);
+				this.infobar.setInfobar_status(Constants.TWO_LINER_INFOBAR);
+				break;
+			}
+			break;
 		case Constants.ISPL:
 			switch (whatToProcess.split(",")[0]) {
 			case "Control_F12":
@@ -950,7 +997,7 @@ public class Animation
 		case Constants.T20_MUMBAI:
 			T20_MumbaiAnimateIn(whatToProcess, print_writers, config);
 			break;
-		case Constants.ISPL:
+		case Constants.ISPL: case Constants.ISPL_S4:
 			ISPL_AnimateIn(whatToProcess, print_writers, config);
 			break;
 		case Constants.LEGENDS: case Constants.ASSAM:
@@ -3192,6 +3239,28 @@ public class Animation
 		case Constants.T20_MUMBAI:
 			T20_MumbaiAnimateOut(whatToProcess, print_writers, config);
 			break;
+		case Constants.ISPL_S4:
+			switch (whatToProcess.split(",")[0]) {
+			case "Control_F12":
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials", "CONTINUE");
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Ident", "CONTINUE");
+				
+				this.infobar.setInfobar_on_screen(false);
+				caption.this_infobarGfx.infobar.setInfobar_on_screen(false);
+				caption.this_infobarGfx.infobar.setInfobar_status("");
+				break;
+			case "F12": //Infobar
+				if(infobar.isInfobar_on_screen() == true) {
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials", "CONTINUE");
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Normal", "CONTINUE");
+					infobar.setInfobar_on_screen(false);
+				}
+				this.whichGraphicOnScreen = "";
+				caption.this_infobarGfx.infobar.setInfobar_on_screen(false);
+				caption.this_infobarGfx.infobar.setInfobar_status("");
+				break;
+			}
+			break;
 		case Constants.ISPL:
 			switch (whatToProcess.split(",")[0]) {
 			case "Control_F12":
@@ -4855,6 +4924,33 @@ public class Animation
 			break;	
 		case Constants.T20_MUMBAI:
 			T20_MumbaiChangeOn(whatToProcess, print_writers, config);
+			break;
+		case Constants.ISPL_S4:
+			if(!whatToProcess.contains(",")) {
+				return CricketUtil.NO;
+			}
+			switch(whatToProcess.split(",")[0]) {
+			case "Shift_F12":
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Ident_Change", "START");
+				TimeUnit.MILLISECONDS.sleep(800);
+				break;
+			case "Alt_2":
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section1", "START");
+				break;
+			case "Alt_5":
+				if (caption.this_infobarGfx.infobar.getRight_full_section() == null || caption.this_infobarGfx.infobar.getRight_full_section().isEmpty()) {
+				    processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Section3$In_Out", "CONTINUE"); //Need Bowler Back
+				} else {
+				    processAnimation(Constants.FRONT, print_writers, (caption.this_infobarGfx.infobar.getLast_right_full_section() != null && 
+				    		!caption.this_infobarGfx.infobar.getLast_right_full_section().isEmpty())?"anim_Infobar$Change_Section3":"anim_Infobar$Section3$In_Out", "START");
+				    TimeUnit.MILLISECONDS.sleep(400);
+				}
+				caption.this_infobarGfx.infobar.setLast_right_full_section(caption.this_infobarGfx.infobar.getRight_full_section());
+				break;
+			case "Alt_7":
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section2", "START");
+				break;
+			}
 			break;
 		case Constants.ISPL:
 			if(!whatToProcess.contains(",")) {
@@ -6842,6 +6938,27 @@ public class Animation
 	public String CutBack(String whatToProcess,List<PrintWriter> print_writers, Configuration config) throws InterruptedException, IOException
 	{
 		switch (config.getBroadcaster().toUpperCase()) {
+		case Constants.ISPL_S4:
+			if(!whatToProcess.contains(",")) {
+				return CricketUtil.NO;
+			}
+			switch(whatToProcess.split(",")[0]) {
+			case "Shift_F12":
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Ident_Change", "SHOW 0.0");
+				break;
+			case "Alt_2":
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section1", "SHOW 0.0");
+				break;
+			case "Alt_5":
+				if(caption.this_infobarGfx.infobar.getRight_full_section() != null && !caption.this_infobarGfx.infobar.getRight_full_section().isEmpty()) {
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section3", "SHOW 0.0");
+				}
+				break;
+			case "Alt_7":
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section2", "SHOW 0.0");
+				break;
+			}
+			break;
 		case Constants.VIDARBHA: case Constants.ODISHA:
 
 			if(!whatToProcess.contains(",")) {
@@ -12796,6 +12913,22 @@ public class Animation
 	public String ResetAnimation(String whatToProcess, List<PrintWriter> print_writers, Configuration config) throws InterruptedException
 	{
 		switch (config.getBroadcaster().toUpperCase()) {
+		case Constants.ISPL_S4:
+			
+			if(whatToProcess.contains("CLEAR-ALL")) {
+				
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar", "SHOW 0.0");
+				
+				this.infobar.setInfobar_on_screen(false);
+				this.infobar.setInfobar_status("");
+				
+			}else if(whatToProcess.contains("CLEAR-INFOBAR_DATA")) {
+				caption.this_infobarGfx.infobar.setInfobar_on_screen(false);
+				caption.this_infobarGfx.infobar.setPowerplay_on_screen(false);
+			}
+			this.whichGraphicOnScreen = "";
+			this.specialBugOnScreen = "";
+			break;
 		case Constants.VIDARBHA: case Constants.ODISHA:
 
 			processAnimation(Constants.BACK, print_writers, "Anim_MatchId", "SHOW 0.0");
@@ -14829,7 +14962,7 @@ public class Animation
 				if(whichside == 1) {
 					switch(whatToProcess.split(",")[0]) {
 					case "9": case "Alt_Shift_Q":
-						previewCommands = "Plotter 1.000";
+						previewCommands = "Plotter 1.000 Plotter$In 0.940";
 						break;
 					case "Control_Shift_F10":
 						previewCommands = "Anim_Infobar$Push 0.500 LT_Manhattan$In_Out 1.420 LT_Manhattan$In 3.120 "
