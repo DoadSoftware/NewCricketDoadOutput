@@ -81,8 +81,11 @@ public class Animation
 		case Constants.ISPL_S4:
 			switch (whatToProcess.split(",")[0]) {
 			case "Control_F12": case "Shift_F12":
-			case "Alt_2": case "Alt_5": case "Alt_7":
+			case "Alt_1": case "Alt_2": case "Alt_5": case "Alt_7": case "Alt_c":
 				return Constants.INFO_BAR;
+				
+			case "Control_F8":
+				return Constants.MINIS;	
 			}
 			break;
 		case Constants.T20_MUMBAI:
@@ -331,6 +334,21 @@ public class Animation
 				caption.this_infobarGfx.infobar.setInfobar_status("INFOBAR");
 				this.infobar.setInfobar_pushed(false);
 				this.infobar.setInfobar_status(Constants.TWO_LINER_INFOBAR);
+				break;
+				
+			case "Control_F8":
+				processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Essentials", "START");
+				switch(caption.this_infobarGfx.infobar.getLof_section()) {
+				case "TAPE_BALL_FULL":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$TapeBallOver", "START");
+					break;
+				case "CHALLENGED_IDENT":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$ChallengeOver", "START");
+					break;
+				}
+				
+				whichGraphicOnScreen = whatToProcess;
+				caption.this_infobarGfx.infobar.setLast_lof_section(caption.this_infobarGfx.infobar.getLof_section());
 				break;
 			}
 			break;
@@ -3259,6 +3277,31 @@ public class Animation
 				caption.this_infobarGfx.infobar.setInfobar_on_screen(false);
 				caption.this_infobarGfx.infobar.setInfobar_status("");
 				break;
+				
+			case "Alt_c": case "Alt_1":
+				if(caption.this_infobarGfx.infobar.getSpecial_section() != null && !caption.this_infobarGfx.infobar.getSpecial_section().isEmpty()){
+					processAnimation(Constants.FRONT, print_writers, "Special_Overs$In_Out", "CONTINUE");
+					TimeUnit.MILLISECONDS.sleep(1000);
+					processAnimation(Constants.FRONT, print_writers, "Special_Overs", "SHOW 0.0");
+					caption.this_infobarGfx.infobar.setSpecial_section("");
+				}
+				break;
+				
+			case "Control_F8":
+				processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Essentials", "CONTINUE");
+				switch(caption.this_infobarGfx.infobar.getLast_lof_section()) {
+				case "TAPE_BALL_FULL":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$TapeBallOver", "CONTINUE");
+					break;
+				case "CHALLENGED_IDENT":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$ChallengeOver", "CONTINUE");
+					break;
+				}
+				
+				caption.this_infobarGfx.infobar.setLof_section("");
+				caption.this_infobarGfx.infobar.setLast_lof_section("");
+				whichGraphicOnScreen = "";
+				break;
 			}
 			break;
 		case Constants.ISPL:
@@ -4949,6 +4992,33 @@ public class Animation
 				break;
 			case "Alt_7":
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section2", "START");
+				break;
+			case "Alt_c": case "Alt_1":
+				processAnimation(Constants.FRONT, print_writers, "Special_Overs$In_Out", "START");
+				break;
+				
+			case "Control_F8":
+				if(caption.this_infobarGfx.infobar.getLast_lof_section() != null && !caption.this_infobarGfx.infobar.getLast_lof_section().isEmpty()) {
+					switch(caption.this_infobarGfx.infobar.getLast_lof_section()) {
+					case "TAPE_BALL_FULL":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$TapeBallOver", "START");
+						break;
+					case "CHALLENGED_IDENT":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$ChallengeOver", "START");
+						break;
+					}
+					
+					if(!caption.this_infobarGfx.infobar.getLast_lof_section().equalsIgnoreCase(caption.this_infobarGfx.infobar.getLof_section())) {
+						switch(caption.this_infobarGfx.infobar.getLof_section()) {
+						case "TAPE_BALL_FULL":
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$TapeBallOver", "START");
+							break;
+						case "CHALLENGED_IDENT":
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$ChallengeOver", "START");
+							break;
+						}
+					}
+				}
 				break;
 			}
 			break;
@@ -6956,6 +7026,35 @@ public class Animation
 				break;
 			case "Alt_7":
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section2", "SHOW 0.0");
+				break;
+				
+			case "Control_F8":
+				if(caption.this_infobarGfx.infobar.getLast_lof_section() != null && !caption.this_infobarGfx.infobar.getLast_lof_section().isEmpty()) {
+					switch(caption.this_infobarGfx.infobar.getLast_lof_section()) {
+					case "TAPE_BALL_FULL":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$TapeBallOver", "SHOW 0.0");
+						break;
+					case "CHALLENGED_IDENT":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$ChallengeOver", "SHOW 0.0");
+						break;
+					}
+					
+					if(!caption.this_infobarGfx.infobar.getLast_lof_section().equalsIgnoreCase(caption.this_infobarGfx.infobar.getLof_section())) {
+						switch(caption.this_infobarGfx.infobar.getLof_section()) {
+						case "TAPE_BALL_FULL":
+							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$TapeBallOver", "SHOW 0.800");
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$TapeBallOver", "SHOW 0.0");
+							break;
+						case "CHALLENGED_IDENT":
+							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$ChallengeOver", "SHOW 0.800");
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$ChallengeOver", "SHOW 0.0");
+							break;
+						}
+					}
+				}
+				
+				whichGraphicOnScreen = whatToProcess;
+				caption.this_infobarGfx.infobar.setLast_lof_section(caption.this_infobarGfx.infobar.getLof_section());
 				break;
 			}
 			break;
@@ -12918,6 +13017,9 @@ public class Animation
 			if(whatToProcess.contains("CLEAR-ALL")) {
 				
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar", "SHOW 0.0");
+				processAnimation(Constants.FRONT, print_writers, "anim_LOF", "SHOW 0.0");
+//				processAnimation(Constants.FRONT, print_writers, "Dynamic_Base", "SHOW 0.0");
+				processAnimation(Constants.FRONT, print_writers, "Change_LOF", "SHOW 0.0");
 				
 				this.infobar.setInfobar_on_screen(false);
 				this.infobar.setInfobar_status("");

@@ -58,6 +58,12 @@ public class Infobar {
 	private String right_full_section;
 	private String last_right_full_section;
 	
+	private String lof_section;
+	private String last_lof_section;
+	
+	private String special_section;
+	private String last_special_section;
+	
 	private String infobar_ident_section;
 	
 	private List<BattingCard> last_batsmen;
@@ -394,6 +400,30 @@ public class Infobar {
 	}
 	public void setLast_full_promo_section(String last_full_promo_section) {
 		this.last_full_promo_section = last_full_promo_section;
+	}
+	public String getLof_section() {
+		return lof_section;
+	}
+	public void setLof_section(String lof_section) {
+		this.lof_section = lof_section;
+	}
+	public String getLast_lof_section() {
+		return last_lof_section;
+	}
+	public void setLast_lof_section(String last_lof_section) {
+		this.last_lof_section = last_lof_section;
+	}
+	public String getSpecial_section() {
+		return special_section;
+	}
+	public void setSpecial_section(String special_section) {
+		this.special_section = special_section;
+	}
+	public String getLast_special_section() {
+		return last_special_section;
+	}
+	public void setLast_special_section(String last_special_section) {
+		this.last_special_section = last_special_section;
 	}
 	
 }

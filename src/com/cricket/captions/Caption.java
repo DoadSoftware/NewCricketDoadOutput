@@ -1063,6 +1063,12 @@ public class Caption
 				break;	
 			case "Alt_1": // Infobar Left 
 				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL_S4:
+					whichSide = (this_infobarGfx.infobar.getSpecial_section() != null && !this_infobarGfx.infobar.getSpecial_section().isEmpty()) ? 2 : 1;
+					
+					this_infobarGfx.infobar.setSpecial_section("SWING_BALL_OVER");
+					status = this_infobarGfx.populateSwingBallOverSection(false,print_writers, matchAllData, whichSide);
+					break;
 				case Constants.VIDARBHA: case Constants.ODISHA:
 					System.out.println("this_infobarGfx.infobar.getFull_section()1111 = " + this_infobarGfx.infobar.getFull_section());
 					if(this_infobarGfx.infobar.getFull_section() != null && !this_infobarGfx.infobar.getFull_section().isEmpty()) {
@@ -1167,11 +1173,21 @@ public class Caption
 				}
 				break;
 			case "Control_F8":
-				if(config.getWhichInfobar().equalsIgnoreCase("LOF_INFOBAR")) {
-					this_lofInfobarGfx.infobar.setMiddle_section(whatToProcess.split(",")[2]);
-					status = this_lofInfobarGfx.populateTapeBall(print_writers,matchAllData,whichSide);
-				}else {
-					status = this_infobarGfx.populateTapeBall(print_writers,matchAllData);
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL_S4:
+					System.out.println("whichSide " + whichSide);
+					
+					this_infobarGfx.infobar.setLof_section(whatToProcess.split(",")[2]);
+					status = this_infobarGfx.populateTapeBall(print_writers, matchAllData, whichSide);
+					break;
+				case Constants.ISPL:
+					if(config.getWhichInfobar().equalsIgnoreCase("LOF_INFOBAR")) {
+						this_lofInfobarGfx.infobar.setMiddle_section(whatToProcess.split(",")[2]);
+						status = this_lofInfobarGfx.populateTapeBall(print_writers,matchAllData,whichSide);
+					}else {
+						status = this_infobarGfx.populateTapeBall(print_writers,matchAllData,whichSide);
+					}
+					break;
 				}
 				break;
 				
@@ -1706,18 +1722,44 @@ public class Caption
 				}
 				break;
 			case "Alt_c":
-				if(config.getWhichInfobar().equalsIgnoreCase("LOF_INFOBAR")) {
-					this_lofInfobarGfx.infobar.setMiddle_section(whatToProcess.split(",")[3]);
-					this_lofInfobarGfx.challengedRuns = Integer.valueOf(whatToProcess.split(",")[2]);
-					status = this_lofInfobarGfx.populateChallengedSection(false,print_writers, matchAllData, whichSide);
-				}else {
-					this_infobarGfx.infobar.setMiddle_section("CHALLENGED_RUNS");
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL_S4:
+					whichSide = (this_infobarGfx.infobar.getSpecial_section() != null && !this_infobarGfx.infobar.getSpecial_section().isEmpty()) ? 2 : 1;
+					
+					this_infobarGfx.infobar.setSpecial_section("CHALLENGED_RUNS");
 					this_infobarGfx.challengedRuns = Integer.valueOf(whatToProcess.split(",")[2]);
 					status = this_infobarGfx.populateChallengedSection(false,print_writers, matchAllData, whichSide);
+					break;
+				case Constants.ISPL:
+					if(config.getWhichInfobar().equalsIgnoreCase("LOF_INFOBAR")) {
+						this_lofInfobarGfx.infobar.setMiddle_section(whatToProcess.split(",")[3]);
+						this_lofInfobarGfx.challengedRuns = Integer.valueOf(whatToProcess.split(",")[2]);
+						status = this_lofInfobarGfx.populateChallengedSection(false,print_writers, matchAllData, whichSide);
+					}else {
+						this_infobarGfx.infobar.setMiddle_section("CHALLENGED_RUNS");
+						this_infobarGfx.challengedRuns = Integer.valueOf(whatToProcess.split(",")[2]);
+						status = this_infobarGfx.populateChallengedSection(false,print_writers, matchAllData, whichSide);
+					}
+					break;
 				}
 				break;
 			case "Alt_6":
 				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL_S4:
+					whichSide = (this_infobarGfx.infobar.getFull_section() != null && !this_infobarGfx.infobar.getFull_section().isEmpty() 
+		            && !this_infobarGfx.infobar.getFull_section().equalsIgnoreCase(whatToProcess.split(",")[2])) ? 2 : 1;
+					
+					if(!whatToProcess.split(",")[2].equalsIgnoreCase("BLANK")) {
+						
+						this_infobarGfx.infobar.setFull_section(whatToProcess.split(",")[2]);
+						switch(whatToProcess.split(",")[2]) {
+						
+						}
+					}else {
+						this_infobarGfx.infobar.setFull_section("");
+					}
+					status = this_infobarGfx.populateFullSection(false,print_writers, matchAllData, whichSide);
+					break;
 				case Constants.T20_MUMBAI:
 					if(this_infobarGfx.infobar.getFull_section().equalsIgnoreCase("BLANK") && 
 							whatToProcess.split(",")[2].equalsIgnoreCase("BLANK")) {
