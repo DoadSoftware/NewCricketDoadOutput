@@ -151,7 +151,7 @@ public class Caption
 			switch (whatToProcess.split(",")[0]) {
 			case "Control_Shift_F11":
 				switch (config.getBroadcaster().toUpperCase()) {
-				case Constants.ISPL:
+				case Constants.ISPL: case Constants.ISPL_S4:
 					status = this_bugsAndMiniGfx.populateDRSDecision(whatToProcess, whichSide, matchAllData);
 					break;
 				}
@@ -173,7 +173,7 @@ public class Caption
 				break;
 			case "Control_Alt_3":
 				switch (config.getBroadcaster().toUpperCase()) {
-				case Constants.ISPL:
+				case Constants.ISPL: case Constants.ISPL_S4:
 					if(config.getWhichInfobar().equalsIgnoreCase("LOF_INFOBAR")) {
 						this_lofInfobarGfx.infobar.setFull_section("NINE_COUNTER");
 						status = this_lofInfobarGfx.Counter(print_writers, matchAllData, whichSide);
@@ -187,7 +187,7 @@ public class Caption
 				case Constants.APL: case Constants.VIDARBHA: case Constants.ODISHA: case Constants.AFG_T20:
 					status = this_bugsAndMiniGfx.populateFourCounter(whatToProcess, whichSide, matchAllData);
 					break;
-				case Constants.ISPL:
+				case Constants.ISPL: case Constants.ISPL_S4:
 					if(config.getWhichInfobar().equalsIgnoreCase("LOF_INFOBAR")) {
 						this_lofInfobarGfx.infobar.setFull_section("FOUR_COUNTER");
 						status = this_lofInfobarGfx.Counter(print_writers, matchAllData, whichSide);
@@ -197,7 +197,7 @@ public class Caption
 				break;	
 			case "6":
 				switch (config.getBroadcaster().toUpperCase()) {
-				case Constants.ISPL:
+				case Constants.ISPL: case Constants.ISPL_S4:
 					if(config.getWhichInfobar().equalsIgnoreCase("LOF_INFOBAR")) {
 						this_lofInfobarGfx.infobar.setFull_section("SIXES_COUNTER");
 						status = this_lofInfobarGfx.Counter(print_writers, matchAllData, whichSide);
@@ -390,7 +390,7 @@ public class Caption
 				
 			case "F1": // Scorecard FF
 				switch(config.getBroadcaster()) {
-				case Constants.ISPL:
+				case Constants.ISPL: case Constants.ISPL_S4:
 					if(whatToProcess.split(",").length>=6) {
 						this_fullFramesGfx.batperformer_id = Integer.valueOf(whatToProcess.split(",")[3]);
 						this_fullFramesGfx.ballperformer_id = Integer.valueOf(whatToProcess.split(",")[4]);
@@ -410,7 +410,7 @@ public class Caption
 				break;
 			case "F2": // Bowling FF
 				switch(config.getBroadcaster()){
-				case Constants.ISPL:
+				case Constants.ISPL: case Constants.ISPL_S4:
 					this_fullFramesGfx.WhichBallCard = whatToProcess.split(",")[2];
 					break;
 				}
@@ -465,7 +465,7 @@ public class Caption
 				case Constants.ICC_U19_2023:
 					status = this_lowerThirdGfx.PopulateBatBallGriff(whatToProcess,whichSide, matchAllData);
 					break;
-				case Constants.ISPL:
+				case Constants.ISPL: case Constants.ISPL_S4:
 					this_lofInfobarGfx.infobar.setMiddle_section("BAT_GRIFF");
 					status = this_lofInfobarGfx.populateGriff(whatToProcess, whichSide, matchAllData);
 					break;
@@ -483,7 +483,7 @@ public class Caption
 				case Constants.ICC_U19_2023:  
 					status = this_lowerThirdGfx.PopulateBatBallGriff(whatToProcess,whichSide, matchAllData);
 					break;
-				case Constants.ISPL:
+				case Constants.ISPL: case Constants.ISPL_S4:
 					this_lofInfobarGfx.infobar.setMiddle_section("BALL_GRIFF");
 					status = this_lofInfobarGfx.populateGriff(whatToProcess, whichSide, matchAllData);
 					break;
@@ -584,7 +584,7 @@ public class Caption
 					status = this_lofInfobarGfx.populateInfobar(print_writers,whatToProcess,matchAllData,whichSide);
 				}else {
 					switch(config.getBroadcaster()) {
-					case Constants.LEGENDS: case Constants.ASSAM: case Constants.ISPL:  case Constants.MPL: case Constants.APL:
+					case Constants.LEGENDS: case Constants.ASSAM: case Constants.ISPL: case Constants.ISPL_S4:  case Constants.MPL: case Constants.APL:
 						this_infobarGfx.infobar.setLeft_bottom(whatToProcess.split(",")[0]);
 						break;
 					}
@@ -708,7 +708,7 @@ public class Caption
 			case "Control_F11": //MATCH SUMMARY
 				System.out.println("whatToProcess - " + whatToProcess);
 				switch(config.getBroadcaster()) {
-				case Constants.BENGAL_T20: case Constants.NPL: case Constants.ISPL: case Constants.MPL: case Constants.APL: case Constants.T20_MUMBAI: case Constants.AFG_T20:
+				case Constants.BENGAL_T20: case Constants.NPL: case Constants.ISPL: case Constants.ISPL_S4: case Constants.MPL: case Constants.APL: case Constants.T20_MUMBAI: case Constants.AFG_T20:
 					this_fullFramesGfx.WhichType = whatToProcess.split(",")[2];
 					break;
 				}
@@ -887,7 +887,7 @@ public class Caption
 				case Constants.APL: case Constants.VIDARBHA: case Constants.ODISHA: case Constants.AFG_T20:
 					status = this_lowerThirdGfx.populateL3PhaseWise(whatToProcess,whichSide,matchAllData);
 					break;
-				case Constants.ICC_U19_2023: case Constants.ISPL:
+				case Constants.ICC_U19_2023: case Constants.ISPL: case Constants.ISPL_S4:
 					status = this_lowerThirdGfx.populateL3rdPowerPlay(whatToProcess,whichSide,matchAllData);
 					break;
 				}
@@ -1052,7 +1052,7 @@ public class Caption
 				break;
 			case "Control_Shift_F10":
 				switch (config.getBroadcaster().toUpperCase()) {
-				case Constants.ISPL:
+				case Constants.ISPL: case Constants.ISPL_S4:
 					status = this_lowerThirdGfx.LtManhattanISPL(print_writers, matchAllData, Integer.valueOf(whatToProcess.split(",")[1]));
 					break;
 				case Constants.NPL: case Constants.MPL: case Constants.APL:
@@ -1119,7 +1119,7 @@ public class Caption
 						status = this_infobarGfx.populateFullSection(false,print_writers, matchAllData, whichSide);
 					}
 					break;
-				case Constants.ISPL:
+				case Constants.ISPL: //case Constants.ISPL_S4:
 					if(config.getWhichInfobar().equalsIgnoreCase("LOF_INFOBAR")) {
 						if(this_lofInfobarGfx.infobar.getFull_section() != null && !this_lofInfobarGfx.infobar.getFull_section().isEmpty()) {
 							if(!this_lofInfobarGfx.infobar.getFull_section().equalsIgnoreCase(whatToProcess.split(",")[2])) {
@@ -1180,7 +1180,7 @@ public class Caption
 					this_infobarGfx.infobar.setLof_section(whatToProcess.split(",")[2]);
 					status = this_infobarGfx.populateTapeBall(print_writers, matchAllData, whichSide);
 					break;
-				case Constants.ISPL:
+				case Constants.ISPL: //case Constants.ISPL_S4:
 					if(config.getWhichInfobar().equalsIgnoreCase("LOF_INFOBAR")) {
 						this_lofInfobarGfx.infobar.setMiddle_section(whatToProcess.split(",")[2]);
 						status = this_lofInfobarGfx.populateTapeBall(print_writers,matchAllData,whichSide);
@@ -1326,7 +1326,7 @@ public class Caption
 					this_infobarGfx.infobar.setFull_section("");
 					break;
 
-				case Constants.ISPL:
+				case Constants.ISPL: //case Constants.ISPL_S4:
 					this_lofInfobarGfx.whichInning = Integer.valueOf(whatToProcess.split(",")[1]);
 					if(config.getWhichInfobar().equalsIgnoreCase("LOF_INFOBAR")) {
 						if(this_lofInfobarGfx.infobar.getMiddle_section().equalsIgnoreCase(CricketUtil.BATSMAN)) {
@@ -1490,7 +1490,7 @@ public class Caption
 				
 			case "Control_5":
 				switch (config.getBroadcaster().toUpperCase()) {
-				case Constants.ISPL:
+				case Constants.ISPL: case Constants.ISPL_S4:
 					if(this_lofInfobarGfx.infobar.getFull_section() != null && !this_lofInfobarGfx.infobar.getFull_section().isEmpty()) {
 						if(!this_lofInfobarGfx.infobar.getFull_section().equalsIgnoreCase("LINE_UP")) {
 							whichSide = 2;
@@ -1519,7 +1519,7 @@ public class Caption
 						break;
 					}
 					break;
-				case Constants.ISPL:
+				case Constants.ISPL: case Constants.ISPL_S4:
 					switch (whatToProcess.split(",")[0]) {
 					case "Control_6": 
 						this_lofInfobarGfx.infobar.setMiddle_section("HOWOUT");
@@ -2060,7 +2060,7 @@ public class Caption
 						status = "IN Alt+2 Section BASTMAN/BOWLER NOT SELECTED";
 					}
 					break;	
-				case Constants.ISPL:
+				case Constants.ISPL: case Constants.ISPL_S4:
 //					whichSide = 1;
 //					this_infobarGfx.infobar.setRight_section(whatToProcess.split(",")[2]);
 //					status = this_infobarGfx.populateVizInfobarRightSection(false,print_writers, matchAllData, whichSide, 0);
@@ -2123,7 +2123,7 @@ public class Caption
 						status = this_infobarGfx.populateVizInfobarMiddleSection(false,print_writers, matchAllData, whichSide);
 					}
 					break;
-				case Constants.ICC_U19_2023: case Constants.ISPL: case Constants.LEGENDS: case Constants.ASSAM: case Constants.MPL:
+				case Constants.ICC_U19_2023: case Constants.ISPL: case Constants.ISPL_S4: case Constants.LEGENDS: case Constants.ASSAM: case Constants.MPL:
 				case Constants.APL:
 					if(config.getWhichInfobar().equalsIgnoreCase("LOF_INFOBAR")) {
 						if(this_lofInfobarGfx.infobar.getFull_section() != null && !this_lofInfobarGfx.infobar.getFull_section().isEmpty()) {
@@ -2154,7 +2154,7 @@ public class Caption
 					this_infobarGfx.infobarStatsId = Integer.valueOf(whatToProcess.split(",")[2]);
 					status = this_infobarGfx.populateVizInfobarMiddleSection(false,print_writers, matchAllData, whichSide);
 					break;	
-//				case Constants.ISPL:
+//				case Constants.ISPL: case Constants.ISPL_S4:
 //					if(this_infobarGfx.infobar.getFull_section() != null && !this_infobarGfx.infobar.getFull_section().isEmpty()) {
 //						if(this_infobarGfx.infobarStatsId != Integer.valueOf(whatToProcess.split(",")[2])) {
 //							whichSide = 2;
@@ -2202,7 +2202,7 @@ public class Caption
 						status = this_infobarGfx.populateVizInfobarMiddleSection(false,print_writers, matchAllData, whichSide);
 					}
 					break;
-				case Constants.ICC_U19_2023: case Constants.ISPL: case Constants.LEGENDS: case Constants.ASSAM: case Constants.MPL:
+				case Constants.ICC_U19_2023: case Constants.ISPL: case Constants.ISPL_S4: case Constants.LEGENDS: case Constants.ASSAM: case Constants.MPL:
 				case Constants.APL: case Constants.VIDARBHA: case Constants.ODISHA:
 					if(config.getWhichInfobar().equalsIgnoreCase("LOF_INFOBAR")) {
 						if(this_lofInfobarGfx.infobar.getFull_section() != null && !this_lofInfobarGfx.infobar.getFull_section().isEmpty()) {
@@ -2281,7 +2281,7 @@ public class Caption
 					this_infobarGfx.Comms_Name = whatToProcess;
 					status = this_infobarGfx.populateVizInfobarMiddleSection(false,print_writers, matchAllData, whichSide);
 					break;	
-//				case Constants.ISPL:
+//				case Constants.ISPL: case Constants.ISPL_S4:
 //					if(this_infobarGfx.infobar.getFull_section() != null && !this_infobarGfx.infobar.getFull_section().isEmpty()) {
 //						whichSide = 2;
 //					}else {

@@ -378,7 +378,7 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 			switch(dataToProcess) {
 			case 'F1':
 				switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'ISPL': case 'VIDARBHA': case 'ODISHA':
+				case 'ISPL': case 'ISPL_S4': case 'VIDARBHA': case 'ODISHA':
 					addItemsToList(dataToProcess,null);
 					break;
 				default:
@@ -389,7 +389,7 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 				break;
 			case 'F2':	
 		      switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'ISPL':
+				case 'ISPL': case 'ISPL_S4':
 					addItemsToList(dataToProcess,null);
 					break;
 				default:
@@ -415,14 +415,14 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 					dataToProcess = dataToProcess + ',' + document.getElementById('which_inning').value;
 					processCricketProcedures("POPULATE-GRAPHICS", dataToProcess);
 					break;
-				case 'BENGAL-T20': case 'NPL': case 'ISPL':  case 'MPL': case 'APL': case 'T20_MUMBAI': case 'AFG-T20':
+				case 'BENGAL-T20': case 'NPL': case 'ISPL': case 'ISPL_S4':  case 'MPL': case 'APL': case 'T20_MUMBAI': case 'AFG-T20':
 					addItemsToList(dataToProcess,null);
 					break;
 				}
 				break;
 			case 'p':
 				switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'T20_MUMBAI': case 'ISPL': 
+				case 'T20_MUMBAI': case 'ISPL': case 'ISPL_S4':
 					dataToProcess = dataToProcess + ',' + document.getElementById('which_inning').value;
 					processCricketProcedures("POPULATE-GRAPHICS", dataToProcess);
 					break;
@@ -449,14 +449,14 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 					dataToProcess = dataToProcess + ',' + document.getElementById('which_inning').value
 					processCricketProcedures("POPULATE-GRAPHICS", dataToProcess);
 					break;
-				case 'ICC-U19-2023': case 'ISPL': case 'T20_MUMBAI':
+				case 'ICC-U19-2023': case 'ISPL': case 'ISPL_S4': case 'T20_MUMBAI':
 					addItemsToList(dataToProcess,null); 
 					break;
 				}
 				break;
 			case 'F7':
 				switch($('#selected_broadcaster').val().toUpperCase()){
-					case 'BENGAL-T20': case 'NPL': case 'ISPL': case 'LEGENDS-90': case 'ASSAM-T20':  case 'MPL': case 'T20_MUMBAI': case 'APL': 
+					case 'BENGAL-T20': case 'NPL': case 'ISPL': case 'ISPL_S4': case 'LEGENDS-90': case 'ASSAM-T20':  case 'MPL': case 'T20_MUMBAI': case 'APL': 
 					case 'VIDARBHA': case 'AFG-T20': case 'ODISHA':
 					addItemsToList(dataToProcess,null); 
 					break;
@@ -464,7 +464,7 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 			break;		
 			case 'F11':
 				switch($('#selected_broadcaster').val().toUpperCase()){
-					case 'BENGAL-T20': case 'NPL': case 'ISPL': case 'LEGENDS-90': case 'ASSAM-T20':  case 'MPL': case 'T20_MUMBAI': case 'APL': 
+					case 'BENGAL-T20': case 'NPL': case 'ISPL': case 'ISPL_S4': case 'LEGENDS-90': case 'ASSAM-T20':  case 'MPL': case 'T20_MUMBAI': case 'APL': 
 					case 'VIDARBHA': case 'AFG-T20': case 'ODISHA':
 					addItemsToList(dataToProcess,null); 
 					break;
@@ -472,7 +472,7 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 			break;
 			case "p":
 			  switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'ISPL':
+				case 'ISPL': case 'ISPL_S4':
 					processCricketProcedures("POPULATE-GRAPHICS", 
 					dataToProcess + ',' + document.getElementById('which_inning').value);
 					break;
@@ -483,7 +483,7 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 				break;
 			case 'Control_7': case 'Control_8':
 				switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'ISPL':
+				case 'ISPL': case 'ISPL_S4':
 					addItemsToList(dataToProcess,null);
 					break;
 			 	}
@@ -1144,7 +1144,7 @@ function setPlayerInDropdown(dataToProcess) {
 function setDropdownOptionToSelectOptionArray(whichInput, whichIndex)
 {
 	switch($('#selected_broadcaster').val().toUpperCase()){
-		case 'ISPL':
+		case 'ISPL': case 'ISPL_S4':
 			isSplitScorecard = false;
 			if($('#' + $(whichInput).attr('id') + ' option:selected').val() == 'SPLIT'){
 				isSplitScorecard = true;
@@ -2822,7 +2822,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			select.name = select.id;
 			
 			switch($('#selected_broadcaster').val().toUpperCase()){
-			case 'ISPL': case 'T20_MUMBAI':
+			case 'ISPL': case 'ISPL_S4': case 'T20_MUMBAI':
 				option = document.createElement('option');
 	            option.value = 'normalsummary';
 	            option.text = 'Normal Summary';
@@ -2860,7 +2860,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			break;
 			case 'F1':
 				switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'ISPL':
+				case 'ISPL': case 'ISPL_S4':
 					if(isSplitScorecard){
 						select = document.createElement('select');
 						select.id = 'selectBatter';
@@ -7571,7 +7571,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					
 					cellCount = cellCount + 1;
 					break;
-				case 'ISPL':
+				case 'ISPL': case 'ISPL_S4':
 					header_text.innerHTML = 'POWERPLAY';
 	
 					select = document.createElement('select');
@@ -7653,7 +7653,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 		case 'u':
 			
 			switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'ISPL': case 'BENGAL-T20': case 'NPL': case 'LEGENDS-90': case 'ASSAM-T20':  case 'MPL':case 'T20_MUMBAI':
+				case 'ISPL': case 'ISPL_S4': case 'BENGAL-T20': case 'NPL': case 'LEGENDS-90': case 'ASSAM-T20':  case 'MPL':case 'T20_MUMBAI':
 				case 'APL': case 'VIDARBHA': case 'AFG-T20': case 'ODISHA':
 					header_text.innerHTML = '30-50 SPLIT';
 			
@@ -8007,7 +8007,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			select.id = 'selectTeams';
 			select.name = select.id;
 			switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'ISPL': case 'ICC-U19-2023':
+				case 'ISPL': case 'ISPL_S4': case 'ICC-U19-2023':
 					option = document.createElement('option');
 					option.value = session_match.setup.homeTeam.teamName4 + '-' + 'BAT';
 					option.text = session_match.setup.homeTeam.teamName4 + '-' + 'BAT';
@@ -8638,7 +8638,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					num = 0;
 					
 					switch($('#selected_broadcaster').val().toUpperCase()){
-					case 'ISPL':
+					case 'ISPL': case 'ISPL_S4':
 						for(i=0;i<dataToProcess.length;i++){
 							if(dataToProcess[i].ballsBowled>=36){
 								if(num<5){
@@ -9278,7 +9278,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 				break;
 			case 'Shift_F11':
 				switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'ISPL': case 'T20_MUMBAI':
+				case 'ISPL': case 'ISPL_S4': case 'T20_MUMBAI':
 					select = document.createElement('select');
 					select.id = 'selectpreSummary';
 					select.name = select.id;
@@ -10170,7 +10170,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					option.text = 'This Match - Second (Catches)';
 					select.appendChild(option);
 				 	break;*/
-				 case 'ISPL': case 'T20_MUMBAI':
+				 case 'ISPL': case 'ISPL_S4': case 'T20_MUMBAI':
 				 	option = document.createElement('option');
 					option.value = 'THIS_MATCH';
 					option.text = 'This Match';
@@ -10425,7 +10425,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					option.text = 'IT20';
 					select.appendChild(option);
 					break;
-				case 'ISPL':
+				case 'ISPL': case 'ISPL_S4':
 					option = document.createElement('option');
 					option.value = 'ISPL S1';
 					option.text = 'ISPL S1';
@@ -10744,7 +10744,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 						].forEach(([value, text]) => addOption(value, text));
 						break;
 
-					case 'ISPL':
+					case 'ISPL': case 'ISPL_S4':
 						[['THIS_SERIES', 'THIS SERIES'],
 							['SINGLE_DATA', 'SINGLE DATA'],
 							['ISPL S2', 'ISPL S2'],
@@ -11121,7 +11121,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 							].forEach(([value, text]) => addOption(value, text));
 							break;
 
-						case 'ISPL':
+						case 'ISPL': case 'ISPL_S4':
 							[
 								['THIS_SERIES', 'THIS SERIES'],
 								['THIS_SERIES_TAPE_BALL', 'THIS SERIES ISPL BALL'],
@@ -11349,7 +11349,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					option.text = 'IT20';
 					select.appendChild(option);
 					break;
-				case 'ISPL':
+				case 'ISPL': case 'ISPL_S4':
 					option = document.createElement('option');
 					option.value = 'ISPL S1';
 					option.text = 'ISPL S1';

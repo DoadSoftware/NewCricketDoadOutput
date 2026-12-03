@@ -83,9 +83,23 @@ public class Animation
 			case "Control_F12": case "Shift_F12":
 			case "Alt_1": case "Alt_2": case "Alt_5": case "Alt_7": case "Alt_c":
 				return Constants.INFO_BAR;
-				
+			
 			case "Control_F8":
-				return Constants.MINIS;	
+				return Constants.MINIS;
+			case "F5": case "F6": case "F7": case "F8": case "F9": case "F10": case "F11": case "Alt_F8": case "Control_F5": case "Control_F9": 
+			case "Control_a":  case "Control_F3": case "Alt_k": case "Alt_Shift_L": case "Shift_F3": case "u": case "d": case "e": case "q": 
+			case "Shift_F5": case "Shift_F9": case "Alt_F12": case "Control_g": case "Control_h": case "j": case "Control_F6": case "Shift_F6":
+			case "Control_s": case "Alt_d": case "Alt_l": case "Control_f": case "Control_q": case "l": case "Control_Shift_F9": case "a": case "Control_F2":
+			case "Alt_a": case "Alt_s":case "Shift_E": case "Alt_q": case "Alt_F6": case "Shift_A":  case "Shift_R": case "Shift_U": case "Shift_F7": 
+			case "Alt_w": case "Control_j": case "Alt_i": case "Alt_j": case "b": case "Control_i": case "Alt_Shift_D":case "Alt_Shift_E": case "Alt_Shift_F":
+			case "Alt_Shift_G":case "Alt_Shift_H": case "Alt_Shift_O": case "Alt_Shift_B": case "Control_u": case "Shift_G": case "Shift_W":
+			case "Control_Shift_X": case "Shift_I": case "Control_Shift_F10":
+				switch (whatToProcess.split(",")[0]) {
+				case "q": case "Control_q": case "Alt_q": case "Shift_F7": case "Control_Shift_F9":// Boundary L3rd
+					return Constants.BOUNDARIES + Constants.LOWER_THIRD;
+				default:
+					return Constants.LOWER_THIRD;
+				}	
 			}
 			break;
 		case Constants.T20_MUMBAI:
@@ -299,6 +313,28 @@ public class Animation
 		switch (config.getBroadcaster().toUpperCase()) {
 		case Constants.ISPL_S4:
 			switch (whatToProcess.split(",")[0]) {
+			case "ArrowLeft":
+				if(this.infobar.isInfobar_on_screen() == true) {
+					switch (whatToProcess.split(",")[0]) {
+					case "ArrowLeft":
+						if(this.infobar.getInfobar_status().equalsIgnoreCase(Constants.TWO_LINER_INFOBAR)) {
+							processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Shrink", "START");
+							this.infobar.setInfobar_status(Constants.FORCED + Constants.SHRUNK_INFOBAR);
+						}
+						break;
+					}
+				}
+				break;
+			case "ArrowRight":
+				if(this.infobar.isInfobar_on_screen() == true) {
+					switch (whatToProcess.split(",")[0]) {
+					case "ArrowRight":
+						processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Shrink", "CONTINUE REVERSE");
+						this.infobar.setInfobar_status(Constants.TWO_LINER_INFOBAR);
+						break;
+					}
+				}
+				break;
 			case "Control_F12":
 //				if(this.infobar.isInfobar_on_screen() == true) {
 //					processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$In_Out", "CONTINUE");
@@ -350,6 +386,39 @@ public class Animation
 				whichGraphicOnScreen = whatToProcess;
 				caption.this_infobarGfx.infobar.setLast_lof_section(caption.this_infobarGfx.infobar.getLof_section());
 				break;
+			case "F5": case "F6": case "F7": case "F9": case "F11": case "Control_F2":
+			case "Control_F5": case "Control_F9": case "Control_a":  case "Control_F3": case "Alt_k":
+			case "Shift_F3": case "u": case "d": case "e": case "Shift_F5": case "Shift_F9": case "Alt_F12":
+			case "Control_h":  case "Control_F6": case "Shift_F6": case "Control_s": case "Control_f":  case "Shift_E": 
+			case "Alt_F8": case "F8": case "F10": case "a":
+				
+				if(this.infobar.isInfobar_on_screen() == true) {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Position_With_Graphics*"
+						+ "TRANSFORMATION*POSITION*X SET 180.0 \0",print_writers);
+				}else {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Position_With_Graphics*"
+							+ "TRANSFORMATION*POSITION*X SET 0.0 \0",print_writers);
+				}
+				
+				if(!infobar.getInfobar_status().equalsIgnoreCase(Constants.FORCED+Constants.SHRUNK_INFOBAR)) {
+					AnimateIn("ArrowLeft" + ",", print_writers, config); // Shrink infobar
+					TimeUnit.MILLISECONDS.sleep(1000);
+					infobar.setInfobar_status(Constants.SHRUNK_INFOBAR);
+				}
+				
+				if(audioenabled.equalsIgnoreCase("TRUE")) {
+					processAnimation(Constants.FRONT, print_writers, "Audio$In", "START");
+				}
+				
+				processAnimation(Constants.FRONT, print_writers, "Anim_Lower_Third", "START");
+				this.whichGraphicOnScreen = whatToProcess;
+				break;
+			case "Control_Shift_F11":
+				AnimateIn("ArrowDown,", print_writers, config); // Push infobar
+				TimeUnit.MILLISECONDS.sleep(500);
+				processAnimation(Constants.FRONT, print_writers, "Anim_DRS_Bug$In_Out", "START");
+				this.whichGraphicOnScreen = whatToProcess;
+				break;	
 			}
 			break;
 		case Constants.ISPL:
@@ -3302,6 +3371,27 @@ public class Animation
 				caption.this_infobarGfx.infobar.setLast_lof_section("");
 				whichGraphicOnScreen = "";
 				break;
+			case "F5": case "F6": case "F7": case "F9": case "F11": case "Control_F2":
+			case "Control_F5": case "Control_F9": case "Control_a":  case "Control_F3": case "Alt_k":
+			case "Shift_F3": case "u": case "d": case "e": case "Shift_F5": case "Shift_F9": case "Alt_F12":
+			case "Control_h":  case "Control_F6": case "Shift_F6": case "Control_s": case "Control_f":  case "Shift_E": 
+			case "Alt_F8": case "F8": case "F10": case "a":	case "Alt_Shift_F5":
+				processAnimation(Constants.FRONT, print_writers, "Anim_Lower_Third", "CONTINUE");
+				
+				if(!infobar.getInfobar_status().equalsIgnoreCase(Constants.FORCED+Constants.SHRUNK_INFOBAR)) {
+					TimeUnit.MILLISECONDS.sleep(1000);
+					AnimateIn("ArrowRight" + ",", print_writers, config); // Restore infobar
+					infobar.setInfobar_status(Constants.TWO_LINER_INFOBAR);
+				}
+				
+				this.whichGraphicOnScreen = "";
+				break;
+			case "Control_Shift_F11":
+				AnimateIn("ArrowUp,", print_writers, config); // Push infobar
+				processAnimation(Constants.FRONT, print_writers, "Anim_DRS_Bug$In_Out", "CONTINUE");
+				this.whichGraphicOnScreen = "";
+				caption.this_bugsAndMiniGfx.isVisited = false;
+				break;	
 			}
 			break;
 		case Constants.ISPL:
@@ -5020,6 +5110,21 @@ public class Animation
 					}
 				}
 				break;
+			case "F5": case "F6": case "F7": case "F9": case "F11": case "Control_F2": case "Control_F5": case "Control_F9": case "Control_a":  
+			case "Control_F3": case "Alt_k": case "Shift_F3": case "u": case "d": case "e": case "Shift_F5": case "Shift_F9": case "Alt_F12":
+			case "Control_h":  case "Control_F6": case "Shift_F6": case "Control_s": case "Control_f":  case "Shift_E": case "Alt_F8": 
+			case "F8": case "F10": case "a":
+				
+//				if(this.infobar.isInfobar_on_screen() == true) {
+//					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Position_With_Graphics*"
+//						+ "TRANSFORMATION*POSITION*X SET 180.0 \0",print_writers);
+//				}else {
+//					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Position_With_Graphics*"
+//							+ "TRANSFORMATION*POSITION*X SET 0.0 \0",print_writers);
+//				}
+				
+				processAnimation(Constants.FRONT, print_writers, "anim_LT_Change", "START");
+				break;	
 			}
 			break;
 		case Constants.ISPL:
@@ -7056,6 +7161,24 @@ public class Animation
 				whichGraphicOnScreen = whatToProcess;
 				caption.this_infobarGfx.infobar.setLast_lof_section(caption.this_infobarGfx.infobar.getLof_section());
 				break;
+			case "Control_s": case "Control_f": case "F7": case "F11":
+				processAnimation(Constants.FRONT, print_writers, "Anim_LtChange", "SHOW 0.0");
+				processAnimation(Constants.FRONT, print_writers, "Anim_LtChange$Lt_X_Position", "SHOW 0.900");
+				this.whichGraphicOnScreen = whatToProcess;
+				break;
+			case "F5": case "F6": case "F9": case "Control_g": case "Control_h": case "Alt_F1": case "Alt_F2":
+			case "Control_F5": case "Control_F9": case "Control_a":  case "Control_F3": case "Alt_o": case "Control_F2":
+			case "Control_F6": case "Shift_F6": case "l": case "a": //case "n":
+			case "Alt_F6": case "Shift_A":  case "Shift_R": case "Shift_U": case "Alt_w": case "Control_j": case "Alt_i": case "b":
+			case "Alt_j":	
+				processAnimation(Constants.FRONT, print_writers, "Anim_LtChange", "SHOW 0.0");
+				processAnimation(Constants.FRONT, print_writers, "Anim_LtChange$Lt_X_Position", "SHOW 0.900");
+				this.whichGraphicOnScreen = whatToProcess;
+				break;
+			 case "Alt_F8": case "F8": case "F10": case "j": case "Alt_a": case "Alt_s":
+				 processAnimation(Constants.FRONT, print_writers, "Anim_LtChange", "SHOW 0.0");
+					this.whichGraphicOnScreen = whatToProcess;
+				break;	
 			}
 			break;
 		case Constants.VIDARBHA: case Constants.ODISHA:
