@@ -807,12 +807,17 @@ public class IndexController
 				}
 				break;
 			case Constants.ISPL_S4:
-				if(this_caption.status.equalsIgnoreCase(Constants.OK)) {
-					processAnimations("ANIMATE-IN-GRAPHICS",session_configuration,valueToProcess,print_writers,headToHead,session_MasterCricketDirectory);
-					this_caption.status = CricketUtil.YES;
-					return objectMapper.writeValueAsString(this_caption).toString();
-				} else {
-					return objectMapper.writeValueAsString(this_caption).toString();
+				switch(command) {
+				case "Control_F12": case "Shift_F12":
+					this_animation.processInfoBarPreview(valueToProcess,print_writers,this_caption.whichSide,
+							session_configuration,this_animation.whichGraphicOnScreen);
+					break;
+				default:
+					if (this_caption.status.equalsIgnoreCase(Constants.OK)) {
+						processAnimations("ANIMATE-IN-GRAPHICS",session_configuration,valueToProcess,print_writers,headToHead,session_MasterCricketDirectory);
+						this_caption.status = CricketUtil.YES;
+					}
+					return objectMapper.writeValueAsString(this_caption);
 				}
 			case Constants.T20_MUMBAI:
 				switch(command) {

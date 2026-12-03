@@ -67,6 +67,7 @@ public class Infobar {
 	private String infobar_ident_section;
 	
 	private List<BattingCard> last_batsmen;
+	private List<BattingCard> last_batsmen_single;
 	private BowlingCard last_bowler;
 	private String last_this_over;
 	
@@ -136,6 +137,13 @@ public class Infobar {
 	}
 	public void setPowerplay_on_screen(boolean powerplay_on_screen) {
 		this.powerplay_on_screen = powerplay_on_screen;
+	}
+	
+	public List<BattingCard> getLast_batsmen_single() {
+		return last_batsmen_single;
+	}
+	public void setLast_batsmen_single(List<BattingCard> last_batsmen_single) {
+		this.last_batsmen_single = last_batsmen_single;
 	}
 	public List<BattingCard> getLast_batsmen() {
 		return last_batsmen;

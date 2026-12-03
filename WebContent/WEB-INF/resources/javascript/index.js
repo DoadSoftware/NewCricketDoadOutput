@@ -6014,11 +6014,6 @@ function addItemsToList(whatToProcess,dataToProcess)
 							
 						}else{
 							option = document.createElement('option');
-							option.value = 'EQUATION_SHORT_SB';
-							option.text = 'Short Equation';
-							select.appendChild(option);
-							
-							option = document.createElement('option');
 							option.value = 'RRR';
 							option.text = 'Required Run Rate';
 							select.appendChild(option);
@@ -6040,6 +6035,11 @@ function addItemsToList(whatToProcess,dataToProcess)
 						}
 					}
 				});
+				
+				select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 0)");
+				row.insertCell(cellCount).appendChild(select);
+				setDropdownOptionToSelectOptionArray($(select),0);
+				cellCount = cellCount + 1
 				break;
 			case 'T20_MUMBAI':
 				header_text.innerHTML = 'FULL INFOBAR SECTION';

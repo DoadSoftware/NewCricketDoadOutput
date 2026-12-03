@@ -1067,6 +1067,7 @@ public class Caption
 					whichSide = (this_infobarGfx.infobar.getSpecial_section() != null && !this_infobarGfx.infobar.getSpecial_section().isEmpty()) ? 2 : 1;
 					
 					this_infobarGfx.infobar.setSpecial_section("SWING_BALL_OVER");
+					this_infobarGfx.populateCurrentBatsmenSpecial(print_writers, matchAllData, 1);
 					status = this_infobarGfx.populateSwingBallOverSection(false,print_writers, matchAllData, whichSide);
 					break;
 				case Constants.VIDARBHA: case Constants.ODISHA:
@@ -1728,6 +1729,7 @@ public class Caption
 					
 					this_infobarGfx.infobar.setSpecial_section("CHALLENGED_RUNS");
 					this_infobarGfx.challengedRuns = Integer.valueOf(whatToProcess.split(",")[2]);
+					this_infobarGfx.populateCurrentBatsmenSpecial(print_writers, matchAllData, 1);
 					status = this_infobarGfx.populateChallengedSection(false,print_writers, matchAllData, whichSide);
 					break;
 				case Constants.ISPL:

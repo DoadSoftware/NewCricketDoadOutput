@@ -81,7 +81,7 @@ public class Animation
 		case Constants.ISPL_S4:
 			switch (whatToProcess.split(",")[0]) {
 			case "Control_F12": case "Shift_F12":
-			case "Alt_1": case "Alt_2": case "Alt_5": case "Alt_7": case "Alt_c":
+			case "Alt_1": case "Alt_2": case "Alt_5": case "Alt_6": case "Alt_7": case "Alt_c":
 				return Constants.INFO_BAR;
 			
 			case "Control_F8":
@@ -5080,9 +5080,20 @@ public class Animation
 				}
 				caption.this_infobarGfx.infobar.setLast_right_full_section(caption.this_infobarGfx.infobar.getRight_full_section());
 				break;
+			case "Alt_6":
+				if (caption.this_infobarGfx.infobar.getFull_section() == null || caption.this_infobarGfx.infobar.getFull_section().isEmpty()) {
+				    processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Analytics$In_Out", "CONTINUE"); //Need Bowler Back
+				} else {
+				    processAnimation(Constants.FRONT, print_writers, (caption.this_infobarGfx.infobar.getLast_full_section() != null && 
+				    		!caption.this_infobarGfx.infobar.getLast_full_section().isEmpty())?"anim_Infobar$Change_Analytics":"anim_Infobar$Analytics$In_Out", "START");
+				    TimeUnit.MILLISECONDS.sleep(400);
+				}
+				caption.this_infobarGfx.infobar.setLast_full_section(caption.this_infobarGfx.infobar.getFull_section());
+				break;
 			case "Alt_7":
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section2", "START");
 				break;
+			
 			case "Alt_c": case "Alt_1":
 				processAnimation(Constants.FRONT, print_writers, "Special_Overs$In_Out", "START");
 				break;
@@ -7127,6 +7138,11 @@ public class Animation
 			case "Alt_5":
 				if(caption.this_infobarGfx.infobar.getRight_full_section() != null && !caption.this_infobarGfx.infobar.getRight_full_section().isEmpty()) {
 					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section3", "SHOW 0.0");
+				}
+				break;
+			case "Alt_6":
+				if(caption.this_infobarGfx.infobar.getFull_section() != null && !caption.this_infobarGfx.infobar.getFull_section().isEmpty()) {
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Analytics", "SHOW 0.0");
 				}
 				break;
 			case "Alt_7":
@@ -16056,6 +16072,26 @@ public class Animation
 		if(config.getPreview().equalsIgnoreCase("WITH_PREVIEW")) {
 			String previewCommands = "";
 			switch (config.getBroadcaster().toUpperCase()) {
+			case Constants.ISPL_S4:
+				if(whatToProcess.contains(",")) {
+					if(whichside == 1) {
+						switch(whatToProcess.split(",")[0]) {
+						case "Control_F12":
+							previewCommands = "anim_Infobar$In_Out 1.860 anim_Infobar$In_Out$Essentials 1.860 anim_Infobar$In_Out$Essentials$In 1.300 "
+									+ "anim_Infobar$In_Out$Ident 1.860 anim_Infobar$In_Out$Ident$In 1.540";
+							break;
+						}
+					}else if(whichside == 2) {
+						switch(whatToProcess.split(",")[0]) {
+						case "Shift_F12":
+							previewCommands = "anim_Infobar$Ident_Change 0.700";
+							break;
+						}
+					}
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/gfx_Overlays " 
+							+ "C:/Temp/Preview.tga " + previewCommands + " \0", print_writer);
+				}
+				break;
 			case Constants.T20_MUMBAI:
 				if(whatToProcess.contains(",")) {
 					if(whichside == 1) {
