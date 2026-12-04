@@ -99,6 +99,7 @@ public class Animation
 			case "Alt_w": case "Control_j": case "Alt_i": case "Alt_j": case "b": case "Control_i": case "Alt_Shift_D":case "Alt_Shift_E": case "Alt_Shift_F":
 			case "Alt_Shift_G":case "Alt_Shift_H": case "Alt_Shift_O": case "Alt_Shift_B": case "Control_u": case "Shift_G": case "Shift_W":
 			case "Control_Shift_X": case "Shift_I": case "Control_Shift_F10": case "Control_Shift_M": case "Control_Shift_L": case "Control_Shift_O":
+			case "Alt_Shift_!":	
 				switch (whatToProcess.split(",")[0]) {
 				case "q": case "Control_q": case "Alt_q": case "Shift_F7": case "Control_Shift_F9":// Boundary L3rd
 					return Constants.BOUNDARIES + Constants.LOWER_THIRD;
@@ -581,7 +582,7 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "Anim_Mini$In_Out", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
-			case "Control_Shift_O":
+			case "Control_Shift_O": case "Alt_Shift_!":
 				if(this.infobar.isInfobar_on_screen() == true) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$Position_With_Graphics*"
 						+ "TRANSFORMATION*POSITION*X SET 0.0 \0",print_writers);
@@ -639,6 +640,20 @@ public class Animation
 				
 				processAnimation(Constants.FRONT, print_writers, "Anim_LT_HowOut", "START");
 				this.whichGraphicOnScreen = whatToProcess;
+				break;
+			case "Shift_I":
+				if(!infobar.getInfobar_status().equalsIgnoreCase(Constants.FORCED+Constants.SHRUNK_INFOBAR)) {
+					AnimateIn("ArrowLeft" + ",", print_writers, config); // Shrink infobar
+					TimeUnit.MILLISECONDS.sleep(1000);
+					infobar.setInfobar_status(Constants.SHRUNK_INFOBAR);
+				}
+				
+				if(audioenabled.equalsIgnoreCase("TRUE")) {
+					processAnimation(Constants.FRONT, print_writers, "Audio$In", "START");
+				}
+				
+				processAnimation(Constants.FRONT, print_writers, "Anim_GooglySub$In_Out", "START");
+				this.whichGraphicOnScreen = whatToProcess.split(",")[0];
 				break;	
 			case "F5": case "F7": case "F9": case "F11": case "Control_F2":
 			case "Control_F5": case "Control_F9": case "Control_a":  case "Control_F3": case "Alt_k":
@@ -3669,7 +3684,20 @@ public class Animation
 				
 				this.whichGraphicOnScreen = "";
 				break;
+			case "Shift_I":
+				processAnimation(Constants.FRONT, print_writers, "Anim_GooglySub$In_Out", "CONTINUE");
+				TimeUnit.MILLISECONDS.sleep(1000);
 				
+				if(!infobar.getInfobar_status().equalsIgnoreCase(Constants.FORCED+Constants.SHRUNK_INFOBAR)) {
+					TimeUnit.MILLISECONDS.sleep(1000);
+					AnimateIn("ArrowRight" + ",", print_writers, config); // Restore infobar
+					infobar.setInfobar_status(Constants.TWO_LINER_INFOBAR);
+				}
+				
+				processAnimation(Constants.FRONT, print_writers, "Anim_GooglySub", "SHOW 0.0");
+				processAnimation(Constants.FRONT, print_writers, "Change_GooglySub", "SHOW 0.0");
+				this.whichGraphicOnScreen = "";
+				break;	
 			case "F5": case "F7": case "F9": case "F11": case "Control_F2":
 			case "Control_F5": case "Control_F9": case "Control_a":  case "Control_F3": case "Alt_k":
 			case "Shift_F3": case "u": case "d": case "e": case "Shift_F5": case "Shift_F9": case "Alt_F12":
@@ -3715,7 +3743,7 @@ public class Animation
 				caption.this_bugsAndMiniGfx.isVisited = false;
 				this.whichGraphicOnScreen = "";
 				break;
-			case "Control_Shift_O":
+			case "Control_Shift_O": case "Alt_Shift_!":
 				processAnimation(Constants.FRONT, print_writers, "Anim_LT_LineUp", "CONTINUE");
 				
 				if(!infobar.getInfobar_status().equalsIgnoreCase(Constants.FORCED+Constants.SHRUNK_INFOBAR)) {
@@ -5502,6 +5530,9 @@ public class Animation
 					processAnimation(Constants.FRONT, print_writers, "Dynamic_Base", "START");
 				}
 				break;
+			case "Shift_I":
+				processAnimation(Constants.FRONT, print_writers, "Change_GooglySub", "START");
+				break;	
 			case "F5": case "F6": case "F7": case "F9": case "F11": case "Control_F2": case "Control_F5": case "Control_F9": case "Control_a":  
 			case "Control_F3": case "Alt_k": case "Shift_F3": case "u": case "d": case "e": case "Shift_F5": case "Shift_F9": case "Alt_F12":
 			case "Control_h":  case "Control_F6": case "Shift_F6": case "Control_s": case "Control_f":  case "Shift_E": case "Alt_F8": 
@@ -7592,6 +7623,10 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "Anim_LtChange$Lt_X_Position", "SHOW 0.900");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
+			case "Shift_I":
+				processAnimation(Constants.FRONT, print_writers, "Change_GooglySub$Data", "SHOW 0.0");
+				this.whichGraphicOnScreen = whatToProcess;
+				break;	
 			case "F5": case "F6": case "F9": case "Control_g": case "Control_h": case "Alt_F1": case "Alt_F2":
 			case "Control_F5": case "Control_F9": case "Control_a":  case "Control_F3": case "Alt_o": case "Control_F2":
 			case "Control_F6": case "Shift_F6": case "l": case "a": //case "n":
