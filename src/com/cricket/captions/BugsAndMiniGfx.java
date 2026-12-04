@@ -882,7 +882,7 @@ public class BugsAndMiniGfx
 				inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getInningNumber() == 
 					Integer.valueOf(whatToProcess.split(",")[2])).findAny().orElse(null);
 				break;
-			case Constants.ISPL:
+			case Constants.ISPL: case Constants.ISPL_S4:
 				inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getInningNumber() == 
 					Integer.valueOf(whatToProcess.split(",")[1])).findAny().orElse(null);
 				break;
@@ -4922,7 +4922,7 @@ public class BugsAndMiniGfx
 			}
 			break;
 			
-		case Constants.ISPL:
+		case Constants.ISPL: case Constants.ISPL_S4:
 			switch (whatToProcess.split(",")[0]) {
 			case "Control_Shift_R":
 				
@@ -4931,12 +4931,26 @@ public class BugsAndMiniGfx
 				
 				if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.SUPER_OVER)) {
 					if(matchResult.contains("tied")) {
-						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
-								+ Constants.ISPL_LOGOS_PATH + "ISPL" + "\0", print_writers);
-						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-								+ Constants.ISPL_BASE1 + "ISPL" + "\0", print_writers);
-						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
-								+ Constants.ISPL_TEXT1 + "ISPL" + "\0", print_writers);
+						
+						switch (config.getBroadcaster().toUpperCase()) {
+						case Constants.ISPL: //case Constants.ISPL_S4:
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+									+ Constants.ISPL_LOGOS_PATH + "ISPL" + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+									+ Constants.ISPL_BASE1 + "ISPL" + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+									+ Constants.ISPL_TEXT1 + "ISPL" + "\0", print_writers);
+							break;
+						case Constants.ISPL_S4:
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+									+ Constants.ISPL_S4_LOGOS_PATH + "ISPL" + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+									+ Constants.ISPL_S4_BASE1 + "ISPL" + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+									+ Constants.ISPL_S4_TEXT1 + "ISPL" + "\0", print_writers);
+							break;	
+							
+						}
 						
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$txt_FirstName*GEOM*TEXT SET\0", print_writers);
 						
@@ -4951,12 +4965,25 @@ public class BugsAndMiniGfx
 						if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.SUPER_OVER)) {
 							if(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns() <= 0) {
 								
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
-										+ Constants.ISPL_LOGOS_PATH + matchAllData.getMatch().getInning().get(1).getBatting_team().getTeamBadge() + "\0", print_writers);
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-										+ Constants.ISPL_BASE1 + matchAllData.getMatch().getInning().get(1).getBatting_team().getTeamBadge()+ "\0", print_writers);
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
-										+ Constants.ISPL_TEXT1 + matchAllData.getMatch().getInning().get(1).getBatting_team().getTeamBadge() + "\0", print_writers);
+								switch (config.getBroadcaster().toUpperCase()) {
+								case Constants.ISPL: //case Constants.ISPL_S4:
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_LOGOS_PATH + matchAllData.getMatch().getInning().get(1).getBatting_team().getTeamBadge() + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_BASE1 + matchAllData.getMatch().getInning().get(1).getBatting_team().getTeamBadge()+ "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_TEXT1 + matchAllData.getMatch().getInning().get(1).getBatting_team().getTeamBadge() + "\0", print_writers);
+									break;
+								case Constants.ISPL_S4:
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_S4_LOGOS_PATH + matchAllData.getMatch().getInning().get(1).getBatting_team().getTeamBadge() + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_S4_BASE1 + matchAllData.getMatch().getInning().get(1).getBatting_team().getTeamBadge()+ "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_S4_TEXT1 + matchAllData.getMatch().getInning().get(1).getBatting_team().getTeamBadge() + "\0", print_writers);
+									break;	
+									
+								}
 								
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$txt_FirstName*GEOM*TEXT SET\0", print_writers);
 								
@@ -4971,12 +4998,25 @@ public class BugsAndMiniGfx
 							}else if(matchAllData.getMatch().getInning().get(1).getTotalWickets() >= 10 || 
 									matchAllData.getMatch().getInning().get(1).getTotalOvers() >= matchAllData.getSetup().getMaxOvers()) {
 								
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
-										+ Constants.ISPL_LOGOS_PATH + matchAllData.getMatch().getInning().get(1).getBowling_team().getTeamBadge() + "\0", print_writers);
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-										+ Constants.ISPL_BASE1 + matchAllData.getMatch().getInning().get(1).getBowling_team().getTeamBadge() + "\0", print_writers);
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
-										+ Constants.ISPL_TEXT1 + matchAllData.getMatch().getInning().get(1).getBowling_team().getTeamBadge() + "\0", print_writers);
+								switch (config.getBroadcaster().toUpperCase()) {
+								case Constants.ISPL: //case Constants.ISPL_S4:
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_LOGOS_PATH + matchAllData.getMatch().getInning().get(1).getBowling_team().getTeamBadge() + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_BASE1 + matchAllData.getMatch().getInning().get(1).getBowling_team().getTeamBadge() + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_TEXT1 + matchAllData.getMatch().getInning().get(1).getBowling_team().getTeamBadge() + "\0", print_writers);
+									break;
+								case Constants.ISPL_S4:
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_S4_LOGOS_PATH + matchAllData.getMatch().getInning().get(1).getBowling_team().getTeamBadge() + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_S4_BASE1 + matchAllData.getMatch().getInning().get(1).getBowling_team().getTeamBadge() + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_S4_TEXT1 + matchAllData.getMatch().getInning().get(1).getBowling_team().getTeamBadge() + "\0", print_writers);
+									break;	
+									
+								}
 								
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$txt_FirstName*GEOM*TEXT SET\0", print_writers);
 								
@@ -4992,12 +5032,26 @@ public class BugsAndMiniGfx
 						}else {
 							for(Team tm : cricketService.getTeams()) {
 								if(matchResult.contains(tm.getTeamName4())) {
-									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
-											+ Constants.ISPL_LOGOS_PATH + tm.getTeamBadge() + "\0", print_writers);
-									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-											+ Constants.ISPL_BASE1 + tm.getTeamBadge() + "\0", print_writers);
-									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
-											+ Constants.ISPL_TEXT1 + tm.getTeamBadge() + "\0", print_writers);
+									
+									switch (config.getBroadcaster().toUpperCase()) {
+									case Constants.ISPL: //case Constants.ISPL_S4:
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+												+ Constants.ISPL_LOGOS_PATH + tm.getTeamBadge() + "\0", print_writers);
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+												+ Constants.ISPL_BASE1 + tm.getTeamBadge() + "\0", print_writers);
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+												+ Constants.ISPL_TEXT1 + tm.getTeamBadge() + "\0", print_writers);
+										break;
+									case Constants.ISPL_S4:
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+												+ Constants.ISPL_S4_LOGOS_PATH + tm.getTeamBadge() + "\0", print_writers);
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+												+ Constants.ISPL_S4_BASE1 + tm.getTeamBadge() + "\0", print_writers);
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+												+ Constants.ISPL_S4_TEXT1 + tm.getTeamBadge() + "\0", print_writers);
+										break;	
+										
+									}
 								}
 							}
 							
@@ -5015,12 +5069,26 @@ public class BugsAndMiniGfx
 					}
 				}else {
 					if(matchResult.contains("tied")) {
-						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
-								+ Constants.ISPL_LOGOS_PATH + "ISPL" + "\0", print_writers);
-						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-								+ Constants.ISPL_BASE1 + "ISPL" + "\0", print_writers);
-						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
-								+ Constants.ISPL_TEXT1 + "ISPL" + "\0", print_writers);
+						
+						switch (config.getBroadcaster().toUpperCase()) {
+						case Constants.ISPL: //case Constants.ISPL_S4:
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+									+ Constants.ISPL_LOGOS_PATH + "ISPL" + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+									+ Constants.ISPL_BASE1 + "ISPL" + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+									+ Constants.ISPL_TEXT1 + "ISPL" + "\0", print_writers);
+							break;
+						case Constants.ISPL_S4:
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+									+ Constants.ISPL_S4_LOGOS_PATH + "ISPL" + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+									+ Constants.ISPL_S4_BASE1 + "ISPL" + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+									+ Constants.ISPL_S4_TEXT1 + "ISPL" + "\0", print_writers);
+							break;	
+							
+						}
 						
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$txt_FirstName*GEOM*TEXT SET\0", print_writers);
 						
@@ -5035,12 +5103,26 @@ public class BugsAndMiniGfx
 					}else {
 						for(Team tm : cricketService.getTeams()) {
 							if(matchResult.contains(tm.getTeamName4())) {
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
-										+ Constants.ISPL_LOGOS_PATH + tm.getTeamBadge() + "\0", print_writers);
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-										+ Constants.ISPL_BASE1 + tm.getTeamBadge() + "\0", print_writers);
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
-										+ Constants.ISPL_TEXT1 + tm.getTeamBadge() + "\0", print_writers);
+								
+								switch (config.getBroadcaster().toUpperCase()) {
+								case Constants.ISPL: //case Constants.ISPL_S4:
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_LOGOS_PATH + tm.getTeamBadge() + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_BASE1 + tm.getTeamBadge() + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_TEXT1 + tm.getTeamBadge() + "\0", print_writers);
+									break;
+								case Constants.ISPL_S4:
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_S4_LOGOS_PATH + tm.getTeamBadge() + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_S4_BASE1 + tm.getTeamBadge() + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+											+ Constants.ISPL_S4_TEXT1 + tm.getTeamBadge() + "\0", print_writers);
+									break;	
+									
+								}
 							}
 						}
 						
@@ -5075,12 +5157,26 @@ public class BugsAndMiniGfx
 								+ CricketFunctions.GetTargetData(matchAllData).getTargetOvers() + " OVERS";
 					}
 				}
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_LOGOS_PATH + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_BASE1 + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_TEXT1 + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
+				
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_LOGOS_PATH + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_BASE1 + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_TEXT1 + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_LOGOS_PATH + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1 + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_TEXT1 + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
+					break;	
+					
+				}
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$txt_FirstName*GEOM*TEXT SET\0", print_writers);
 				
@@ -5123,10 +5219,22 @@ public class BugsAndMiniGfx
 			}
 			switch(whatToProcess.split(",")[0]) {
 			case "Shift_C":
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx-SixDistanceBug$img_Base1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_BASE1 + inning.getBatting_team().getTeamBadge() + "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx-SixDistanceBug$img_Text1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_TEXT1 + inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+				
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx-SixDistanceBug$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_BASE1 + inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx-SixDistanceBug$img_Text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_TEXT1 + inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx-SixDistanceBug$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1 + inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx-SixDistanceBug$img_Text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_TEXT1 + inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					break;	
+					
+				}
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx-SixDistanceBug$TextAll$TextAll$txt_Header*GEOM*TEXT SET " 
 						+ " " + whatToProcess.split(",")[3].toUpperCase() + " DISTANCE"+ "\0", print_writers);
@@ -5138,12 +5246,27 @@ public class BugsAndMiniGfx
 						+  "METRES" + "\0", print_writers);
 				break;
 			case "Control_Shift_F11":
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$DRS_Bug$Outline_TeamColour$img_Base1"
-						+ "*TEXTURE*IMAGE SET "+Constants.ISPL_BASE1+team.getTeamBadge()+"\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$DRS_Bug$Main$TeamName$img_Base1"
-						+ "*TEXTURE*IMAGE SET "+Constants.ISPL_BASE1+team.getTeamBadge()+"\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$DRS_Bug$Main$TeamName$img_Text1"
-						+ "*TEXTURE*IMAGE SET "+Constants.ISPL_TEXT1+team.getTeamBadge()+"\0", print_writers);
+				
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$DRS_Bug$Outline_TeamColour$img_Base1"
+							+ "*TEXTURE*IMAGE SET "+Constants.ISPL_BASE1+team.getTeamBadge()+"\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$DRS_Bug$Main$TeamName$img_Base1"
+							+ "*TEXTURE*IMAGE SET "+Constants.ISPL_BASE1+team.getTeamBadge()+"\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$DRS_Bug$Main$TeamName$img_Text1"
+							+ "*TEXTURE*IMAGE SET "+Constants.ISPL_TEXT1+team.getTeamBadge()+"\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$DRS_Bug$Outline_TeamColour$img_Base1"
+							+ "*TEXTURE*IMAGE SET "+Constants.ISPL_S4_BASE1+team.getTeamBadge()+"\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$DRS_Bug$Main$TeamName$img_Base1"
+							+ "*TEXTURE*IMAGE SET "+Constants.ISPL_S4_BASE1+team.getTeamBadge()+"\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$DRS_Bug$Main$TeamName$img_Text1"
+							+ "*TEXTURE*IMAGE SET "+Constants.ISPL_S4_TEXT1+team.getTeamBadge()+"\0", print_writers);
+					break;	
+					
+				}
+				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$DRS_Bug$Main$TeamName$txt_Text1"
 						+ "*GEOM*TEXT SET "+team.getTeamName4()+ " REVIEW"+"\0", print_writers);
 				if(WhichSide == 1 && isVisited == false) {
@@ -5170,8 +5293,19 @@ public class BugsAndMiniGfx
 						break;
 					}
 				}
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$DRS_Bug$Main$BottomTextAll$Side"+WhichSide
-						+ "$txt_Text2*TEXTURE*IMAGE SET "+Constants.ISPL_TEXT2+team.getTeamBadge()+"\0", print_writers);
+				
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$DRS_Bug$Main$BottomTextAll$Side"+WhichSide
+							+ "$txt_Text2*TEXTURE*IMAGE SET "+Constants.ISPL_TEXT2+team.getTeamBadge()+"\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$DRS_Bug$Main$BottomTextAll$Side"+WhichSide
+							+ "$txt_Text2*TEXTURE*IMAGE SET "+Constants.ISPL_S4_TEXT2+team.getTeamBadge()+"\0", print_writers);
+					break;	
+					
+				}
+				
 				break;
 			case "Alt_p":
 				
@@ -5195,10 +5329,21 @@ public class BugsAndMiniGfx
 					awaycolor = matchAllData.getSetup().getAwayTeam().getTeamBadge();
 				}
 				
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Toss_Bug$Data$Team1$img_Logo*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_LOGOS_PATH + homecolor + "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Toss_Bug$Data$Team2$img_Logo*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_LOGOS_PATH + awaycolor + "\0", print_writers);
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Toss_Bug$Data$Team1$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_LOGOS_PATH + homecolor + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Toss_Bug$Data$Team2$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_LOGOS_PATH + awaycolor + "\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Toss_Bug$Data$Team1$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_LOGOS_PATH + homecolor + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Toss_Bug$Data$Team2$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_LOGOS_PATH + awaycolor + "\0", print_writers);
+					break;	
+					
+				}
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Toss_Bug$Data$txt_Info*GEOM*TEXT SET " + team.getTeamName4() 
 					+ " WON THE TENX-U TIP TOP TOSS & CHOSE TO " + whatToProcess.split(",")[2].split("-")[1] + "\0", print_writers);
@@ -5214,12 +5359,26 @@ public class BugsAndMiniGfx
 				}else {
 					homecolor = inning.getBatting_team().getTeamBadge();
 				}
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+				
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_TEXT1+homecolor+ "\0", print_writers);
+					break;	
+					
+				}
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$txt_FirstName*GEOM*TEXT SET " 
 						+ ""+ "\0", print_writers);
@@ -5246,12 +5405,25 @@ public class BugsAndMiniGfx
 					homecolor = inning.getBatting_team().getTeamBadge();
 				}
 				
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_BASE1 + homecolor + "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Text$Side" + WhichSide + 
-						"$Data$img_text1*TEXTURE*IMAGE SET " + Constants.ISPL_TEXT1 + homecolor + "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side" + WhichSide + 
-						"$img_Logo*TEXTURE*IMAGE SET " + Constants.ISPL_LOGOS_PATH + homecolor + "\0", print_writers);
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_BASE1 + homecolor + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Text$Side" + WhichSide + 
+							"$Data$img_text1*TEXTURE*IMAGE SET " + Constants.ISPL_TEXT1 + homecolor + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side" + WhichSide + 
+							"$img_Logo*TEXTURE*IMAGE SET " + Constants.ISPL_LOGOS_PATH + homecolor + "\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1 + homecolor + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Text$Side" + WhichSide + 
+							"$Data$img_text1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT1 + homecolor + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side" + WhichSide + 
+							"$img_Logo*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + homecolor + "\0", print_writers);
+					break;	
+					
+				}
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Text$Side" + WhichSide 
 						+ "$txt_FirstName*GEOM*TEXT SET \0", print_writers);
@@ -5289,12 +5461,26 @@ public class BugsAndMiniGfx
 				}else {
 					homecolor = team.getTeamBadge();
 				}
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+				
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_TEXT1+homecolor+ "\0", print_writers);
+					break;	
+					
+				}
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$txt_FirstName*GEOM*TEXT SET \0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$txt_LastName*GEOM*TEXT SET " 
@@ -5318,12 +5504,26 @@ public class BugsAndMiniGfx
 				}else {
 					homecolor = team.getTeamBadge();
 				}
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+				
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_TEXT1+homecolor+ "\0", print_writers);
+					break;	
+					
+				}
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$txt_FirstName*GEOM*TEXT SET " 
 						+ ""+ "\0", print_writers);
@@ -5346,12 +5546,30 @@ public class BugsAndMiniGfx
 				
 				break;
 			case ".":
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Challenge_Bug$img_Logo*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_LOGOS_PATH + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Challenge_Bug$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_BASE1 + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Challenge_Bug$Right_Section$TextGrp1$img_text1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_TEXT1 + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
+				
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Challenge_Bug$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_LOGOS_PATH + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Challenge_Bug$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_BASE1 + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Challenge_Bug$Right_Section$TextGrp1$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_TEXT1 + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Challenge_Bug$Right_Section$TextGrp1$txt_Head*GEOM*TEXT SET 50-50 OVER:\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Challenge_Bug$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_LOGOS_PATH + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Challenge_Bug$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1 + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Challenge_Bug$Right_Section$TextGrp1$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_TEXT1 + inning.getBatting_team().getTeamBadge()+ "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Challenge_Bug$Right_Section$TextGrp1$txt_Head*GEOM*TEXT SET DOUBLE TROUBLE OVER:\0", print_writers);
+					break;	
+					
+				}
 				
 				int playerId = 0, overNumber = 0;
 				
@@ -5377,8 +5595,6 @@ public class BugsAndMiniGfx
 					}
 				}
 				
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Challenge_Bug$Right_Section$TextGrp1$txt_Head*GEOM*TEXT SET 50-50 OVER:\0", print_writers);
-				
 				if(inning.getSpecialRuns() != null && !inning.getSpecialRuns().isEmpty()) {
 					if(inning.getSpecialRuns().startsWith("-")) {
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Challenge_Bug$ChallengeDataGrp$Select_ChallengeRuns*FUNCTION*Omo*vis_con SET 1\0", print_writers);
@@ -5397,13 +5613,34 @@ public class BugsAndMiniGfx
 				
 				homecolor = "ISPL";
 				
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_BASE1 + homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Text$Side" + WhichSide + "$Data$img_text1"
-						+ "*TEXTURE*IMAGE SET " + Constants.ISPL_TEXT1 + homecolor + "\0", print_writers);
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_BASE1 + homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Text$Side" + WhichSide + "$Data$img_text1"
+							+ "*TEXTURE*IMAGE SET " + Constants.ISPL_TEXT1 + homecolor + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side" + WhichSide + "$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_LOGOS_PATH + homecolor + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Text$Side" + WhichSide 
+							+ "$txt_Runs*GEOM*TEXT SET "  + " TAPE BALL OVER: " + "\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1 + homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Text$Side" + WhichSide + "$Data$img_text1"
+							+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT1 + homecolor + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side" + WhichSide + "$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_LOGOS_PATH + homecolor + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Text$Side" + WhichSide 
+							+ "$txt_Runs*GEOM*TEXT SET "  + " ISPL SWING BALL OVER: " + "\0", print_writers);
+					break;	
+					
+				}
 				
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side" + WhichSide + "$img_Logo*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_LOGOS_PATH + homecolor + "\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Text$Side" + WhichSide 
 						+ "$txt_FirstName*GEOM*TEXT SET " + tapeData.split(",")[0] + "\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Text$Side" + WhichSide 
@@ -5411,9 +5648,6 @@ public class BugsAndMiniGfx
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Text$Side" + WhichSide 
 						+ "$txt_Sub*GEOM*TEXT SET " + "" + "\0", print_writers);
-				
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Text$Side" + WhichSide 
-						+ "$txt_Runs*GEOM*TEXT SET "  + " TAPE BALL OVER: " + "\0", print_writers);
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Text$Side" + WhichSide 
 						+ "$txt_Balls*GEOM*TEXT SET " + tapeData.split(",")[1] + " RUN" + CricketFunctions.Plural(Integer.valueOf(tapeData.split(",")[1])).toUpperCase() 
@@ -5430,12 +5664,26 @@ public class BugsAndMiniGfx
 				}else {
 					homecolor = team.getTeamBadge();
 				}
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+				
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_TEXT1+homecolor+ "\0", print_writers);
+					break;	
+					
+				}
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$txt_FirstName*GEOM*TEXT SET " 
 						+ ""+ "\0", print_writers);
@@ -5461,12 +5709,25 @@ public class BugsAndMiniGfx
 					homecolor = team.getTeamName4();
 				}
 				
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_TEXT1+homecolor+ "\0", print_writers);
+					break;	
+					
+				}
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$txt_FirstName*GEOM*TEXT SET " 
 						+ ""+ "\0", print_writers);
@@ -5491,12 +5752,26 @@ public class BugsAndMiniGfx
 				}else {
 					homecolor = team.getTeamBadge();
 				}
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+				
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_TEXT1+homecolor+ "\0", print_writers);
+					break;	
+					
+				}
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$txt_FirstName*GEOM*TEXT SET " 
 						+ ""+ "\0", print_writers);
@@ -5521,12 +5796,26 @@ public class BugsAndMiniGfx
 				}else {
 					homecolor = team.getTeamBadge();
 				}
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+				
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_TEXT1+homecolor+ "\0", print_writers);
+					break;	
+					
+				}
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$txt_FirstName*GEOM*TEXT SET " 
 						+ ""+ "\0", print_writers);
@@ -5553,12 +5842,26 @@ public class BugsAndMiniGfx
 				}else {
 					homecolor = "ISPL";
 				}
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
-						+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+				
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL: //case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_TEXT1+homecolor+ "\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Logo$Side"+WhichSide+"$img_Logo*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_LOGOS_PATH+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1+homecolor+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$img_text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_TEXT1+homecolor+ "\0", print_writers);
+					break;	
+					
+				}
 				
 				if(bug.getText4() != null) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$txt_Sub*GEOM*TEXT SET "+bug.getText4()+"\0", print_writers);
@@ -9813,7 +10116,7 @@ public class BugsAndMiniGfx
 				break;
 			}
 			break;	
-		case Constants.ISPL:
+		case Constants.ISPL: case Constants.ISPL_S4:
 			switch(whatToProcess) {
 			case "Alt_F7":
 //				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$minis$Side" + WhichSide 

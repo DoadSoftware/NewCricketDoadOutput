@@ -281,7 +281,7 @@ public class LowerThirdGfx
 		return Constants.OK;
 	}
 	
-	public String populatePointers(String whatToProcess, int whichSide, MatchAllData matchAllData) throws InterruptedException {
+	public String populatePointers(String whatToProcess, int whichSide, MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException {
 		inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getInningNumber() == Integer.valueOf(whatToProcess.split(",")[1])).findAny().orElse(null);
 		if(inning == null) {
 			return "populateL3PhaseWise Inning is null";
@@ -325,7 +325,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateL3PhaseWise(String whatToProcess, int whichSide, MatchAllData matchAllData) throws InterruptedException {
+	public String populateL3PhaseWise(String whatToProcess, int whichSide, MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException {
 		inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getInningNumber() == Integer.valueOf(whatToProcess.split(",")[1])).findAny().orElse(null);
 		if(inning == null) {
 			return "populateL3PhaseWise Inning is null";
@@ -501,7 +501,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateInningComp(String whatToProcess, int whichSide, MatchAllData matchAllData) throws InterruptedException {
+	public String populateInningComp(String whatToProcess, int whichSide, MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException {
 		inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)
 				&& inn.getInningNumber() == 2).findAny().orElse(null);
 		
@@ -648,7 +648,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateNextToBat(String whatToProcess, int whichSide, MatchAllData matchAllData) throws InterruptedException {
+	public String populateNextToBat(String whatToProcess, int whichSide, MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException {
 		inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);
 		if(inning == null) {
 			return "Select the current inning";
@@ -993,7 +993,7 @@ public class LowerThirdGfx
 		return Constants.OK;
 	}
 
-	public String populateBatVsAllBowlers(String whatToProcess, int whichSide, MatchAllData matchAllData) throws InterruptedException {
+	public String populateBatVsAllBowlers(String whatToProcess, int whichSide, MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException {
 		inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getInningNumber() == Integer.valueOf(whatToProcess.split(",")[1]))
 				.findAny().orElse(null);
 		int batterId =Integer.valueOf(whatToProcess.split(",")[2]);
@@ -1093,7 +1093,7 @@ public class LowerThirdGfx
 				}
 	}
 	
-	public String populateInningBuilder(String whatToProcess, int whichSide, MatchAllData matchAllData) throws InterruptedException {
+	public String populateInningBuilder(String whatToProcess, int whichSide, MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException {
 		int playerId = Integer.valueOf(whatToProcess.split(",")[2]);
 		
 		player = CricketFunctions.getPlayerFromMatchData(playerId, matchAllData);
@@ -1154,7 +1154,7 @@ public class LowerThirdGfx
 		 
 	}
 	
-	public String populateImpact(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateImpact(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -1230,7 +1230,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateThisSession(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateThisSession(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		String dayovers = "-";
 		
@@ -1283,7 +1283,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateSession(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateSession(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		String dayovers= "-";
 		int runs = 0,wickets = 0;
@@ -1352,7 +1352,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateAllSession(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateAllSession(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		String session1_dayovers = "-",session2_dayovers = "-",session3_dayovers = "-";
 		String session1_over_rate = "-",session2_over_rate = "-",session3_over_rate = "-";
@@ -1449,7 +1449,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateSummaryDaybyDay(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateSummaryDaybyDay(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		String day1_dayovers = "-",day2_dayovers = "-",day3_dayovers = "-",day4_dayovers = "-",day5_dayovers = "-";
 		
@@ -1562,7 +1562,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateMatchStatistics(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateMatchStatistics(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		DecimalFormat df = new DecimalFormat("0.00");
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) return status;
@@ -1623,7 +1623,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateTodaysMatch(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateTodaysMatch(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		String runs = "-", overs = "-", wickets = "-", run_rate = "-";
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
@@ -1673,7 +1673,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateOverRate(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateOverRate(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		String runs = "-", overs = "-", wickets = "-", run_rate = "-";
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
@@ -1722,7 +1722,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String PopulateL3rdPlayerBuilder(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String PopulateL3rdPlayerBuilder(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -1809,7 +1809,7 @@ public class LowerThirdGfx
 			return status;
 		}
 	}
-	public String populateL3rdLineUp(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateL3rdLineUp(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -1881,7 +1881,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateL3rdBowlerSpell(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateL3rdBowlerSpell(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -1940,7 +1940,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateBallThisMatchBoth(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateBallThisMatchBoth(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		String run = "-", over = "-", dots = "-", wickets = "-", economy = "-",teamname = "",name = "";
 		String[] stats = new String[5];
@@ -2013,7 +2013,7 @@ public class LowerThirdGfx
 			return status;
 		}
 	}
-	public String populateBatThisMatchBoth(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateBatThisMatchBoth(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		String run = "-", ball = "-", four = "-", six = "-", strike = "-",teamname = "",name = "";
 		String[] stats = new String[5];
@@ -2086,7 +2086,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateHowOutBoth(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateHowOutBoth(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		String run = "-", ball = "-",teamname = "",name = "", howOut = "-", howOut_text = "";
 		String[] stats = new String[3];
@@ -2189,7 +2189,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populatePOTT(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populatePOTT(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -2241,7 +2241,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateL3rdCurrentPartnership(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateL3rdCurrentPartnership(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -2396,7 +2396,7 @@ public class LowerThirdGfx
 		
 	}
 	
-	public String populateBattingStyleWithPhoto(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateBattingStyleWithPhoto(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -2456,7 +2456,7 @@ public class LowerThirdGfx
 		
 	}
 	
-	public String populateBowlingStyleWithPhoto(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateBowlingStyleWithPhoto(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		
 		player = CricketFunctions.getPlayerFromMatchData(Integer.valueOf(whatToProcess.split(",")[2]), matchAllData);
@@ -2511,7 +2511,7 @@ public class LowerThirdGfx
 		
 	}
 	
-	public String populateBattingStyle(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateBattingStyle(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -2619,7 +2619,7 @@ public class LowerThirdGfx
 		}
 		
 	}
-	public String populateBowlingStyle(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateBowlingStyle(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		
 		player = CricketFunctions.getPlayerFromMatchData(Integer.valueOf(whatToProcess.split(",")[2]), matchAllData);
@@ -2732,7 +2732,7 @@ public class LowerThirdGfx
 		
 	}
 	
-	public String populateL3rdOversPerHour(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateL3rdOversPerHour(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -3273,7 +3273,7 @@ public class LowerThirdGfx
 
 		return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
 	}
-	public String PopulateLTBowlingCard(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String PopulateLTBowlingCard(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -3731,7 +3731,7 @@ public class LowerThirdGfx
 			return status;
 		}
 	}
-	public String populateL3rdExtras(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateL3rdExtras(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		
 		boolean cr_found = false,cr1_found = false,cr2_found = false;
@@ -4218,7 +4218,7 @@ public class LowerThirdGfx
 			return status;
 		}
 	}
-	public String populateLTMatchId(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateLTMatchId(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		
 		if(config.getCategory().equalsIgnoreCase("MEN")) {
@@ -4312,7 +4312,7 @@ public class LowerThirdGfx
 			return status;
 		}
 	}
-	public String populateL3rdTarget(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateL3rdTarget(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		
 		if(config.getCategory().equalsIgnoreCase("MEN")) {
@@ -4488,7 +4488,7 @@ public class LowerThirdGfx
 		}
 	}
 
-	public String populateL3rdEquation(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateL3rdEquation(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if(config.getCategory().equalsIgnoreCase("MEN")) {
 			logoCategory = "M";
@@ -4625,7 +4625,7 @@ public class LowerThirdGfx
 		}
 	}
 
-	public String populateLTNameSuperPlayer(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateLTNameSuperPlayer(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		player =  CricketFunctions.getPlayerFromMatchData(Integer.valueOf(whatToProcess.split(",")[2]), matchAllData);
 		team = Teams.stream().filter(tm -> tm.getTeamId() == player.getTeamId()).findAny().orElse(null);
@@ -4709,7 +4709,7 @@ public class LowerThirdGfx
 			return status;
 		}
 	}
-	public String populateLTNameSuper(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateLTNameSuper(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if(config.getCategory().equalsIgnoreCase("MEN")) {
 			logoCategory = "M";
@@ -4898,7 +4898,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateBowlerSpeed(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateBowlerSpeed(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		
 		if(config.getCategory().equalsIgnoreCase("MEN")) {
@@ -4971,7 +4971,7 @@ public class LowerThirdGfx
 			return status;
 		}
 	}
-	public String populateThisOverSpeed(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateThisOverSpeed(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		
 		if(config.getCategory().equalsIgnoreCase("MEN")) {
@@ -5084,7 +5084,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateLTStaff(String whatToProcess,int WhichSide, MatchAllData matchAllData) throws InterruptedException
+	public String populateLTStaff(String whatToProcess,int WhichSide, MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if(config.getCategory().equalsIgnoreCase("MEN")) {
 			logoCategory = "M";
@@ -5366,7 +5366,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateHowOut(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateHowOut(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		String striktRate = "",howOut = "",howOut1 = "",howOut2 = "";
 		
@@ -5559,7 +5559,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateHowOutWithOutFielder(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateHowOutWithOutFielder(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		String striktRate = "";
 		
@@ -5682,7 +5682,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateQuickHowOut(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateQuickHowOut(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		String striktRate = "",howOut = "",duration ="",howOut1 = "",howOut2 = "";
 		
@@ -6216,7 +6216,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateBoundaries(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateBoundaries(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
@@ -6283,7 +6283,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateTeamsBoundaries(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateTeamsBoundaries(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
@@ -6333,7 +6333,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateBatSummary(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateBatSummary(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		String outOrNot = "";
 		
@@ -6459,7 +6459,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateBallSummary(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateBallSummary(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		String over_text = "",plural = "";
 		
@@ -6706,7 +6706,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populatePowerplay(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populatePowerplay(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		String powerplay = "",Subheader = "", Subline = "";
 		
@@ -6972,7 +6972,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateL3rdAllPowerPlay(String whatToProcess, int WhichSide, MatchAllData matchAllData) throws InterruptedException {
+	public String populateL3rdAllPowerPlay(String whatToProcess, int WhichSide, MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException {
 		
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -7082,7 +7082,7 @@ public class LowerThirdGfx
 		}
 	}
 
-	public String populateL3rdPowerPlay(String whatToProcess, int WhichSide, MatchAllData matchAllData) throws InterruptedException {
+	public String populateL3rdPowerPlay(String whatToProcess, int WhichSide, MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException {
 		String powerplay = "";
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -7179,7 +7179,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateL3rdInningPowerPlay(String whatToProcess, int WhichSide, MatchAllData matchAllData) throws InterruptedException {
+	public String populateL3rdInningPowerPlay(String whatToProcess, int WhichSide, MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException {
 		
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -7658,7 +7658,7 @@ public class LowerThirdGfx
 		}
 	}
 	
-	public String populateDlsTarget(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateDlsTarget(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		int balls = 0, overs = 0;
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
@@ -7826,7 +7826,7 @@ public class LowerThirdGfx
 			return status;
 		}
 	}
-	public String populateLTMatchPromo(String whatToProcess, int WhichSide, MatchAllData matchAllData) throws InterruptedException {
+	public String populateLTMatchPromo(String whatToProcess, int WhichSide, MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException {
 		
 		fixture = fixTures.stream().filter(fix -> fix.getMatchnumber() == 
 				Integer.valueOf(whatToProcess.split(",")[2])).findAny().orElse(null);
@@ -7939,7 +7939,7 @@ public class LowerThirdGfx
 			return status;
 		}
 	}
-	public String populateL3rdMatchSummary(String whatToProcess, int WhichSide, MatchAllData matchAllData) throws InterruptedException {
+	public String populateL3rdMatchSummary(String whatToProcess, int WhichSide, MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException {
 		ground = Grounds.stream().filter(grnd -> grnd.getFullname().contains(matchAllData.getSetup().getVenueName())).findAny().orElse(null);
 		
 		if(ground == null) {
@@ -8027,7 +8027,7 @@ public class LowerThirdGfx
 			return status;
 		}
 	}
-	public String populateBowlerVSBatsman(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateBowlerVSBatsman(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -8068,7 +8068,7 @@ public class LowerThirdGfx
 		}
 		
 	}
-	public String populateLastFewOvers(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateLastFewOvers(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -8106,7 +8106,7 @@ public class LowerThirdGfx
 		}
 		
 	}
-	public String populatePlayerMatchesCatches(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populatePlayerMatchesCatches(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if (matchAllData == null || matchAllData.getMatch() == null) {
 			return status;
@@ -8147,7 +8147,7 @@ public class LowerThirdGfx
 		}
 		
 	}
-	public String populateTimeSince(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populateTimeSince(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -8203,7 +8203,7 @@ public class LowerThirdGfx
 		}
 		
 	}
-	public String populatePlayerVsPlayer(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException
+	public String populatePlayerVsPlayer(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
 	{
 		if (matchAllData == null || matchAllData.getMatch() == null || matchAllData.getMatch().getInning() == null) {
 			return status;
@@ -9643,6 +9643,9 @@ public class LowerThirdGfx
 			case Constants.ISPL_S4:
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 						+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+						+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 				break;	
 			}
 			
@@ -9733,6 +9736,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 						break;	
 					}
 					
@@ -10307,6 +10313,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 						break;	
 					}
 					
@@ -10461,6 +10470,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 						break;	
 					}
 					
@@ -10553,6 +10565,40 @@ public class LowerThirdGfx
 				break;
 			case "Control_Shift_M":
 				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Lt_Ident$Veil$ColouredBase$Team1" + 
+							"$img_Base1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + lowerThird.getHeaderText() + " \0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Lt_Ident$Main$TeamLogos$Team1" + 
+							"$img_TeamLogo*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + lowerThird.getHeaderText() + " \0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Lt_Ident$Main$TeamLogos$Team1" + 
+							"$img_TeamLogoTrail1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + lowerThird.getHeaderText() + " \0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Lt_Ident$Main$TeamLogos$Team1" + 
+							"$img_TeamLogoTrail2*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + lowerThird.getHeaderText() + " \0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Lt_Ident$Veil$ColouredBase$Team2" + 
+							"$img_Base1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + lowerThird.getFirstName() + " \0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Lt_Ident$Main$TeamLogos$Team2" + 
+							"$img_TeamLogo*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + lowerThird.getFirstName() + " \0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Lt_Ident$Main$TeamLogos$Team2" + 
+							"$img_TeamLogoTrail1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + lowerThird.getFirstName() + " \0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Lt_Ident$Main$TeamLogos$Team2" + 
+							"$img_TeamLogoTrail2*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + lowerThird.getFirstName() + " \0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Lt_Ident$Main$TeamNames$Team1" + 
+							"$txt_TeamFirstName*GEOM*TEXT SET " + lowerThird.getSubTitle() + " \0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Lt_Ident$Main$TeamNames$Team1" + 
+							"$txt_TeamLastName*GEOM*TEXT SET " + lowerThird.getScoreText() + " \0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Lt_Ident$Main$TeamNames$Team2" + 
+							"$txt_TeamFirstName*GEOM*TEXT SET " + lowerThird.getBallsFacedText() + " \0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Lt_Ident$Main$TeamNames$Team2" + 
+							"$txt_TeamLastName*GEOM*TEXT SET " + lowerThird.getWhichSponsor() + " \0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Lt_Ident$Main$InfoGrp" + 
+							"$txt_Info*GEOM*TEXT SET " + lowerThird.getSurName() + " \0", print_writers);
+					break;
 				case Constants.NPL: case Constants.MPL: case Constants.APL:
 					
 					PopulateL3rdMainLogo(whatToProcess, WhichSide);
@@ -10682,6 +10728,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 						break;	
 					}
 					
@@ -10874,6 +10923,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 						break;	
 					}
 					
@@ -10904,6 +10956,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + team.getTeamBadge() + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + team.getTeamBadge() + "\0", print_writers);
 						break;	
 					}
 					
@@ -11089,6 +11144,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 						break;	
 					}
 					
@@ -11243,6 +11301,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 						break;	
 					}
 					
@@ -11375,6 +11436,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 						break;	
 					}
 					
@@ -11455,6 +11519,9 @@ public class LowerThirdGfx
 						}
 						break;
 					case Constants.ISPL_S4:
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
+						
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Image_LowerThirds$TeamLogoGrp$LogoGrpOut$Side" + WhichSide + "$BaseGrp$img_Base2$img_TeamLogoBW" + 
 								"*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_BW_PATH + logo_name + "\0", print_writers);
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Image_LowerThirds$TeamLogoGrp$LogoGrpOut$Side" + WhichSide + "$LogoScale$img_TeamLogo" + 
@@ -11556,6 +11623,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 						break;	
 					}
 					break;
@@ -11689,6 +11759,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 						break;	
 					}
 					
@@ -11866,6 +11939,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 						break;	
 					}
 					
@@ -12012,6 +12088,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 						break;	
 					}
 					
@@ -12378,6 +12457,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						if(!lowerThird.getWhichSponsor().isEmpty() && !lowerThird.getWhichTeamFlag().isEmpty()) {
 							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+									+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + lowerThird.getWhichTeamFlag() + "\0", print_writers);
+							
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide + "$Logo" + containerName 
 									+ "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + lowerThird.getWhichTeamFlag() + "\0", print_writers);
 							
@@ -12387,6 +12469,9 @@ public class LowerThirdGfx
 									+ "$Name$img_Text1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT1 + lowerThird.getWhichTeamFlag() + "\0", print_writers);
 							
 						}else if(!lowerThird.getWhichSponsor().isEmpty() && lowerThird.getWhichTeamFlag().isEmpty()) {
+							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+									+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + "ISPL" + "\0", print_writers);
 							
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide + "$Logo" + containerName 
 									+ "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + "ISPL" + "\0", print_writers);
@@ -12398,6 +12483,9 @@ public class LowerThirdGfx
 							
 						}else if(lowerThird.getWhichSponsor().isEmpty() && !lowerThird.getWhichTeamFlag().isEmpty()) {
 							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+									+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + lowerThird.getWhichTeamFlag() + "\0", print_writers);
+							
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide + "$Logo" + containerName 
 									+ "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + lowerThird.getWhichTeamFlag() + "\0", print_writers);
 							
@@ -12407,6 +12495,9 @@ public class LowerThirdGfx
 									+ "$Name$img_Text1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT1 + lowerThird.getWhichTeamFlag() + "\0", print_writers);
 							
 						}else {
+							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+									+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + "ISPL" + "\0", print_writers);
 							
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide + "$Logo" + containerName 
 									+ "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + "ISPL" + "\0", print_writers);
@@ -12608,6 +12699,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 						break;	
 					}
 					
@@ -12836,6 +12930,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 						break;	
 					}
 					
@@ -13005,16 +13102,12 @@ public class LowerThirdGfx
 							CricketFunctions.Plural(Integer.valueOf(lowerThird.getBallsFacedText())).toUpperCase() + "\0", print_writers);
 					
 					break;
-				case Constants.ISPL: case Constants.ISPL_S4:
+				case Constants.ISPL: //case Constants.ISPL_S4:
 					
 					switch (config.getBroadcaster().toUpperCase()) {
 					case Constants.ISPL:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_LOGOS_PATH + logo_name + "\0", print_writers);
-						break;
-					case Constants.ISPL_S4:
-						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
-								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
 						break;	
 					}
 					
@@ -13030,6 +13123,53 @@ public class LowerThirdGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 							+ "$Name" + containerName + "$Score$txt_Not_Out*GEOM*TEXT SET " + lowerThird.getBallsFacedText() + " BALL" + 
 							CricketFunctions.Plural(Integer.valueOf(lowerThird.getBallsFacedText())).toUpperCase() + "\0", print_writers);
+					break;
+				case Constants.ISPL_S4:
+					
+					switch(whatToProcess) {
+					case "Shift_F6":
+						switch (config.getBroadcaster().toUpperCase()) {
+						case Constants.ISPL_S4:
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
+									+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+									+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
+							break;	
+						}
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
+								+ "$Name" + containerName + "$txt_FirstName*GEOM*TEXT SET " + lowerThird.getFirstName() + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
+								+ "$Name" + containerName + "$txt_LastName*GEOM*TEXT SET " + lowerThird.getSurName() + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
+								+ "$Name" + containerName + "$txt_Designation*GEOM*TEXT SET \0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
+								+ "$Name" + containerName + "$Score$txt_Score*GEOM*TEXT SET " + lowerThird.getScoreText() + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
+								+ "$Name" + containerName + "$Score$txt_Not_Out*GEOM*TEXT SET " + lowerThird.getBallsFacedText() + " BALL" + 
+								CricketFunctions.Plural(Integer.valueOf(lowerThird.getBallsFacedText())).toUpperCase() + "\0", print_writers);
+						break;
+					default:
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_HowOut$Logo$" 
+								+ "img_TeamLogo*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_HowOut$Top_Section$" 
+								+ "img_Base1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_HowOut$Name$" 
+								+ "txt_FirstName*GEOM*TEXT SET " + lowerThird.getFirstName() + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_HowOut$Name$" 
+								+ "txt_LastName*GEOM*TEXT SET " + lowerThird.getSurName() + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_HowOut$Name$" 
+								+ "txt_Score*GEOM*TEXT SET " + lowerThird.getScoreText() + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_HowOut$Name$" 
+								+ "txt_Not_Out*GEOM*TEXT SET " + lowerThird.getBallsFacedText() + "\0", print_writers);
+						
+						break;
+					}
 					break;	
 				}
 				
@@ -13158,6 +13298,9 @@ public class LowerThirdGfx
 					case Constants.ISPL_S4:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Data$Side_" + WhichSide 
 								+ "$Logo" + containerName + "$img_TeamLogo" + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Top_Line$Top_Section$img_Base1" 
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + logo_name + "\0", print_writers);
 						break;	
 					}
 					
@@ -14908,7 +15051,7 @@ public class LowerThirdGfx
 		return Constants.OK;
 	}
 	
-	public String PopulateBodyData(int WhichSide, String whatToProcess) {
+	public String PopulateBodyData(int WhichSide, String whatToProcess) throws JsonMappingException, JsonProcessingException, InterruptedException {
 		
 		switch (whatToProcess) {
 		case "Control_Alt_b":
@@ -15575,6 +15718,467 @@ public class LowerThirdGfx
 			String containerNam1 = "",offset="";
 			
 			switch (config.getBroadcaster().toUpperCase()) {
+			case Constants.ISPL_S4:
+				if(lowerThird.getHeaderText().equalsIgnoreCase("ROLES")) {
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$Header$" 
+							+ "$txt_FirstName*GEOM*TEXT SET " + team.getTeamName2() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$Header$" 
+							+ "$txt_LastName*GEOM*TEXT SET " + team.getTeamName3() + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$Header$" 
+							+ "$txt_Designation*GEOM*TEXT SET \0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$Header$" 
+							+ "Band$img_Base1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + team.getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$Header$" 
+							+ "img_TeamLogo*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + team.getTeamBadge() + "\0", print_writers);
+					
+					System.out.println("PlayersList ====================    " +   PlayersList.size());
+					for (Player bc : PlayersList) {
+						row_id = row_id + 1;
+						
+						System.out.println("row_id ====================    " +   row_id);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Image$Position_Y$Select_InOutIcon*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Image$Position_Y$select_GooglyImpact*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+						
+//						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$LT_PlayingXI$Data_All$Side" + WhichSide + "$Data_Grp$" 
+//								+ row_id + "$Name_Grp$txt_LastName*GEOM*TEXT SET " + bc.getTicker_name() + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Data$DeHighlight$Name$txt_Name*GEOM*TEXT SET " + bc.getTicker_name() + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Data$Select_Style*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Data$DeHighlight$Data$Select_DataStyle*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+						
+//						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+//								+ row_id + "$Data$DeHighlight$Data$StrikeRate$txt_Head*GEOM*TEXT SET S/R\0", print_writers);
+						
+						
+//						statsType = statsTypes.stream().filter(st -> st.getStatsShortName().equalsIgnoreCase("ISPL_CAREER")).findAny().orElse(null);
+//						if(statsType == null) {
+//							return "PopulateLtLineUP: Stats Type not found for profile [" + "ISPL CAREER" + "]";
+//						}
+//						
+//						stat = statistics.stream().filter(st -> st.getPlayerID() == bc.getPlayerId() && statsType.getStatsId() == st.getStatsTypeId()).findAny().orElse(null);
+//						if(stat == null) {
+//							return "PopulateLtLineUP: Stats not found for Player Id [" + bc.getPlayerId() + "]";
+//						}
+//						
+//						statsType = statsTypes.stream().filter(st -> st.getStatsShortName().equalsIgnoreCase("DT10")).findAny().orElse(null);
+//						stat.setStats_type(statsType);
+//						stat = CricketFunctions.updateTournamentWithH2h(stat, headToHead, match, CricketUtil.FULL);
+//						stat = CricketFunctions.updateStatisticsWithMatchData(stat, match, CricketUtil.FULL);
+						
+//						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+//							+ row_id + "$Data$DeHighlight$Data$StrikeRate$txt_Value*GEOM*TEXT SET " + 
+//							(CricketFunctions.generateStrikeRate(stat.getRuns(), stat.getBallsFaced(), 0) != null && 
+//							!CricketFunctions.generateStrikeRate(stat.getRuns(), stat.getBallsFaced(), 0).isEmpty() ? 
+//									CricketFunctions.generateStrikeRate(stat.getRuns(), stat.getBallsFaced(), 0) : "-") + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Data$DeHighlight$Data$txt_Info*GEOM*TEXT SET " + bc.getBattingStyle() + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Data$DeHighlight$Name$img_Base1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + team.getTeamBadge() + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Data$DeHighlight$Name$img_Text1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT1 + team.getTeamBadge() + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Image$select_Image*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+						
+						if (config.getPrimaryIpAddress().equalsIgnoreCase("LOCALHOST")) {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + team.getTeamName4() + "\\" + Constants.BLANK_IMG 
+									+ CricketUtil.PNG_EXTENSION + "\0", print_writers);
+							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + team.getTeamName4() + "\\" + bc.getPhoto() 
+									+ CricketUtil.PNG_EXTENSION + "\0", print_writers);
+						} else {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\\\" + Constants.ISPL_S4_PHOTO_PATH 
+									+ team.getTeamName4() + "\\\\" + Constants.BLANK_IMG  + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\\\" + Constants.ISPL_S4_PHOTO_PATH 
+									+ team.getTeamName4() + "\\\\" + bc.getPhoto() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+						}
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Image$Styleicon$Select_Styleicon*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+						
+						if(bc.getRole().equalsIgnoreCase(CricketUtil.BATSMAN) || bc.getRole().equalsIgnoreCase("BATTER") || 
+								bc.getRole().equalsIgnoreCase("BAT/KEEPER")) {
+							if(bc.getBattingStyle().equalsIgnoreCase("RHB")) {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "Batsman_RightHand" + "\0", print_writers);
+							}else if(bc.getBattingStyle().equalsIgnoreCase("LHB")) {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "Batsman_Lefthand" + "\0", print_writers);
+							}
+						}else if(bc.getRole().equalsIgnoreCase(CricketUtil.BOWLER)) {
+							if(bc.getBowlingStyle() == null) {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "Pace_Bowler" + "\0", print_writers);
+							}else {
+								switch (bc.getBowlingStyle().toUpperCase()) {
+								case "RFM": case "RF": case "RMF": case "RM": case "RSM": case "LF": case "LFM": case "LMF": case "LM":
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+											+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "Pace_Bowler" + "\0", print_writers);
+									break;
+
+								case "ROB": case "RLB": case "LSL": case "WSL": case "LCH": case "RLG": case "WSR": case "LSO":
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+											+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "Off_Spinner" + "\0", print_writers);
+									break;
+								}
+							}
+						}else if(bc.getRole().equalsIgnoreCase(CricketUtil.ALL_ROUNDER)) {
+							if(bc.getBowlingStyle() == null) {
+								if(bc.getBattingStyle().equalsIgnoreCase("LHB")) {
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+											+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "All_RounderLeftHand" + "\0", print_writers);
+								}else {
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+											+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "All_RounderRightHand" + "\0", print_writers);
+								}
+								
+							}else {
+								switch (bc.getBowlingStyle().toUpperCase()) {
+								case "RFM": case "RF": case "RMF": case "RM": case "RSM": case "LF": case "LFM": case "LMF": case "LM":
+									if(bc.getBattingStyle().equalsIgnoreCase("LHB")) {
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+												+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "All_RounderLeftHand" + "\0", print_writers);
+									}else {
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+												+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "All_RounderRightHand" + "\0", print_writers);
+									}
+									break;
+
+								case "ROB": case "RLB": case "LSL": case "WSL": case "LCH": case "RLG": case "WSR": case "LSO":
+									if(bc.getBattingStyle().equalsIgnoreCase("LHB")) {
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+												+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "Leg_SpineerAllrounderLeftHand" + "\0", print_writers);
+									}else {
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+												+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "Leg_SpineerAllrounderRightHand" + "\0", print_writers);
+									}
+									break;
+								}
+							}
+						}
+						
+						if(bc.getCaptainWicketKeeper() != null && bc.getCaptainWicketKeeper().isEmpty()) {
+							if (bc.getCaptainWicketKeeper().equalsIgnoreCase(CricketUtil.CAPTAIN)) {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$CaptainIcon$Select_CaptainIcon*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+							} else if (bc.getCaptainWicketKeeper().equalsIgnoreCase("CAPTAIN_WICKET_KEEPER")) {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$CaptainIcon$Select_CaptainIcon*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+							} else if (bc.getCaptainWicketKeeper().equalsIgnoreCase(CricketUtil.WICKET_KEEPER)) {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$CaptainIcon$Select_CaptainIcon*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+							} else {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$CaptainIcon$Select_CaptainIcon*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+							}
+						}else {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Image$CaptainIcon$Select_CaptainIcon*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+						}
+					}
+				}else if(lowerThird.getHeaderText().equalsIgnoreCase("BATTING_CARD")) {
+					Collections.sort(battingCardList);
+					String Const = "";
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$Header$" 
+							+ "$txt_FirstName*GEOM*TEXT SET " + team.getTeamName2() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$Header$" 
+							+ "$txt_LastName*GEOM*TEXT SET " + team.getTeamName3() + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$Header$" 
+							+ "$txt_Designation*GEOM*TEXT SET \0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$Header$" 
+							+ "Band$img_Base1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + team.getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$Header$" 
+							+ "img_TeamLogo*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + team.getTeamBadge() + "\0", print_writers);
+					
+					for (BattingCard bc : battingCardList) {
+						row_id = row_id + 1;
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$Select_PlayerNumber" 
+								+ "*FUNCTION*Omo*vis_con SET " + row_id + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Base$noname*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + team.getTeamBadge() + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Image$select_Image*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+						
+						if (config.getPrimaryIpAddress().equalsIgnoreCase("LOCALHOST")) {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + team.getTeamName4() + "\\" + Constants.BLANK_IMG 
+									+ CricketUtil.PNG_EXTENSION + "\0", print_writers);
+							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + team.getTeamName4() + "\\" + bc.getPlayer().getPhoto() 
+									+ CricketUtil.PNG_EXTENSION + "\0", print_writers);
+						} else {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\\\" + Constants.ISPL_S4_PHOTO_PATH 
+									+ team.getTeamName4() + "\\\\" + Constants.BLANK_IMG  + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\\\" + Constants.ISPL_S4_PHOTO_PATH 
+									+ team.getTeamName4() + "\\\\" + bc.getPlayer().getPhoto() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+						}
+						
+						if(bc.getStatus().equalsIgnoreCase(CricketUtil.STILL_TO_BAT)) {
+							if(bc.getHowOut() != null) {
+								if(bc.getHowOut().equalsIgnoreCase(CricketUtil.RETIRED_HURT)) {
+									Const = "$DeHighlight";
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+											+ row_id + "$Data$Select_Style*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+									
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+											+ row_id + "$Data" + Const + "$Data$Select_DataStyle*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+									
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+											+ row_id + "$Data" + Const + "$Data$Score_Out$txt_Run*GEOM*TEXT SET " + bc.getRuns() + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+											+ row_id + "$Data" + Const + "$Data$Score_Out$txt_Balls*GEOM*TEXT SET " + bc.getBalls() + "\0", print_writers);
+									
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+											+ row_id + "$Data" + Const + "$Name$img_Base1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + team.getTeamBadge() + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+											+ row_id + "$Data" + Const + "$Name$img_Text1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT1 + team.getTeamBadge() + "\0", print_writers);
+								}
+							}else {
+								
+								Const = "$DeHighlight";
+								
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Data$Select_Style*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+								
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Data" + Const + "$Data$Select_DataStyle*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+								
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Data" + Const + "$Data$txt_Info*GEOM*TEXT SET IN AT " + row_id + "\0", print_writers);
+								
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Data" + Const + "$Name$img_Base1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + team.getTeamBadge() + "\0", print_writers);
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Data" + Const + "$Name$img_Text1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT1 + team.getTeamBadge() + "\0", print_writers);
+//								if (inning.getInningStatus().equalsIgnoreCase(CricketUtil.START)) {
+//									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$LT_PlayingXI$Data_All$Side" + WhichSide + "$Data_Grp$" 
+//											+ row_id + "$Bottom$txt1*GEOM*TEXT SET IN AT " + row_id + "\0", print_writers);
+//								} else if (inning.getInningStatus().equalsIgnoreCase(CricketUtil.PAUSE)) {
+//									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$LT_PlayingXI$Data_All$Side" + WhichSide + "$Data_Grp$" 
+//											+ row_id + "$Bottom$txt1*GEOM*TEXT SET DNB\0", print_writers);
+//								}
+							}
+						}else if(bc.getStatus().equalsIgnoreCase(CricketUtil.NOT_OUT)) {
+							Const = "$Highlight";
+							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Data$Select_Style*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Data" + Const + "$Data$Select_DataStyle*FUNCTION*Omo*vis_con SET 3\0", print_writers);
+							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Data" + Const + "$Data$Score_NotOut$txt_Run*GEOM*TEXT SET " + bc.getRuns() + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Data" + Const + "$Data$Score_NotOut$txt_NotoutStar*GEOM*TEXT SET *\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Data" + Const + "$Data$Score_NotOut$txt_Balls*GEOM*TEXT SET " + bc.getBalls() + "\0", print_writers);
+							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Data" + Const + "$Name$img_Base2*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE2 + team.getTeamBadge() + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Data" + Const + "$Name$img_Text2*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT2 + team.getTeamBadge() + "\0", print_writers);
+							
+						}else {
+							Const = "$DeHighlight";
+							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Data$Select_Style*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Data" + Const + "$Data$Select_DataStyle*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Data" + Const + "$Data$Score_Out$txt_Run*GEOM*TEXT SET " + bc.getRuns() + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Data" + Const + "$Data$Score_Out$txt_Balls*GEOM*TEXT SET " + bc.getBalls() + "\0", print_writers);
+							
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Data" + Const + "$Name$img_Base1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + team.getTeamBadge() + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Data" + Const + "$Name$img_Text1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT1 + team.getTeamBadge() + "\0", print_writers);
+						}
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Data" + Const + "$Name$txt_Name*GEOM*TEXT SET " + bc.getPlayer().getTicker_name() + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Image$Position_Y$Select_InOutIcon*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+						
+						if(!CricketFunctions.checkBatAndBallImpactInOutPlayer(match.getEventFile().getEvents(), bc.getPlayerId()).isEmpty()) {
+							switch(CricketFunctions.checkBatAndBallImpactInOutPlayer(match.getEventFile().getEvents(), bc.getPlayerId())) {
+							case "IMP_IN":
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$Position_Y$Select_InOutIcon*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+								break;
+							case "IMP_OUT":
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$Position_Y$Select_InOutIcon*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+								break;
+							case "CON_IN": case "CON_OUT":
+								break;
+							}
+						}
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Image$Position_Y$select_GooglyImpact*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+						
+						String cap_wkt = "";
+						if(inning.getBattingTeamId() == match.getSetup().getHomeTeamId()) {
+							
+							for (Player plyr : match.getSetup().getHomeSquad()) {
+								if(plyr.getPlayerId() == bc.getPlayerId()) {
+									cap_wkt = plyr.getCaptainWicketKeeper();
+								}
+							}
+							if( match.getSetup().getHomeSubstitutes() != null &&  !match.getSetup().getHomeSubstitutes().isEmpty()) {
+								for (Player plyr : match.getSetup().getHomeSubstitutes()) {
+									if(plyr.getPlayerId() == bc.getPlayerId()) {
+										cap_wkt = plyr.getCaptainWicketKeeper();
+									}
+								}
+							}
+							
+							
+							for (Player plyr : match.getSetup().getHomeOtherSquad()) {
+								if(plyr.getPlayerId() == bc.getPlayerId()) {
+									cap_wkt = plyr.getCaptainWicketKeeper();
+								}
+							}
+						}else if(inning.getBattingTeamId() == match.getSetup().getAwayTeamId()) {
+							
+							for (Player plyr : match.getSetup().getAwaySquad()) {
+								if(plyr.getPlayerId() == bc.getPlayerId()) {
+									cap_wkt = plyr.getCaptainWicketKeeper();
+								}
+							}
+							if(match.getSetup().getAwaySubstitutes() !=null && !match.getSetup().getAwaySubstitutes().isEmpty()) {
+								for (Player plyr : match.getSetup().getAwaySubstitutes()) {
+									if(plyr.getPlayerId() == bc.getPlayerId()) {
+										cap_wkt = plyr.getCaptainWicketKeeper();
+									}
+								}
+								
+							}
+							
+							for (Player plyr : match.getSetup().getAwayOtherSquad()) {
+								if(plyr.getPlayerId() == bc.getPlayerId()) {
+									cap_wkt = plyr.getCaptainWicketKeeper();
+								}
+							}
+						}
+						
+						if(cap_wkt != null && !cap_wkt.isEmpty()) {
+							if (cap_wkt.equalsIgnoreCase(CricketUtil.CAPTAIN)) {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$CaptainIcon$Select_CaptainIcon*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+							} else if (cap_wkt.equalsIgnoreCase("CAPTAIN_WICKET_KEEPER")) {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$CaptainIcon$Select_CaptainIcon*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+							} else if (cap_wkt.equalsIgnoreCase(CricketUtil.WICKET_KEEPER)) {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$CaptainIcon$Select_CaptainIcon*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+							} else {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$CaptainIcon$Select_CaptainIcon*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+							}
+						}else {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+									+ row_id + "$Image$CaptainIcon$Select_CaptainIcon*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+						}
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Image$Styleicon$Select_Styleicon*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+						
+						if(bc.getPlayer().getRole().equalsIgnoreCase(CricketUtil.BATSMAN) || bc.getPlayer().getRole().equalsIgnoreCase("BATTER") || 
+								bc.getPlayer().getRole().equalsIgnoreCase("BAT/KEEPER")) {
+							if(bc.getPlayer().getBattingStyle().equalsIgnoreCase("RHB")) {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "Batsman_RightHand" + "\0", print_writers);
+							}else if(bc.getPlayer().getBattingStyle().equalsIgnoreCase("LHB")) {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "Batsman_Lefthand" + "\0", print_writers);
+							}
+						}else if(bc.getPlayer().getRole().equalsIgnoreCase(CricketUtil.BOWLER)) {
+							if(bc.getPlayer().getBowlingStyle() == null) {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+										+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "Pace_Bowler" + "\0", print_writers);
+							}else {
+								switch (bc.getPlayer().getBowlingStyle().toUpperCase()) {
+								case "RFM": case "RF": case "RMF": case "RM": case "RSM": case "LF": case "LFM": case "LMF": case "LM":
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+											+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "Pace_Bowler" + "\0", print_writers);
+									break;
+
+								case "ROB": case "RLB": case "LSL": case "WSL": case "LCH": case "RLG": case "WSR": case "LSO":
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+											+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "Off_Spinner" + "\0", print_writers);
+									break;
+								}
+							}
+						}else if(bc.getPlayer().getRole().equalsIgnoreCase(CricketUtil.ALL_ROUNDER)) {
+							if(bc.getPlayer().getBowlingStyle() == null) {
+								if(bc.getPlayer().getBattingStyle().equalsIgnoreCase("LHB")) {
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+											+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "All_RounderLeftHand" + "\0", print_writers);
+								}else {
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+											+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "All_RounderRightHand" + "\0", print_writers);
+								}
+								
+							}else {
+								switch (bc.getPlayer().getBowlingStyle().toUpperCase()) {
+								case "RFM": case "RF": case "RMF": case "RM": case "RSM": case "LF": case "LFM": case "LMF": case "LM":
+									if(bc.getPlayer().getBattingStyle().equalsIgnoreCase("LHB")) {
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+												+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "All_RounderLeftHand" + "\0", print_writers);
+									}else {
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+												+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "All_RounderRightHand" + "\0", print_writers);
+									}
+									break;
+
+								case "ROB": case "RLB": case "LSL": case "WSL": case "LCH": case "RLG": case "WSR": case "LSO":
+									if(bc.getPlayer().getBattingStyle().equalsIgnoreCase("LHB")) {
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+												+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "Leg_SpineerAllrounderLeftHand" + "\0", print_writers);
+									}else {
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+												+ row_id + "$Image$Styleicon$img_Icon*TEXTURE*IMAGE SET " + Constants.ISPL_S4_ICONS + "Leg_SpineerAllrounderRightHand" + "\0", print_writers);
+									}
+									break;
+								}
+							}
+						}
+					}
+				}
+				break;
 			case Constants.NPL:
 				if(lowerThird.getHeaderText().equalsIgnoreCase("ROLES")) {
 					for (Player bc : PlayersList) {
@@ -16349,7 +16953,7 @@ public class LowerThirdGfx
 		
 	}
 	
-	public String PopulateL3rdBody(int WhichSide, String whatToProcess) 
+	public String PopulateL3rdBody(int WhichSide, String whatToProcess) throws JsonMappingException, JsonProcessingException, InterruptedException 
 	{
 		if(WhichSide == 1) {
 			containerName = "$Change_Out";
@@ -18023,7 +18627,7 @@ public class LowerThirdGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$All_LowerThirds$Position_With_Graphics$Sublines$Side_" + WhichSide 
 							+ "$Select_Subline$2$Data$Right$txt_1*GEOM*TEXT SET " + "" + "\0", print_writers);
 					break;
-				case Constants.ISPL: case Constants.ISPL_S4:
+				case Constants.ISPL: //case Constants.ISPL_S4:
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Sublines$Side_" + WhichSide +
 							"$Select_Subline$2$Data$Title*ACTIVE SET 0 \0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Sublines$Side_" + WhichSide +
@@ -18039,6 +18643,38 @@ public class LowerThirdGfx
 							+ lowerThird.getLeftText()[4] + "                           S/R  " + lowerThird.getLeftText()[5].replace(".0", "") + "\0", print_writers);
 					
 					break;
+				case Constants.ISPL_S4:
+//					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Sublines$Side_" + WhichSide +
+//							"$Select_Subline$2$Data$Title*ACTIVE SET 0 \0", print_writers);
+//					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Sublines$Side_" + WhichSide +
+//							"$Select_Subline$3$Data$Title*ACTIVE SET 0 \0", print_writers);
+//					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Sublines$Side_" + WhichSide +
+//							"$Select_Subline$4$Data$Title*ACTIVE SET 0 \0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_HowOut$HowOut$" +
+							"txt_HowOut*GEOM*TEXT SET " + lowerThird.getLeftText()[0] + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_HowOut$Stats" +
+							"$1$txt_StatsHead*GEOM*TEXT SET FOURS\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_HowOut$Stats" +
+							"$1$txt_StatValue*GEOM*TEXT SET " + lowerThird.getLeftText()[1] + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_HowOut$Stats" +
+							"$2$txt_StatsHead*GEOM*TEXT SET SIXES\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_HowOut$Stats" +
+							"$2$txt_StatValue*GEOM*TEXT SET " + lowerThird.getLeftText()[2] + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_HowOut$Stats" +
+							"$3$txt_StatsHead*GEOM*TEXT SET NINES\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_HowOut$Stats" +
+							"$3$txt_StatValue*GEOM*TEXT SET " + lowerThird.getLeftText()[3] + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_HowOut$Stats" +
+							"$4$txt_StatsHead*GEOM*TEXT SET STRIKE RATE\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_HowOut$Stats" +
+							"$4$txt_StatValue*GEOM*TEXT SET " + lowerThird.getLeftText()[5].replace(".0", "") + "\0", print_writers);
+					
+					break;	
 				case Constants.NPL: case Constants.MPL: case Constants.APL:
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$LowerThird$Data_Grp$Bottom_Grp$Side" + WhichSide 
 							+ "$FreeText_Small$txt_Info*GEOM*TEXT SET " + lowerThird.getLeftText()[0] + "\0", print_writers);
