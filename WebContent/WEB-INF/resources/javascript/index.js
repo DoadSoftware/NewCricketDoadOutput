@@ -537,10 +537,10 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 						});
 					} 
 					break;
-				case 'ISPL_S4':
+				/*case 'ISPL_S4':
 					dataToProcess = dataToProcess + ',' + document.getElementById('which_inning').value;
 					processCricketProcedures("POPULATE-GRAPHICS", dataToProcess);
-					break;
+					break;*/
 				default:
 					addItemsToList(dataToProcess,null); 
 					break;
@@ -679,7 +679,7 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 							break;
 					}
 					break;
-				case 'ISPL':
+				case 'ISPL': case 'ISPL_S4':
 					dataToProcess = dataToProcess + ',' + document.getElementById('which_inning').value;
 					processCricketProcedures("ANIMATE-IN-GRAPHICS", dataToProcess);
 					break;
@@ -2281,28 +2281,6 @@ function addItemsToList(whatToProcess,dataToProcess)
 		
 		case 'Control_F8':
 			switch($('#selected_broadcaster').val().toUpperCase()){
-			case 'ISPL_S4':
-				header_text.innerHTML = 'LOF double trouble /Tape Ball Ident';
-
-				select = document.createElement('select');
-				select.id = 'selectTapeBall';
-				select.name = select.id;
-
-				option = document.createElement('option');
-				option.value = 'TAPE_BALL_FULL';
-				option.text = 'ISPL SWING BALL OVER';
-				select.appendChild(option);
-
-				option = document.createElement('option');
-				option.value = 'CHALLENGED_IDENT';
-				option.text = 'Double Trouble Over';
-				select.appendChild(option);
-
-				select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 0)");
-				row.insertCell(cellCount).appendChild(select);
-				setDropdownOptionToSelectOptionArray($(select),0);
-				cellCount = cellCount + 1;
-				break;
 			case 'ISPL':
 				header_text.innerHTML = 'TAPE BALL';
 
@@ -3060,6 +3038,25 @@ function addItemsToList(whatToProcess,dataToProcess)
 				row.insertCell(cellCount).appendChild(select);
 				setTextBoxOptionToSelectOptionArray(0);
 				cellCount = cellCount + 1;
+				
+				select = document.createElement('select');
+				select.id = 'selectCRType';
+				select.name = select.id;
+
+				option = document.createElement('option');
+				option.value = 'CHALLENGED_IDENT';
+				option.text = 'Ident';
+				select.appendChild(option);
+
+				option = document.createElement('option');
+				option.value = 'CHALLENGED_RUNS';
+				option.text = 'SCORES';
+				select.appendChild(option);
+
+				select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 1)");
+				row.insertCell(cellCount).appendChild(select);
+				setDropdownOptionToSelectOptionArray($(select),1);
+				cellCount = cellCount + 1;
 				break;
 			case 'ISPL':
 				select = document.createElement('input');
@@ -3778,6 +3775,43 @@ function addItemsToList(whatToProcess,dataToProcess)
 		break;
 		case 'Alt_1':
 			switch($('#selected_broadcaster').val().toUpperCase()){
+				case 'ISPL_S4':
+					header_text.innerHTML = 'Lof Section';
+					
+					select = document.createElement('select');
+					select.id = 'selectMiddleStat';
+					select.name = select.id;
+					
+					option = document.createElement('option');
+					option.value = 'TAPE_BALL_FULL';
+					option.text = 'ISPL SWING BALL OVER';
+					select.appendChild(option);
+
+					option = document.createElement('option');
+					option.value = 'CHALLENGED_IDENT';
+					option.text = 'Double Trouble Over';
+					select.appendChild(option);
+					
+					option = document.createElement('option');
+					option.value = 'IDENT';
+					option.text = 'IDENT';
+					select.appendChild(option);
+
+					option = document.createElement('option');
+					option.value = 'BATTINGCARD';
+					option.text = 'Batting Card';
+					select.appendChild(option);
+					
+					option = document.createElement('option');
+					option.value = 'BOWLINGCARD';
+					option.text = 'Bowling Card';
+					select.appendChild(option);
+
+					/*option = document.createElement('option');
+					option.value = 'CURR_PARTNERSHIP';
+					option.text = 'Current Partnership';
+					select.appendChild(option);*/
+					break;
 				case 'NPL':
 					header_text.innerHTML = 'INFOBAR Batsman Right Section';
 	
@@ -4306,7 +4340,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 				
 				if($('#selected_broadcaster').val() != 'ISPL' && $('#selected_broadcaster').val() != 'VIDARBHA' && 
 					$('#selected_broadcaster').val() != 'ODISHA' && $('#selected_broadcaster').val() != 'T20_MUMBAI' && 
-					$('#selected_broadcaster').val() != 'NPL'){
+					$('#selected_broadcaster').val() != 'NPL' && $('#selected_broadcaster').val() != 'ISPL_S4'){
 					option = document.createElement('option');
 					option.value = 'CRR';
 					option.text = 'Run Rate';
@@ -4815,6 +4849,11 @@ function addItemsToList(whatToProcess,dataToProcess)
 					option = document.createElement('option');
 					option.value = 'SUPER_OVER';
 					option.text = 'Super Over';
+					select.appendChild(option);
+					
+					option = document.createElement('option');
+					option.value = 'TAPE_BALL';
+					option.text = 'ISPL SWING BALL OVER';
 					select.appendChild(option);
 					
 					/*option = document.createElement('option');
@@ -5997,6 +6036,21 @@ function addItemsToList(whatToProcess,dataToProcess)
 				option.value = 'LAST_WICKET';
 				option.text = 'Last Wicket';
 				select.appendChild(option);
+				
+				option = document.createElement('option');
+				option.value = 'FreeText';
+				option.text = 'FreeText';
+				select.appendChild(option);
+
+				option = document.createElement('option');
+				option.value = 'FreeTextDb';
+				option.text = 'FreeTextDb';
+				select.appendChild(option);
+				
+				option = document.createElement('option');
+				option.value = 'Commentators';
+				option.text = 'Commentators';
+				select.appendChild(option);
 
 				session_match.match.inning.forEach(function(inn){
 					if(inn.isCurrentInning == 'YES'){
@@ -6040,6 +6094,61 @@ function addItemsToList(whatToProcess,dataToProcess)
 				row.insertCell(cellCount).appendChild(select);
 				setDropdownOptionToSelectOptionArray($(select),0);
 				cellCount = cellCount + 1
+				
+				select.addEventListener('change', function () {
+					['selectFreeText', 'selectFreeText1', 'Player1', 'Player2', 'Player3','Player1', 'Player2', 'Player3', 
+						'selectPhoto', 'FreeText', 'SponsorValue', 'Promo', 'selectTeams'].forEach(id => {
+					    const el = document.getElementById(id);
+					    if (el) {
+					        id === 'selectFreeText' || id === 'selectFreeText1' ? el.parentElement.remove() : el.remove();
+					    }
+					});
+
+					//it will show text value (UI VALUE):this.options[this.selectedIndex].text.toUpperCase()
+					if(this.value == 'FreeText'){
+						let label1 = document.createElement('label');
+					    label1.setAttribute('for', 'selectFreeText'); 
+					    label1.innerHTML = 'Line 1';	
+					    					    	    			
+						let ftheader1 = document.createElement('input');
+						ftheader1.type = "text";
+						ftheader1.id = 'selectFreeText';
+						ftheader1.value = '';
+						
+						ftheader1.setAttribute('onchange',"setTextBoxOptionToSelectOptionArray(1)");
+						row.insertCell(1).appendChild(label1).appendChild(ftheader1);
+					    setTextBoxOptionToSelectOptionArray(1);
+					    
+					    let label2 = document.createElement('label');
+					    label2.setAttribute('for', 'selectFreeText1'); 
+					    label2.innerHTML = 'Line 2';	
+					    					    	    			
+						let ftheader2 = document.createElement('input');
+						ftheader2.type = "text";
+						ftheader2.id = 'selectFreeText1';
+						ftheader2.value = '';
+						
+						ftheader2.setAttribute('onchange',"setTextBoxOptionToSelectOptionArray1(2)");
+						row.insertCell(2).appendChild(label2).appendChild(ftheader2);
+					    setTextBoxOptionToSelectOptionArray1(2);
+				   		cellCount = 3;
+					}else if(this.value == 'Commentators'){
+						row.insertCell(1).id = 'Player1';
+						row.insertCell(2).id = 'Player2';
+						row.insertCell(3).id = 'Player3';
+						cellCount = 4;
+						processCricketProcedures("GRAPHICS-OPTIONS_DATA", whatToProcess + "," +
+						(this.value || $(this).find('option').first().val()));
+					}
+					else if(this.value == 'FreeTextDb'){
+						row.insertCell(1).id = 'FreeText';
+			 			cellCount = 2;
+						processCricketProcedures("GRAPHICS-OPTIONS_DATA", whatToProcess + "," +
+	    				(this.value || $(this).find('option').first().val()));
+					}
+					
+				});
+				select.dispatchEvent(new Event('change'));
 				break;
 			case 'T20_MUMBAI':
 				header_text.innerHTML = 'FULL INFOBAR SECTION';

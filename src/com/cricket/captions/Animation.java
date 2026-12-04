@@ -81,13 +81,16 @@ public class Animation
 		case Constants.ISPL_S4:
 			switch (whatToProcess.split(",")[0]) {
 			case "Control_F12": case "Shift_F12":
-			case "Alt_1": case "Alt_2": case "Alt_5": case "Alt_6": case "Alt_7": case "Alt_c":
+			case "Alt_2": case "Alt_5": case "Alt_6": case "Alt_7": case "Alt_c":
 				return Constants.INFO_BAR;
-			case "Control_F8":
-				return Constants.MINIS;
+
 			case "Shift_O": case "Control_k": case "k": case "g": case "y": case "Alt_p": case "o": case "t": case "Control_Shift_R": case "Control_Shift_F3":
 			case "Control_y": case "h": case "Shift_F4": case "Shift_F":case "Alt_b": case ".": case "/": case "Control_Shift_F11": case "Shift_C":
-				return Constants.BUGS;	
+				return Constants.BUGS;
+				
+			case "Alt_1":
+				return Constants.MINIS;
+				
 			case "F5": case "F6": case "F7": case "F8": case "F9": case "F10": case "F11": case "Alt_F8": case "Control_F5": case "Control_F9": 
 			case "Control_a":  case "Control_F3": case "Alt_k": case "Alt_Shift_L": case "Shift_F3": case "u": case "d": case "e": case "q": 
 			case "Shift_F5": case "Shift_F9": case "Alt_F12": case "Control_g": case "Control_h": case "j": case "Control_F6": case "Shift_F6":
@@ -315,6 +318,19 @@ public class Animation
 		switch (config.getBroadcaster().toUpperCase()) {
 		case Constants.ISPL_S4:
 			switch (whatToProcess.split(",")[0]) {
+			case "ArrowUp":
+				if(this.infobar.isInfobar_on_screen() == true && this.infobar.isInfobar_pushed()) {
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Push", "CONTINUE REVERSE");
+					this.infobar.setInfobar_pushed(false);
+				}
+				break;
+			case "ArrowDown":
+				if(this.infobar.isInfobar_on_screen() == true && !this.infobar.isInfobar_pushed()) {
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Push", "START");
+					this.infobar.setInfobar_pushed(true);
+					TimeUnit.MILLISECONDS.sleep(800);
+				}
+				break;
 			case "ArrowLeft":
 				if(this.infobar.isInfobar_on_screen() == true) {
 					switch (whatToProcess.split(",")[0]) {
@@ -374,7 +390,148 @@ public class Animation
 				this.infobar.setInfobar_status(Constants.TWO_LINER_INFOBAR);
 				break;
 				
-			case "Control_F8":
+			case "i":
+				if(infobar.isFreeHit_on_screen() == false) {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$BaseIn$noname*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1+ caption.this_infobarGfx.inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$BaseIn$img_Base2*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE2+ caption.this_infobarGfx.inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$PositionX$img_Text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_TEXT1+ caption.this_infobarGfx.inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					
+					for(int i=1;i<=13;i++) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$PositionX$img_Text1$"
+								+ "Text_" + i + "$txt_Text*GEOM*TEXT SET FREE HIT\0", print_writers);
+					}
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives$In_Out", "START");
+					infobar.setFreeHit_on_screen(true);
+					
+				}else {
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives$In_Out", "CONTINUE");
+					TimeUnit.MILLISECONDS.sleep(1000);
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives", "SHOW 0.0");
+					infobar.setFreeHit_on_screen(false);
+				}
+				break;
+				
+			case "0": case "8":
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$BaseIn$noname*TEXTURE*IMAGE SET " 
+						+ Constants.ISPL_S4_BASE1+ caption.this_infobarGfx.inning.getBowling_team().getTeamBadge() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$BaseIn$img_Base2*TEXTURE*IMAGE SET " 
+						+ Constants.ISPL_S4_BASE2+ caption.this_infobarGfx.inning.getBowling_team().getTeamBadge() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$PositionX$img_Text1*TEXTURE*IMAGE SET " 
+						+ Constants.ISPL_S4_TEXT1+ caption.this_infobarGfx.inning.getBowling_team().getTeamBadge() + "\0", print_writers);
+				
+				switch (whatToProcess.split(",")[0]) {
+				case "0":
+					for(int i=1;i<=13;i++) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$PositionX$img_Text1$"
+								+ "Text_" + i + "$txt_Text*GEOM*TEXT SET HAT-TRICK\0", print_writers);
+					}
+					break;
+				case "8":
+					for(int i=1;i<=13;i++) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$PositionX$img_Text1$"
+								+ "Text_" + i + "$txt_Text*GEOM*TEXT SET ON A HAT-TRICK\0", print_writers);
+					}
+					break;
+				}
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives$In_Out", "START");
+				TimeUnit.MILLISECONDS.sleep(1000);
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives$In_Out", "CONTINUE");
+				TimeUnit.MILLISECONDS.sleep(1000);
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives", "SHOW 0.0");
+				break;
+				
+			case "s": case "f": case "w": case ";":
+				caption.this_infobarGfx.setPositionOfScoreBug("s,", 1, config, 0);
+				processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Essentials", "START");
+				switch (whatToProcess.split(",")[0]) {
+				case "s":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$BaseIn$noname*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1+ caption.this_infobarGfx.inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$BaseIn$img_Base2*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE2+ caption.this_infobarGfx.inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$PositionX$img_Text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_TEXT1+ caption.this_infobarGfx.inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$NewEventAnimation$Boundaries$BoundaryValue$Ref3$"
+							+ "txt_BoundaryTop*GEOM*TEXT SET 6\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$NewEventAnimation$Boundaries$BoundaryValue$Ref3$"
+							+ "txt_Boundary*GEOM*TEXT SET 6\0", print_writers);
+					for(int i=1;i<=13;i++) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$PositionX$img_Text1$"
+								+ "Text_" + i + "$txt_Text*GEOM*TEXT SET SIX\0", print_writers);
+					}
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives$In_Out", "START");
+					processAnimation(Constants.FRONT, print_writers, "EventAnimation$Boundaries", "START");
+					TimeUnit.MILLISECONDS.sleep(2500);
+					break;
+				case "f":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$BaseIn$noname*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1+ caption.this_infobarGfx.inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$BaseIn$img_Base2*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE2+ caption.this_infobarGfx.inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$PositionX$img_Text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_TEXT1+ caption.this_infobarGfx.inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$NewEventAnimation$Boundaries$BoundaryValue$Ref3$"
+							+ "txt_BoundaryTop*GEOM*TEXT SET 4\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$NewEventAnimation$Boundaries$BoundaryValue$Ref3$"
+							+ "txt_Boundary*GEOM*TEXT SET 4\0", print_writers);
+					for(int i=1;i<=13;i++) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$PositionX$img_Text1$"
+								+ "Text_" + i + "$txt_Text*GEOM*TEXT SET FOUR\0", print_writers);
+					}
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives$In_Out", "START");
+					processAnimation(Constants.FRONT, print_writers, "EventAnimation$Boundaries", "START");
+					TimeUnit.MILLISECONDS.sleep(2500);
+					break;
+				case "w":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$BaseIn$noname*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1+ caption.this_infobarGfx.inning.getBowling_team().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$BaseIn$img_Base2*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE2+ caption.this_infobarGfx.inning.getBowling_team().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$PositionX$img_Text1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_TEXT1+ caption.this_infobarGfx.inning.getBowling_team().getTeamBadge() + "\0", print_writers);
+					
+					for(int i=1;i<=13;i++) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$PositionX$img_Text1$"
+								+ "Text_" + i + "$txt_Text*GEOM*TEXT SET WICKET\0", print_writers);
+					}
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives$In_Out", "START");
+					processAnimation(Constants.FRONT, print_writers, "EventAnimation$Wickets", "START");
+					TimeUnit.MILLISECONDS.sleep(3500);
+					break;
+				 case ";":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$BaseIn$noname*TEXTURE*IMAGE SET " 
+								+ Constants.ISPL_S4_BASE1+ caption.this_infobarGfx.inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$BaseIn$img_Base2*TEXTURE*IMAGE SET " 
+								+ Constants.ISPL_S4_BASE2+ caption.this_infobarGfx.inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$PositionX$img_Text1*TEXTURE*IMAGE SET " 
+								+ Constants.ISPL_S4_TEXT1+ caption.this_infobarGfx.inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					 
+					for(int i=1;i<=13;i++) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$PositionX$img_Text1$"
+								+ "Text_" + i + "$txt_Text*GEOM*TEXT SET NINE\0", print_writers);
+					}
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives$In_Out", "START");
+					processAnimation(Constants.FRONT, print_writers, "EventAnimation$9", "START");
+					TimeUnit.MILLISECONDS.sleep(4500);
+					break;
+				}
+				
+				processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Essentials", "CONTINUE");
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives$In_Out", "CONTINUE");
+				
+				TimeUnit.MILLISECONDS.sleep(1000);
+				processAnimation(Constants.FRONT, print_writers, "anim_LOF", "SHOW 0.0");
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives", "SHOW 0.0");
+				break;
+				
+			case "Alt_1":
+				caption.this_infobarGfx.setPositionOfScoreBug(caption.this_infobarGfx.infobar.getLof_section()+",", 1, config, 0);
+				
 				processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Essentials", "START");
 				switch(caption.this_infobarGfx.infobar.getLof_section()) {
 				case "TAPE_BALL_FULL":
@@ -382,6 +539,15 @@ public class Animation
 					break;
 				case "CHALLENGED_IDENT":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$ChallengeOver", "START");
+					break;
+				case "IDENT":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$NextMatch", "START");
+					break;
+				case "BATTINGCARD":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BattingCard", "START");
+					break;
+				case "BOWLINGCARD":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BowlingCard", "START");
 					break;
 				}
 				
@@ -3437,16 +3603,22 @@ public class Animation
 				caption.this_infobarGfx.infobar.setInfobar_status("");
 				break;
 				
-			case "Alt_c": case "Alt_1":
+			case "Alt_c": 
 				if(caption.this_infobarGfx.infobar.getSpecial_section() != null && !caption.this_infobarGfx.infobar.getSpecial_section().isEmpty()){
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Speed$Speed$select_SpeedType"
+							+ "*FUNCTION*Omo*vis_con SET 0\0",print_writers);
+					
+					processAnimation(Constants.FRONT, print_writers, "ChangeForSpecialOver$In_Out", "CONTINUE");
 					processAnimation(Constants.FRONT, print_writers, "Special_Overs$In_Out", "CONTINUE");
 					TimeUnit.MILLISECONDS.sleep(1000);
+					processAnimation(Constants.FRONT, print_writers, "ChangeForSpecialOver", "SHOW 0.0");
 					processAnimation(Constants.FRONT, print_writers, "Special_Overs", "SHOW 0.0");
+					processAnimation(Constants.FRONT, print_writers, "Chnage_SpecialOver", "SHOW 0.0");
 					caption.this_infobarGfx.infobar.setSpecial_section("");
 				}
 				break;
 				
-			case "Control_F8":
+			case "Alt_1":
 				processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Essentials", "CONTINUE");
 				switch(caption.this_infobarGfx.infobar.getLast_lof_section()) {
 				case "TAPE_BALL_FULL":
@@ -3454,6 +3626,15 @@ public class Animation
 					break;
 				case "CHALLENGED_IDENT":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$ChallengeOver", "CONTINUE");
+					break;
+				case "IDENT":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$NextMatch", "CONTINUE");
+					break;
+				case "BATTINGCARD":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BattingCard", "CONTINUE");
+					break;
+				case "BOWLINGCARD":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BowlingCard", "CONTINUE");
 					break;
 				}
 				
@@ -5239,7 +5420,12 @@ public class Animation
 				} else {
 				    processAnimation(Constants.FRONT, print_writers, (caption.this_infobarGfx.infobar.getLast_full_section() != null && 
 				    		!caption.this_infobarGfx.infobar.getLast_full_section().isEmpty())?"anim_Infobar$Change_Analytics":"anim_Infobar$Analytics$In_Out", "START");
-				    TimeUnit.MILLISECONDS.sleep(400);
+				    
+				    if(caption.this_infobarGfx.infobar.getLast_full_section() != null && !caption.this_infobarGfx.infobar.getLast_full_section().isEmpty()) {
+				    	TimeUnit.MILLISECONDS.sleep(1200);
+				    }else {
+				    	TimeUnit.MILLISECONDS.sleep(400);
+				    }
 				}
 				caption.this_infobarGfx.infobar.setLast_full_section(caption.this_infobarGfx.infobar.getFull_section());
 				break;
@@ -5247,11 +5433,33 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section2", "START");
 				break;
 			
-			case "Alt_c": case "Alt_1":
-				processAnimation(Constants.FRONT, print_writers, "Special_Overs$In_Out", "START");
+			case "Alt_c":
+				if(caption.this_infobarGfx.infobar.getLast_special_section() != null && !caption.this_infobarGfx.infobar.getLast_special_section().isEmpty()) {
+					if(!caption.this_infobarGfx.infobar.getLast_special_section().equalsIgnoreCase(caption.this_infobarGfx.infobar.getSpecial_section())) {
+						switch(caption.this_infobarGfx.infobar.getSpecial_section()) {
+						case "CHALLENGED_RUNS":
+							processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Chnage_SpecialOver", "START");
+							break;
+						case "CHALLENGED_IDENT":
+							processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Chnage_SpecialOver", "CONTINUE REVERSE");
+							break;
+						}
+					}
+				}else {
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$ChangeForSpecialOver$In_Out", "START");
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Special_Overs$In_Out", "START");
+					switch(caption.this_infobarGfx.infobar.getSpecial_section()) {
+					case "CHALLENGED_RUNS":
+						processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Chnage_SpecialOver", "START");
+						break;
+					}
+				}
+				caption.this_infobarGfx.infobar.setLast_special_section(caption.this_infobarGfx.infobar.getSpecial_section());
 				break;
 				
-			case "Control_F8":
+			case "Alt_1":
+				caption.this_infobarGfx.setPositionOfScoreBug(caption.this_infobarGfx.infobar.getLof_section()+",", 2, config, 0);
+				
 				if(caption.this_infobarGfx.infobar.getLast_lof_section() != null && !caption.this_infobarGfx.infobar.getLast_lof_section().isEmpty()) {
 					switch(caption.this_infobarGfx.infobar.getLast_lof_section()) {
 					case "TAPE_BALL_FULL":
@@ -5259,6 +5467,15 @@ public class Animation
 						break;
 					case "CHALLENGED_IDENT":
 						processAnimation(Constants.FRONT, print_writers, "Change_LOF$ChallengeOver", "START");
+						break;
+					case "IDENT":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$NextMatch", "START");
+						break;
+					case "BATTINGCARD":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$BattingCard", "START");
+						break;
+					case "BOWLINGCARD":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$BowlingCard", "START");
 						break;
 					}
 					
@@ -5270,8 +5487,19 @@ public class Animation
 						case "CHALLENGED_IDENT":
 							processAnimation(Constants.FRONT, print_writers, "Change_LOF$ChallengeOver", "START");
 							break;
+						case "IDENT":
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$NextMatch", "START");
+							break;
+						case "BATTINGCARD":
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$BattingCard", "START");
+							break;
+						case "BOWLINGCARD":
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$BowlingCard", "START");
+							break;
 						}
 					}
+					
+					processAnimation(Constants.FRONT, print_writers, "Dynamic_Base", "START");
 				}
 				break;
 			case "F5": case "F6": case "F7": case "F9": case "F11": case "Control_F2": case "Control_F5": case "Control_F9": case "Control_a":  
@@ -7299,7 +7527,8 @@ public class Animation
 				}
 				break;
 			case "Alt_6":
-				if(caption.this_infobarGfx.infobar.getFull_section() != null && !caption.this_infobarGfx.infobar.getFull_section().isEmpty()) {
+				if(caption.this_infobarGfx.infobar.getLast_full_section() != null && !caption.this_infobarGfx.infobar.getLast_full_section().isEmpty()) {
+					TimeUnit.MILLISECONDS.sleep(1000);
 					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Analytics", "SHOW 0.0");
 				}
 				break;
@@ -7307,7 +7536,7 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section2", "SHOW 0.0");
 				break;
 				
-			case "Control_F8":
+			case "Alt_1":
 				if(caption.this_infobarGfx.infobar.getLast_lof_section() != null && !caption.this_infobarGfx.infobar.getLast_lof_section().isEmpty()) {
 					switch(caption.this_infobarGfx.infobar.getLast_lof_section()) {
 					case "TAPE_BALL_FULL":
@@ -7315,6 +7544,15 @@ public class Animation
 						break;
 					case "CHALLENGED_IDENT":
 						processAnimation(Constants.FRONT, print_writers, "Change_LOF$ChallengeOver", "SHOW 0.0");
+						break;
+					case "IDENT":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$NextMatch", "SHOW 0.0");
+						break;
+					case "BATTINGCARD":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$BattingCard", "SHOW 0.0");
+						break;
+					case "BOWLINGCARD":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$BowlingCard", "SHOW 0.0");
 						break;
 					}
 					
@@ -7328,9 +7566,23 @@ public class Animation
 							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$ChallengeOver", "SHOW 0.800");
 							processAnimation(Constants.FRONT, print_writers, "Change_LOF$ChallengeOver", "SHOW 0.0");
 							break;
+						case "IDENT":
+							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$NextMatch", "SHOW 0.800");
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$NextMatch", "SHOW 0.0");
+							break;
+						case "BATTINGCARD":
+							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BattingCard", "SHOW 0.800");
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$BattingCard", "SHOW 0.0");
+							break;
+						case "BOWLINGCARD":
+							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BowlingCard", "SHOW 0.800");
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$BowlingCard", "SHOW 0.0");
+							break;
 						}
 					}
 				}
+				caption.this_infobarGfx.setPositionOfScoreBug(caption.this_infobarGfx.infobar.getLof_section()+",", 1, config, 0);	
+				processAnimation(Constants.FRONT, print_writers, "Dynamic_Base", "SHOW 0.0");
 				
 				whichGraphicOnScreen = whatToProcess;
 				caption.this_infobarGfx.infobar.setLast_lof_section(caption.this_infobarGfx.infobar.getLof_section());
@@ -13315,12 +13567,10 @@ public class Animation
 	{
 		switch (config.getBroadcaster().toUpperCase()) {
 		case Constants.ISPL_S4:
-			
 			if(whatToProcess.contains("CLEAR-ALL")) {
 				
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar", "SHOW 0.0");
 				processAnimation(Constants.FRONT, print_writers, "anim_LOF", "SHOW 0.0");
-//				processAnimation(Constants.FRONT, print_writers, "Dynamic_Base", "SHOW 0.0");
 				processAnimation(Constants.FRONT, print_writers, "Change_LOF", "SHOW 0.0");
 				
 				processAnimation(Constants.FRONT, print_writers, "Anim_Lower_Third", "SHOW 0.0");

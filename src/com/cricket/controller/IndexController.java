@@ -1018,10 +1018,16 @@ public class IndexController
 				case "CHALLENGED_RUNS":
 					this_animation.AnimateOut("Alt_c,", print_writers, session_configuration);
 					break;
-				case "SWING_BALL_OVER":
-					this_animation.AnimateOut("Alt_1,", print_writers, session_configuration);
-					break;
 				}
+			}
+			
+			if(this_caption.this_infobarGfx.infobar.getFull_section() != null && !this_caption.this_infobarGfx.infobar.getFull_section().isEmpty() 
+					&& !this_caption.this_infobarGfx.infobar.getFull_section().equalsIgnoreCase("BLANK")) {
+					
+				this_caption.PopulateGraphics("Alt_8,,BLANK", session_match);
+				this_animation.caption = this_caption;
+				processAnimations("ANIMATE-IN-GRAPHICS", session_configuration, "Alt_8," + Inn_Number + ",BLANK", print_writers, headToHead, 
+						session_MasterCricketDirectory);
 			}
 			
 			if(this_caption.this_infobarGfx.infobar.getRight_full_section() != null && !this_caption.this_infobarGfx.infobar.getRight_full_section().isEmpty() 
