@@ -15917,7 +15917,7 @@ public class LowerThirdGfx
 								+ "*FUNCTION*Omo*vis_con SET " + row_id + "\0", print_writers);
 						
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
-								+ row_id + "$Base$noname*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + team.getTeamBadge() + "\0", print_writers);
+								+ row_id + "$Base$img_Text1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + team.getTeamBadge() + "\0", print_writers);
 						
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
 								+ row_id + "$Image$select_Image*FUNCTION*Omo*vis_con SET 1\0", print_writers);
