@@ -13994,6 +13994,14 @@ public class Animation
 	{
 		switch (config.getBroadcaster().toUpperCase()) {
 		case Constants.ISPL_S4:
+			processAnimation(Constants.BACK, print_writers, "Loop", "SHOW 0.0");
+			
+			processAnimation(Constants.BACK, print_writers, "anim_Fullframes", "SHOW 0.0");
+			processAnimation(Constants.BACK, print_writers, "Change", "SHOW 0.0");
+			processAnimation(Constants.BACK, print_writers, "anim_MatchId", "SHOW 0.0");
+			processAnimation(Constants.BACK, print_writers, "Change", "SHOW 0.0");
+			processAnimation(Constants.BACK, print_writers, "anim_Target", "SHOW 0.0");
+			
 			if(whatToProcess.contains("CLEAR-ALL")) {
 				
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar", "SHOW 0.0");
