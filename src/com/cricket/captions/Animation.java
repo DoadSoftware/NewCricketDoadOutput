@@ -15967,7 +15967,7 @@ public class Animation
 					case "Shift_E": case "Alt_Shift_L": case "Alt_F6": case "Shift_A":  case "Shift_R": case "Shift_U": case "Alt_F8": case "F8": case "F10": case "j": 
 					case "Alt_a": case "Alt_s":  case "Alt_w": case "Control_j": case "Alt_i": case "Alt_j": case "b": case "Control_i": case "Alt_Shift_F3": case "Alt_Shift_O": 
 					case "Alt_Shift_B": case "Alt_Shift_D":case "Alt_Shift_E":case "Alt_Shift_F": case "Alt_Shift_G": case "Alt_Shift_H": case "Control_u": case "Shift_G": 
-					case "Shift_W":case "Control_Shift_X":
+					case "Shift_W":case "Control_Shift_X": case "Control_Shift_O": case "Alt_Shift_!": case "Control_Shift_M":
 						
 						switch (config.getBroadcaster().toUpperCase()) {
 						case Constants.ISPL:
@@ -15978,6 +15978,12 @@ public class Animation
 							switch(whatToProcess.split(",")[0]) {
 							case "F6": case "Control_F6":
 								previewCommands = "Shrink 0.500 Anim_LT_HowOut 1.320 Anim_LT_HowOut$In_Out 1.320 Anim_LT_HowOut$In_Out$In 1.320";
+								break;
+							case "Control_Shift_O": case "Alt_Shift_!":
+								previewCommands = "Shrink 0.500 Anim_LT_LineUp 0.980 Anim_LT_LineUp$In_Out 0.980 Anim_LT_LineUp$In_Out$In 0.980";
+								break;
+							case "Control_Shift_M":
+								previewCommands = "Shrink 0.500 anim_Ident 1.540 anim_Ident$In_Out 1.540 anim_Ident$In_Out$In 1.540";
 								break;
 							default:
 								previewCommands = "Shrink 0.500 Anim_Lower_Third 1.320 Anim_Lower_Third$Essentials 1.340 Anim_Lower_Third$Essentials$In 1.320 "
