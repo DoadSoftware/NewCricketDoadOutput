@@ -1405,6 +1405,13 @@ public class Caption
 					status = this_lofInfobarGfx.populateVizInfobarMiddleSection(print_writers, matchAllData, whichSide);
 				}else {
 					switch (config.getBroadcaster().toUpperCase()) {
+					case Constants.ISPL_S4:
+						this_infobarGfx.FirstPlayerId = Integer.valueOf(whatToProcess.split(",")[2]);
+						this_infobarGfx.WhichProfile = whatToProcess.split(",")[3];
+						
+						this_infobarGfx.infobar.setLof_section("BAT_PROFILE_CAREER");
+						status = this_infobarGfx.populatelofSection(print_writers, matchAllData, whichSide);
+						break;
 					case Constants.T20_MUMBAI:
 						this_infobarGfx.FirstPlayerId = Integer.valueOf(whatToProcess.split(",")[2]);
 						this_infobarGfx.WhichProfile = whatToProcess.split(",")[3];
@@ -1452,6 +1459,13 @@ public class Caption
 					status = this_lofInfobarGfx.populateVizInfobarMiddleSection(print_writers, matchAllData, whichSide);
 				}else {
 					switch (config.getBroadcaster().toUpperCase()) {
+					case Constants.ISPL_S4:
+						this_infobarGfx.FirstPlayerId = Integer.valueOf(whatToProcess.split(",")[2]);
+						this_infobarGfx.WhichProfile = whatToProcess.split(",")[3];
+						
+						this_infobarGfx.infobar.setLof_section("BALL_PROFILE_CAREER");
+						status = this_infobarGfx.populatelofSection(print_writers, matchAllData, whichSide);
+						break;
 					case Constants.T20_MUMBAI:
 						this_infobarGfx.FirstPlayerId = Integer.valueOf(whatToProcess.split(",")[2]);
 						this_infobarGfx.WhichProfile = whatToProcess.split(",")[3];
@@ -1520,7 +1534,11 @@ public class Caption
 					break;
 				case Constants.ISPL_S4:
 					switch (whatToProcess.split(",")[0]) {
-					
+					case "Control_9":
+						this_infobarGfx.matchPromoId = Integer.valueOf(whatToProcess.split(",")[2]);
+						this_infobarGfx.infobar.setLof_section("SB_MATCH_PROMO");
+						status = this_infobarGfx.populatelofSection(print_writers, matchAllData, whichSide);
+						break;
 					}
 					break;
 				case Constants.ISPL:

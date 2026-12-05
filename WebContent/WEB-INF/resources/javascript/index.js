@@ -3807,10 +3807,23 @@ function addItemsToList(whatToProcess,dataToProcess)
 					option.text = 'Bowling Card';
 					select.appendChild(option);
 
-					/*option = document.createElement('option');
+					option = document.createElement('option');
 					option.value = 'CURR_PARTNERSHIP';
 					option.text = 'Current Partnership';
-					select.appendChild(option);*/
+					select.appendChild(option);
+					
+					session_match.match.inning.forEach(function(inn){
+						if(inn.isCurrentInning == 'YES'){
+							if(inn.inningNumber == 1){
+								
+							} else{
+								option = document.createElement('option');
+								option.value = 'TARGET';
+								option.text = 'Target';
+								select.appendChild(option);
+							}
+						}
+					});
 					break;
 				case 'NPL':
 					header_text.innerHTML = 'INFOBAR Batsman Right Section';
@@ -10703,10 +10716,13 @@ function addItemsToList(whatToProcess,dataToProcess)
 		case 'Alt_3':
 			switch($('#selected_broadcaster').val().toUpperCase()){
 			case 'ICC-U19-2023': case 'NPL': case "ISPL": case 'LEGENDS-90': case 'ASSAM-T20':  case 'MPL': case 'T20_MUMBAI':
-			case 'APL': case "VIDARBHA": case 'ODISHA':
+			case 'APL': case "VIDARBHA": case 'ODISHA': case "ISPL_S4":
 				switch($('#selected_broadcaster').val().toUpperCase()){
 				case 'T20_MUMBAI':
 					header_text.innerHTML = 'FULL INFOBAR SECTION - BAT PLAYER PROFILE';
+					break;
+				case "ISPL_S4":
+					header_text.innerHTML = 'LOF SECTION - BAT PLAYER PROFILE';
 					break;
 				default:
 					header_text.innerHTML = 'MIDDLE INFOBAR SECTION - BAT PLAYER PROFILE';
@@ -10852,8 +10868,15 @@ function addItemsToList(whatToProcess,dataToProcess)
 							['WPL', 'WPL']
 						].forEach(([value, text]) => addOption(value, text));
 						break;
-
-					case 'ISPL': case 'ISPL_S4':
+					case 'ISPL_S4':
+						[['THIS_SERIES', 'THIS SERIES'],
+							['ISPL S3', 'ISPL S3'],
+							['ISPL S2', 'ISPL S2'],
+							['ISPL S1', 'ISPL S1'],
+							['ISPL_CAREER', 'ISPL CAREER']
+						].forEach(([value, text]) => addOption(value, text));
+						break;
+					case 'ISPL':
 						[['THIS_SERIES', 'THIS SERIES'],
 							['SINGLE_DATA', 'SINGLE DATA'],
 							['ISPL S2', 'ISPL S2'],
@@ -11097,9 +11120,13 @@ function addItemsToList(whatToProcess,dataToProcess)
 		case 'Alt_4': 
 			switch($('#selected_broadcaster').val().toUpperCase()){
 				case 'ICC-U19-2023': case 'NPL':case "ISPL": case 'LEGENDS-90': case 'ASSAM-T20':  case 'MPL': case 'T20_MUMBAI': case 'APL': case 'ODISHA':
+				case 'ISPL_S4':
 					switch($('#selected_broadcaster').val().toUpperCase()){
 					case 'T20_MUMBAI':
 						header_text.innerHTML = 'FULL INFOBAR SECTION - BALL PLAYER PROFILE';
+						break;
+					case 'ISPL_S4':
+						header_text.innerHTML = 'LOF SECTION - BALL PLAYER PROFILE';
 						break;
 					default:
 						header_text.innerHTML = 'MIDDLE INFOBAR SECTION - BALL PLAYER PROFILE';
@@ -11229,8 +11256,16 @@ function addItemsToList(whatToProcess,dataToProcess)
 								['WPL', 'WPL']
 							].forEach(([value, text]) => addOption(value, text));
 							break;
-
-						case 'ISPL': case 'ISPL_S4':
+						case 'ISPL_S4':
+							[['THIS_SERIES', 'THIS SERIES'],
+								['THIS_SERIES_TAPE_BALL', 'THIS SERIES ISPL BALL'],
+								['ISPL S3', 'ISPL S3'],
+								['ISPL S2', 'ISPL S2'],
+								['ISPL S1', 'ISPL S1'],
+								['ISPL_CAREER', 'ISPL CAREER']
+							].forEach(([value, text]) => addOption(value, text));
+							break;
+						case 'ISPL':
 							[
 								['THIS_SERIES', 'THIS SERIES'],
 								['THIS_SERIES_TAPE_BALL', 'THIS SERIES ISPL BALL'],
@@ -11752,7 +11787,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 		}
 		
 		if(whatToProcess == 'Alt_3' || whatToProcess == 'Alt_4'){
-			//if($('#selected_broadcaster').val() != 'ISPL'){
+			if($('#selected_broadcaster').val() != 'ISPL_S4'){
 				option = document.createElement('input');
 				option.type = 'button';
 				option.name = 'checkPlayerData';
@@ -11764,7 +11799,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			    div.append(option);
 			    row.insertCell(cellCount).appendChild(div);
 		    	cellCount = cellCount + 1;
-			//}
+			}
 		}
 		
 		/*switch($('#selected_broadcaster').val().toUpperCase()){

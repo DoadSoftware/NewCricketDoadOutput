@@ -8708,13 +8708,22 @@ public class LowerThirdGfx
 					stat = new Statistics();
 					
 					Statistics statS1 = CricketFunctions.getStatsByType(FirstPlayerId, "ISPL S1", statsTypes, statistics);
-				    Statistics statS2 = CricketFunctions.getStatsByType(FirstPlayerId, "ISPL S2", statsTypes, statistics);
-				    
-				    if (statS1 == null && statS2 == null) {
-				        return "InfoBarPlayerProfile: Stats not found for Player Id [" + FirstPlayerId + "]";
-				    }
-				    stat = statS1 != null ? statS1 : statS2;
-				    stat = CricketFunctions.mergeIsplCareerStats(stat, statS2);
+					Statistics statS2 = CricketFunctions.getStatsByType(FirstPlayerId, "ISPL S2", statsTypes, statistics);
+					Statistics statS3 = CricketFunctions.getStatsByType(FirstPlayerId, "ISPL S3", statsTypes, statistics);
+
+					if (statS1 == null && statS2 == null && statS3 == null) {
+					    return "InfoBarPlayerProfile: Stats not found for Player Id [" + FirstPlayerId + "]";
+					}
+
+					stat = statS1 != null ? statS1 : (statS2 != null ? statS2 : statS3);
+
+					if (statS2 != null && statS2 != stat) {
+					    stat = CricketFunctions.mergeIsplCareerStats(stat, statS2);
+					}
+
+					if (statS3 != null && statS3 != stat) {
+					    stat = CricketFunctions.mergeIsplCareerStats(stat, statS3);
+					}
 					
 					statsType = statsTypes.stream().filter(st -> st.getStatsShortName().equalsIgnoreCase("D10")).findAny().orElse(null);
 					stat.setStats_type(statsType);

@@ -88,7 +88,7 @@ public class Animation
 			case "Control_y": case "h": case "Shift_F4": case "Shift_F":case "Alt_b": case ".": case "/": case "Control_Shift_F11": case "Shift_C":
 				return Constants.BUGS;
 				
-			case "Alt_1":
+			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
 				return Constants.MINIS;
 				
 			case "F5": case "F6": case "F7": case "F8": case "F9": case "F10": case "F11": case "Alt_F8": case "Control_F5": case "Control_F9": 
@@ -530,7 +530,7 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives", "SHOW 0.0");
 				break;
 				
-			case "Alt_1":
+			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
 				caption.this_infobarGfx.setPositionOfScoreBug(caption.this_infobarGfx.infobar.getLof_section()+",", 1, config, 0);
 				
 				processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Essentials", "START");
@@ -541,7 +541,7 @@ public class Animation
 				case "CHALLENGED_IDENT":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$ChallengeOver", "START");
 					break;
-				case "IDENT":
+				case "IDENT": case "SB_MATCH_PROMO":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$NextMatch", "START");
 					break;
 				case "BATTINGCARD":
@@ -549,6 +549,15 @@ public class Animation
 					break;
 				case "BOWLINGCARD":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BowlingCard", "START");
+					break;
+				case "CURR_PARTNERSHIP":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$CurrentPartnership", "START");
+					break;
+				case "TARGET":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BigTarget", "START");
+					break;
+				case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Profile", "START");
 					break;
 				}
 				
@@ -3630,10 +3639,11 @@ public class Animation
 					processAnimation(Constants.FRONT, print_writers, "Special_Overs", "SHOW 0.0");
 					processAnimation(Constants.FRONT, print_writers, "Chnage_SpecialOver", "SHOW 0.0");
 					caption.this_infobarGfx.infobar.setSpecial_section("");
+					caption.this_infobarGfx.infobar.setLast_special_section("");
 				}
 				break;
 				
-			case "Alt_1":
+			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
 				processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Essentials", "CONTINUE");
 				switch(caption.this_infobarGfx.infobar.getLast_lof_section()) {
 				case "TAPE_BALL_FULL":
@@ -3642,7 +3652,7 @@ public class Animation
 				case "CHALLENGED_IDENT":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$ChallengeOver", "CONTINUE");
 					break;
-				case "IDENT":
+				case "IDENT": case "SB_MATCH_PROMO":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$NextMatch", "CONTINUE");
 					break;
 				case "BATTINGCARD":
@@ -3650,6 +3660,15 @@ public class Animation
 					break;
 				case "BOWLINGCARD":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BowlingCard", "CONTINUE");
+					break;
+				case "CURR_PARTNERSHIP":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$CurrentPartnership", "CONTINUE");
+					break;
+				case "TARGET":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BigTarget", "CONTINUE");
+					break;
+				case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Profile", "CONTINUE");
 					break;
 				}
 				
@@ -5485,7 +5504,7 @@ public class Animation
 				caption.this_infobarGfx.infobar.setLast_special_section(caption.this_infobarGfx.infobar.getSpecial_section());
 				break;
 				
-			case "Alt_1":
+			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
 				caption.this_infobarGfx.setPositionOfScoreBug(caption.this_infobarGfx.infobar.getLof_section()+",", 2, config, 0);
 				
 				if(caption.this_infobarGfx.infobar.getLast_lof_section() != null && !caption.this_infobarGfx.infobar.getLast_lof_section().isEmpty()) {
@@ -5496,7 +5515,7 @@ public class Animation
 					case "CHALLENGED_IDENT":
 						processAnimation(Constants.FRONT, print_writers, "Change_LOF$ChallengeOver", "START");
 						break;
-					case "IDENT":
+					case "IDENT": case "SB_MATCH_PROMO":
 						processAnimation(Constants.FRONT, print_writers, "Change_LOF$NextMatch", "START");
 						break;
 					case "BATTINGCARD":
@@ -5504,6 +5523,15 @@ public class Animation
 						break;
 					case "BOWLINGCARD":
 						processAnimation(Constants.FRONT, print_writers, "Change_LOF$BowlingCard", "START");
+						break;
+					case "CURR_PARTNERSHIP":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$CurrentPartnership", "START");
+						break;
+					case "TARGET":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$BigTarget", "START");
+						break;
+					case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile", "START");
 						break;
 					}
 					
@@ -5515,14 +5543,29 @@ public class Animation
 						case "CHALLENGED_IDENT":
 							processAnimation(Constants.FRONT, print_writers, "Change_LOF$ChallengeOver", "START");
 							break;
-						case "IDENT":
-							processAnimation(Constants.FRONT, print_writers, "Change_LOF$NextMatch", "START");
+						case "IDENT": case "SB_MATCH_PROMO":
+							if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("IDENT") && 
+									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("SB_MATCH_PROMO")) {
+								processAnimation(Constants.FRONT, print_writers, "Change_LOF$NextMatch", "START");
+							}
 							break;
 						case "BATTINGCARD":
 							processAnimation(Constants.FRONT, print_writers, "Change_LOF$BattingCard", "START");
 							break;
 						case "BOWLINGCARD":
 							processAnimation(Constants.FRONT, print_writers, "Change_LOF$BowlingCard", "START");
+							break;
+						case "CURR_PARTNERSHIP":
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$CurrentPartnership", "START");
+							break;
+						case "TARGET":
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$BigTarget", "START");
+							break;
+						case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
+							if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_PROFILE_CAREER") && 
+									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BAT_PROFILE_CAREER")) {
+								processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile", "START");
+							}
 							break;
 						}
 					}
@@ -7567,7 +7610,7 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section2", "SHOW 0.0");
 				break;
 				
-			case "Alt_1":
+			case "Alt_1": case "Control_9":
 				if(caption.this_infobarGfx.infobar.getLast_lof_section() != null && !caption.this_infobarGfx.infobar.getLast_lof_section().isEmpty()) {
 					switch(caption.this_infobarGfx.infobar.getLast_lof_section()) {
 					case "TAPE_BALL_FULL":
@@ -7585,6 +7628,15 @@ public class Animation
 					case "BOWLINGCARD":
 						processAnimation(Constants.FRONT, print_writers, "Change_LOF$BowlingCard", "SHOW 0.0");
 						break;
+					case "CURR_PARTNERSHIP":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$CurrentPartnership", "SHOW 0.0");
+						break;
+					case "TARGET":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$BigTarget", "SHOW 0.0");
+						break;
+					case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile", "SHOW 0.0");
+						break;
 					}
 					
 					if(!caption.this_infobarGfx.infobar.getLast_lof_section().equalsIgnoreCase(caption.this_infobarGfx.infobar.getLof_section())) {
@@ -7597,9 +7649,12 @@ public class Animation
 							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$ChallengeOver", "SHOW 0.800");
 							processAnimation(Constants.FRONT, print_writers, "Change_LOF$ChallengeOver", "SHOW 0.0");
 							break;
-						case "IDENT":
-							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$NextMatch", "SHOW 0.800");
-							processAnimation(Constants.FRONT, print_writers, "Change_LOF$NextMatch", "SHOW 0.0");
+						case "IDENT": case "SB_MATCH_PROMO":
+							if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("IDENT") && 
+									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("SB_MATCH_PROMO")) {
+								processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$NextMatch", "SHOW 0.800");
+								processAnimation(Constants.FRONT, print_writers, "Change_LOF$NextMatch", "SHOW 0.0");
+							}
 							break;
 						case "BATTINGCARD":
 							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BattingCard", "SHOW 0.800");
@@ -7608,6 +7663,21 @@ public class Animation
 						case "BOWLINGCARD":
 							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BowlingCard", "SHOW 0.800");
 							processAnimation(Constants.FRONT, print_writers, "Change_LOF$BowlingCard", "SHOW 0.0");
+							break;
+						case "CURR_PARTNERSHIP":
+							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$CurrentPartnership", "SHOW 0.800");
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$CurrentPartnership", "SHOW 0.0");
+							break;
+						case "TARGET":
+							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BigTarget", "SHOW 0.800");
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$BigTarget", "SHOW 0.0");
+							break;
+						case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
+							if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_PROFILE_CAREER") && 
+									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BAT_PROFILE_CAREER")) {
+								processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Profile", "SHOW 0.800");
+								processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile", "SHOW 0.0");
+							}
 							break;
 						}
 					}
@@ -16384,6 +16454,123 @@ public class Animation
 	public void processMiniPreview(String whatToProcess, List<PrintWriter> print_writer, int whichside, Configuration config, String whichGraphicOnScreen) throws InterruptedException {
 		if(config.getPreview().equalsIgnoreCase("WITH_PREVIEW")) {
 			switch (config.getBroadcaster().toUpperCase()) {
+			case Constants.ISPL_S4:
+				String previewCommands = "";
+				if(whatToProcess.contains(",")) {
+	                if(whichside == 1) {
+	                	switch (whatToProcess.split(",")[0]) {
+	                	case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
+	                		caption.this_infobarGfx.setPositionOfScoreBug(caption.this_infobarGfx.infobar.getLof_section()+",", 1, config, 0);
+		                	
+		                	previewCommands = "anim_LOF$In_Out 0.800 anim_LOF$In_Out$Essentials 0.800 anim_LOF$In_Out$Essentials$In 0.600";
+		                	
+		                	switch(caption.this_infobarGfx.infobar.getLof_section()) {
+		    				case "TAPE_BALL_FULL":
+		    					previewCommands = previewCommands + " anim_LOF$In_Out$TapeBallOver 0.800 anim_LOF$In_Out$TapeBallOver$In 0.800";
+		    					break;
+		    				case "CHALLENGED_IDENT":
+		    					previewCommands = previewCommands + " anim_LOF$In_Out$ChallengeOver 0.800 anim_LOF$In_Out$ChallengeOver$In 0.800";
+		    					break;
+		    				case "IDENT": case "SB_MATCH_PROMO":
+		    					previewCommands = previewCommands + " anim_LOF$In_Out$NextMatch 0.800 anim_LOF$In_Out$NextMatch$In 0.800";
+		    					break;
+		    				case "BATTINGCARD":
+		    					previewCommands = previewCommands + " anim_LOF$In_Out$BattingCard 0.800 anim_LOF$In_Out$BattingCard$In 0.800";
+		    					break;
+		    				case "BOWLINGCARD":
+		    					previewCommands = previewCommands + " anim_LOF$In_Out$BowlingCard 0.800 anim_LOF$In_Out$BowlingCard$In 0.800";
+		    					break;
+		    				case "CURR_PARTNERSHIP":
+		    					previewCommands = previewCommands + " anim_LOF$In_Out$CurrentPartnership 0.800 anim_LOF$In_Out$CurrentPartnership$In 0.800";
+		    					break;
+		    				case "TARGET":
+		    					previewCommands = previewCommands + " anim_LOF$In_Out$BigTarget 0.800 anim_LOF$In_Out$BigTarget$In 0.800";
+		    					break;
+		    				case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
+		    					previewCommands = previewCommands + " anim_LOF$In_Out$Profile 0.800 anim_LOF$In_Out$Profile$In 0.800";
+		    					break;
+		    				}
+	                		break;
+	                	}
+	                	
+	                }else if(whichside == 2) {
+	                	switch(whatToProcess.split(",")[0]) {
+	        			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
+	        				caption.this_infobarGfx.setPositionOfScoreBug(caption.this_infobarGfx.infobar.getLof_section()+",", 2, config, 0);
+	        				
+	        				previewCommands = "Change_LOF 0.800";
+	        				
+	        				if(caption.this_infobarGfx.infobar.getLast_lof_section() != null && !caption.this_infobarGfx.infobar.getLast_lof_section().isEmpty()) {
+	        					switch(caption.this_infobarGfx.infobar.getLast_lof_section()) {
+	        					case "TAPE_BALL_FULL":
+	        						previewCommands = previewCommands + " Change_LOF$TapeBallOver 0.800 Change_LOF$TapeBallOver$Change_Out 0.480 Change_LOF$TapeBallOver$Change_In 0.800";
+	        						break;
+	        					case "CHALLENGED_IDENT":
+	        						previewCommands = previewCommands + " Change_LOF$ChallengeOver 0.800 Change_LOF$ChallengeOver$Change_Out 0.500 Change_LOF$ChallengeOver$Change_In 0.800";
+	        						break;
+	        					case "IDENT": case "SB_MATCH_PROMO":
+	        						previewCommands = previewCommands + " Change_LOF$NextMatch 0.800 Change_LOF$NextMatch$Change_Out 0.500 Change_LOF$NextMatch$Change_In 0.800";
+	        						break;
+	        					case "BATTINGCARD":
+	        						previewCommands = previewCommands + " Change_LOF$BattingCard 0.800 Change_LOF$BattingCard$Change_Out 0.500 Change_LOF$BattingCard$Change_In 0.800";
+	        						break;
+	        					case "BOWLINGCARD":
+	        						previewCommands = previewCommands + " Change_LOF$BowlingCard 0.800 Change_LOF$BowlingCard$Change_Out 0.500 Change_LOF$BowlingCard$Change_In 0.800";
+	        						break;
+	        					case "CURR_PARTNERSHIP":
+	        						previewCommands = previewCommands + " Change_LOF$CurrentPartnership 0.800 Change_LOF$CurrentPartnership$Change_Out 0.500 Change_LOF$CurrentPartnership$Change_In 0.800";
+	        						break;
+	        					case "TARGET":
+	        						previewCommands = previewCommands + " Change_LOF$BigTarget 0.800 Change_LOF$BigTarget$Change_Out 0.500 Change_LOF$BigTarget$Change_In 0.800";
+	        						break;
+	        					case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
+	        						previewCommands = previewCommands + " Change_LOF$Profile 0.800 Change_LOF$Profile$Change_Out 0.500 Change_LOF$Profile$Change_In 0.800";
+	        						break;
+	        					}
+	        					
+	        					if(!caption.this_infobarGfx.infobar.getLast_lof_section().equalsIgnoreCase(caption.this_infobarGfx.infobar.getLof_section())) {
+	        						switch(caption.this_infobarGfx.infobar.getLof_section()) {
+	        						case "TAPE_BALL_FULL":
+		        						previewCommands = previewCommands + " Change_LOF$TapeBallOver 0.800 Change_LOF$TapeBallOver$Change_Out 0.480 Change_LOF$TapeBallOver$Change_In 0.800";
+		        						break;
+		        					case "CHALLENGED_IDENT":
+		        						previewCommands = previewCommands + " Change_LOF$ChallengeOver 0.800 Change_LOF$ChallengeOver$Change_Out 0.500 Change_LOF$ChallengeOver$Change_In 0.800";
+		        						break;
+		        					case "IDENT": case "SB_MATCH_PROMO":
+		        						if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("IDENT") && 
+	        									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("SB_MATCH_PROMO")) {
+		        							previewCommands = previewCommands + " Change_LOF$NextMatch 0.800 Change_LOF$NextMatch$Change_Out 0.500 Change_LOF$NextMatch$Change_In 0.800";
+	        							}
+		        						break;
+		        					case "BATTINGCARD":
+		        						previewCommands = previewCommands + " Change_LOF$BattingCard 0.800 Change_LOF$BattingCard$Change_Out 0.500 Change_LOF$BattingCard$Change_In 0.800";
+		        						break;
+		        					case "BOWLINGCARD":
+		        						previewCommands = previewCommands + " Change_LOF$BowlingCard 0.800 Change_LOF$BowlingCard$Change_Out 0.500 Change_LOF$BowlingCard$Change_In 0.800";
+		        						break;
+		        					case "CURR_PARTNERSHIP":
+		        						previewCommands = previewCommands + " Change_LOF$CurrentPartnership 0.800 Change_LOF$CurrentPartnership$Change_Out 0.500 Change_LOF$CurrentPartnership$Change_In 0.800";
+		        						break;
+		        					case "TARGET":
+		        						previewCommands = previewCommands + " Change_LOF$BigTarget 0.800 Change_LOF$BigTarget$Change_Out 0.500 Change_LOF$BigTarget$Change_In 0.800";
+		        						break;
+		        					case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
+		        						if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_PROFILE_CAREER") && 
+	        									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BAT_PROFILE_CAREER")) {
+		        							previewCommands = previewCommands + " Change_LOF$Profile 0.800 Change_LOF$Profile$Change_Out 0.500 Change_LOF$Profile$Change_In 0.800";
+	        							}
+		        						break;
+	        						}
+	        					}
+	        					previewCommands = previewCommands + " Dynamic_Base 0.500";
+	        				}
+	        				break;
+	        			}
+	                }
+	                
+	                CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/gfx_Overlays C:/Temp/Preview.tga " + previewCommands + "\0", print_writer);
+	            }
+				break;
 			case Constants.VIDARBHA: case Constants.ODISHA:
 	            if(whatToProcess.contains(",")) {
 	                switch(whatToProcess.split(",")[0]) {
@@ -16429,8 +16616,7 @@ public class Animation
 					}
 				}
 				break;
-			case Constants.ICC_U19_2023: case Constants.ISPL: case Constants.ISPL_S4: case Constants.NPL: case Constants.LEGENDS: case Constants.ASSAM:
-			case Constants.MPL:	 case Constants.APL:
+			case Constants.ICC_U19_2023: case Constants.ISPL: case Constants.NPL: case Constants.LEGENDS: case Constants.ASSAM: case Constants.MPL:	 case Constants.APL:
 				
 				switch (config.getBroadcaster().toUpperCase()) {
 				case Constants.MPL:
