@@ -5718,47 +5718,47 @@ public class Animation
 					}else if(whichScorecard.equalsIgnoreCase("SPLIT")) {
 						processAnimation(Constants.BACK, print_writers, "Change$SplitBatBall_Card$Change_Out", "START");
 					}else if(whichScorecard.equalsIgnoreCase("TRADITIONAL")) {
-						processAnimation(Constants.BACK, print_writers, "Change$BattingCard$Change_Out", "START");
+						processAnimation(Constants.BACK, print_writers, "Change$BattingCard", "START");
 					}else {
 						processAnimation(Constants.BACK, print_writers, "Change$BatStyle3$Change_Out", "START");
 					}
 					break;
 				case "F2":
-					processAnimation(Constants.BACK, print_writers, "Change$BowlingCard$Change_Out", "START");
+					processAnimation(Constants.BACK, print_writers, "Change$BowlingCard", "START");
 					break;
 				case "Shift_T":
-					processAnimation(Constants.BACK, print_writers, "Change$PlayingXI$Change_Out", "START");
+					processAnimation(Constants.BACK, print_writers, "Change$PlayingXI", "START");
 					break;
-				case "Control_Shift_F7":
-					processAnimation(Constants.BACK, print_writers, "Change$LineUp_Single$Change_Out", "START");
-					break;
-				case "Control_F10":
-					processAnimation(Constants.BACK, print_writers, "Change$Manhattan$Change_Out", "START");
-					break;
+//				case "Control_Shift_F7":
+//					processAnimation(Constants.BACK, print_writers, "Change$LineUp_Single$Change_Out", "START");
+//					break;
+//				case "Control_F10":
+//					processAnimation(Constants.BACK, print_writers, "Change$Manhattan$Change_Out", "START");
+//					break;
 				case "F4":
-					processAnimation(Constants.BACK, print_writers, "Change$Partnership_List$Change_Out", "START");
+					processAnimation(Constants.BACK, print_writers, "Change$Partnership_List", "START");
 					break;
 				case "Shift_K":
-					processAnimation(Constants.BACK, print_writers, "Change$Partnership$Change_Out", "START");
+					processAnimation(Constants.BACK, print_writers, "Change$Partnership", "START");
 					break;
-				case "Control_F7":
-					processAnimation(Constants.BACK, print_writers, "Change$Both_Team$Change_Out", "START");
-					break;
+//				case "Control_F7":
+//					processAnimation(Constants.BACK, print_writers, "Change$Both_Team$Change_Out", "START");
+//					break;
 				case "Control_F11": case "Shift_F11":
-					processAnimation(Constants.BACK, print_writers, "Change$Summary$Change_Out", "START");
+					processAnimation(Constants.BACK, print_writers, "Change$Summary", "START");
 					break;
-				case "Alt_F11":
-					processAnimation(Constants.BACK, print_writers, "Change$Doublemanhattan$Change_Out", "START");
-					break;
-				case "Alt_F5":
-					processAnimation(Constants.BACK, print_writers, "Change$DoubleTeamManhattan$Change_Out", "START");
-					break;
-				case "Shift_F10":
-					processAnimation(Constants.BACK, print_writers, "Change$Worm$Change_Out", "START");
-					break;
-				case "z": case "x": case "c": case "v":
-					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard_3Col$Change_Out", "START");
-					break;
+//				case "Alt_F11":
+//					processAnimation(Constants.BACK, print_writers, "Change$Doublemanhattan$Change_Out", "START");
+//					break;
+//				case "Alt_F5":
+//					processAnimation(Constants.BACK, print_writers, "Change$DoubleTeamManhattan$Change_Out", "START");
+//					break;
+//				case "Shift_F10":
+//					processAnimation(Constants.BACK, print_writers, "Change$Worm$Change_Out", "START");
+//					break;
+//				case "z": case "x": case "c": case "v":
+//					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard_3Col$Change_Out", "START");
+//					break;
 				}
 				TimeUnit.MILLISECONDS.sleep(500);
 				switch(whatToProcess.split(",")[0]) {
@@ -5768,47 +5768,47 @@ public class Animation
 					}else if(caption.this_fullFramesGfx.WhichScoreCard.equalsIgnoreCase("SPLIT")) {
 						processAnimation(Constants.BACK, print_writers, "Change$SplitBatBall_Card$Change_In", "START");
 					}else if(caption.this_fullFramesGfx.WhichScoreCard.equalsIgnoreCase("TRADITIONAL")) {
-						processAnimation(Constants.BACK, print_writers, "Change$BattingCard$Change_In", "START");
+						processAnimation(Constants.BACK, print_writers, "Change$BattingCard", "START");
 					}else {
 						processAnimation(Constants.BACK, print_writers, "Change$BatStyle3$Change_In", "START");
 					}
 					break;
 				case "F2":
-					processAnimation(Constants.BACK, print_writers, "Change$BowlingCard$Change_In", "START");
+					processAnimation(Constants.BACK, print_writers, "Change$BowlingCard", "START");
 					break;
 				case "F4":
-					processAnimation(Constants.BACK, print_writers, "Change$Partnership_List$Change_In", "START");
+					processAnimation(Constants.BACK, print_writers, "Change$Partnership_List", "START");
 					break;
 				case "Shift_K":
-					processAnimation(Constants.BACK, print_writers, "Change$Partnership$Change_In", "START");
+					processAnimation(Constants.BACK, print_writers, "Change$Partnership", "START");
 					break;
 				case "Shift_T":
-					processAnimation(Constants.BACK, print_writers, "Change$PlayingXI$Change_In", "START");
+					processAnimation(Constants.BACK, print_writers, "Change$PlayingXI", "START");
 					break;
-				case "Control_Shift_F7":
-					processAnimation(Constants.BACK, print_writers, "Change$LineUp_Single$Change_In", "START");
+//				case "Control_Shift_F7":
+//					processAnimation(Constants.BACK, print_writers, "Change$LineUp_Single$Change_In", "START");
+//					break;
+//				case "Control_F10":
+//					processAnimation(Constants.BACK, print_writers, "Change$Manhattan$Change_In", "START");
+//					break;
+//				case "Control_F7":
+//					processAnimation(Constants.BACK, print_writers, "Change$Both_Team$Change_In", "START");
+//					break;
+				case "Control_F11": case "Shift_F11":
+					processAnimation(Constants.BACK, print_writers, "Change$Summary", "START");
 					break;
-				case "Control_F10":
-					processAnimation(Constants.BACK, print_writers, "Change$Manhattan$Change_In", "START");
-					break;
-				case "Control_F7":
-					processAnimation(Constants.BACK, print_writers, "Change$Both_Team$Change_In", "START");
-					break;
-				case "Control_F11":
-					processAnimation(Constants.BACK, print_writers, "Change$Summary$Change_In", "START");
-					break;
-				case "Alt_F11":
-					processAnimation(Constants.BACK, print_writers, "Change$Doublemanhattan$Change_In", "START");
-					break;
-				case "Alt_F5":
-					processAnimation(Constants.BACK, print_writers, "Change$DoubleTeamManhattan$Change_In", "START");
-					break;
-				case "Shift_F10":
-					processAnimation(Constants.BACK, print_writers, "Change$Worm$Change_In", "START");
-					break;
-				case "z": case "x": case "c": case "v":
-					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard_3Col$Change_In", "START");
-					break;
+//				case "Alt_F11":
+//					processAnimation(Constants.BACK, print_writers, "Change$Doublemanhattan$Change_In", "START");
+//					break;
+//				case "Alt_F5":
+//					processAnimation(Constants.BACK, print_writers, "Change$DoubleTeamManhattan$Change_In", "START");
+//					break;
+//				case "Shift_F10":
+//					processAnimation(Constants.BACK, print_writers, "Change$Worm$Change_In", "START");
+//					break;
+//				case "z": case "x": case "c": case "v":
+//					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard_3Col$Change_In", "START");
+//					break;
 				}
 			break;	
 			}
@@ -7957,14 +7957,14 @@ public class Animation
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$PlayingXI", "SHOW 2.500");
 					processAnimation(Constants.BACK, print_writers, "Change$PlayingXI", "SHOW 0.0");
 					break;
-				case "Control_Shift_F7":
-					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$LineUp_Single", "SHOW 2.500");
-					processAnimation(Constants.BACK, print_writers, "Change$LineUp_Single", "SHOW 0.0");
-					break;	
-				case "Control_F10":
-					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Manhattan", "SHOW 2.500");
-					processAnimation(Constants.BACK, print_writers, "Change$Manhattan", "SHOW 0.0");
-					break;
+//				case "Control_Shift_F7":
+//					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$LineUp_Single", "SHOW 2.500");
+//					processAnimation(Constants.BACK, print_writers, "Change$LineUp_Single", "SHOW 0.0");
+//					break;	
+//				case "Control_F10":
+//					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Manhattan", "SHOW 2.500");
+//					processAnimation(Constants.BACK, print_writers, "Change$Manhattan", "SHOW 0.0");
+//					break;
 				case "F4":
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Partnership_List", "SHOW 2.500");
 					processAnimation(Constants.BACK, print_writers, "Change$Partnership_List", "SHOW 0.0");
@@ -7973,30 +7973,30 @@ public class Animation
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Partnership", "SHOW 2.500");
 					processAnimation(Constants.BACK, print_writers, "Change$Partnership", "SHOW 0.0");
 					break;
-				case "Control_F7":
-					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Both_Team", "SHOW 2.500");
-					processAnimation(Constants.BACK, print_writers, "Change$Both_Team", "SHOW 0.0");
-					break;
+//				case "Control_F7":
+//					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Both_Team", "SHOW 2.500");
+//					processAnimation(Constants.BACK, print_writers, "Change$Both_Team", "SHOW 0.0");
+//					break;
 				case "Control_F11": case "Shift_F11":
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Summary", "SHOW 2.500");
 					processAnimation(Constants.BACK, print_writers, "Change$Summary", "SHOW 0.0");
 					break;
-				case "Alt_F11":
-					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Doublemanhattan", "SHOW 2.500");
-					processAnimation(Constants.BACK, print_writers, "Change$Doublemanhattan", "SHOW 0.0");
-					break;
-				case "Alt_F5":
-					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$DoubleTeamManhattan", "SHOW 2.500");
-					processAnimation(Constants.BACK, print_writers, "Change$DoubleTeamManhattan", "SHOW 0.0");
-					break;
-				case "Shift_F10":
-					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Worm", "SHOW 2.500");
-					processAnimation(Constants.BACK, print_writers, "Change$Worm", "SHOW 0.0");
-					break;
-				case "z": case "x": case "c": case "v":
-					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$LeaderBoard_3Col", "SHOW 2.500");
-					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard_3Col", "SHOW 0.0");
-					break;
+//				case "Alt_F11":
+//					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Doublemanhattan", "SHOW 2.500");
+//					processAnimation(Constants.BACK, print_writers, "Change$Doublemanhattan", "SHOW 0.0");
+//					break;
+//				case "Alt_F5":
+//					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$DoubleTeamManhattan", "SHOW 2.500");
+//					processAnimation(Constants.BACK, print_writers, "Change$DoubleTeamManhattan", "SHOW 0.0");
+//					break;
+//				case "Shift_F10":
+//					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Worm", "SHOW 2.500");
+//					processAnimation(Constants.BACK, print_writers, "Change$Worm", "SHOW 0.0");
+//					break;
+//				case "z": case "x": case "c": case "v":
+//					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$LeaderBoard_3Col", "SHOW 2.500");
+//					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard_3Col", "SHOW 0.0");
+//					break;
 				}
 				switch(whichGraphicOnScreen.split(",")[0]) {
 				case "F1":
@@ -8017,36 +8017,36 @@ public class Animation
 				case "Shift_T":
 					processAnimation(Constants.BACK, print_writers, "Change$PlayingXI", "SHOW 0.0");
 					break;
-				case "Control_Shift_F7":
-					processAnimation(Constants.BACK, print_writers, "Change$LineUp_Single", "SHOW 0.0");
-					break;
-				case "Control_F10":
-					processAnimation(Constants.BACK, print_writers, "Change$Manhattan", "SHOW 0.0");
-					break;
+//				case "Control_Shift_F7":
+//					processAnimation(Constants.BACK, print_writers, "Change$LineUp_Single", "SHOW 0.0");
+//					break;
+//				case "Control_F10":
+//					processAnimation(Constants.BACK, print_writers, "Change$Manhattan", "SHOW 0.0");
+//					break;
 				case "F4":
 					processAnimation(Constants.BACK, print_writers, "Change$Partnership_List", "SHOW 0.0");
 					break;
 				case "Shift_K":
 					processAnimation(Constants.BACK, print_writers, "Change$Partnership", "SHOW 0.0");
 					break;
-				case "Control_F7":
-					processAnimation(Constants.BACK, print_writers, "Change$Both_Team", "SHOW 0.0");
-					break;
-				case "Control_F11":
+//				case "Control_F7":
+//					processAnimation(Constants.BACK, print_writers, "Change$Both_Team", "SHOW 0.0");
+//					break;
+				case "Control_F11": case "Shift_F11":
 					processAnimation(Constants.BACK, print_writers, "Change$Summary", "SHOW 0.0");
 					break;
-				case "Alt_F11":
-					processAnimation(Constants.BACK, print_writers, "Change$Doublemanhattan", "SHOW 0.0");
-					break;
-				case "Alt_F5":
-					processAnimation(Constants.BACK, print_writers, "Change$DoubleTeamManhattan", "SHOW 0.0");
-					break;
-				case "Shift_F10":
-					processAnimation(Constants.BACK, print_writers, "Change$Worm", "SHOW 0.0");
-					break;
-				case "z": case "x": case "c": case "v":
-					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard_3Col", "SHOW 0.0");
-					break;
+//				case "Alt_F11":
+//					processAnimation(Constants.BACK, print_writers, "Change$Doublemanhattan", "SHOW 0.0");
+//					break;
+//				case "Alt_F5":
+//					processAnimation(Constants.BACK, print_writers, "Change$DoubleTeamManhattan", "SHOW 0.0");
+//					break;
+//				case "Shift_F10":
+//					processAnimation(Constants.BACK, print_writers, "Change$Worm", "SHOW 0.0");
+//					break;
+//				case "z": case "x": case "c": case "v":
+//					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard_3Col", "SHOW 0.0");
+//					break;
 				}
 				processAnimation(Constants.BACK, print_writers, "Change$Header", "SHOW 0.0");
 				processAnimation(Constants.BACK, print_writers, "Change$SubHeader", "SHOW 0.0");
