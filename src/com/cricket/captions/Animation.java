@@ -714,6 +714,13 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "Anim_Lower_Third", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
+			case "Shift_D":
+				AnimateIn("ArrowDown,", print_writers, config); // Push infobar
+				TimeUnit.MILLISECONDS.sleep(500);
+				processAnimation(Constants.BACK, print_writers, "anim_Target$In_Out", "START");
+				this.whichGraphicOnScreen = whatToProcess;
+				break;
+				
 			case "Shift_T": case "F1": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11": 
 			case "F2": case "Alt_F11": case "Shift_F10": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1":
 				AnimateIn("ArrowDown,", print_writers, config); // Push infobar
@@ -764,7 +771,7 @@ public class Animation
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Partnership", "START");
 					break;
 				case "Control_F7":
-					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Both_Team", "START");
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Both_Teams", "START");
 					break;
 				case "Control_F11": case "Shift_F11":
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Summary", "START");
@@ -3804,7 +3811,15 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "Anim_GooglySub", "SHOW 0.0");
 				processAnimation(Constants.FRONT, print_writers, "Change_GooglySub", "SHOW 0.0");
 				this.whichGraphicOnScreen = "";
-				break;	
+				break;
+			case "Shift_D":
+				processAnimation(Constants.BACK, print_writers, "anim_Target$In_Out", "CONTINUE");
+				TimeUnit.MILLISECONDS.sleep(700);
+				processAnimation(Constants.BACK, print_writers, "anim_Target", "SHOW 0.0");
+				AnimateIn("ArrowUp,", print_writers, config); // Push infobar
+				this.whichGraphicOnScreen = "";
+				break;
+				
 			case "Shift_T": case "F1": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11": case "F2": 
 			case "Alt_F11": case "Shift_F10": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1":
 				processAnimation(Constants.BACK, print_writers, "Start_End", "CONTINUE");
@@ -5708,7 +5723,7 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "Anim_BugsChange$Text", "START");
 				break;
 			case "Shift_T": case "F1": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11": case "F2": case "Alt_F11":
-			case "Shift_F10": case "z": case "x": case "c": case "v": case "Alt_F5": case "Control_Shift_F7":
+			case "Shift_F10": case "z": case "x": case "c": case "v": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1":
 			
 				processAnimation(Constants.BACK, print_writers, "Change$Header", "START");
 				processAnimation(Constants.BACK, print_writers, "Change$SubHeader", "START");
@@ -5725,6 +5740,9 @@ public class Animation
 					}else {
 						processAnimation(Constants.BACK, print_writers, "Change$BatStyle3$Change_Out", "START");
 					}
+					break;
+				case "Control_Shift_F1":
+					processAnimation(Constants.BACK, print_writers, "Change$BattingPerformer", "START");
 					break;
 				case "F2":
 					processAnimation(Constants.BACK, print_writers, "Change$BowlingCard", "START");
@@ -5744,9 +5762,9 @@ public class Animation
 				case "Shift_K":
 					processAnimation(Constants.BACK, print_writers, "Change$Partnership", "START");
 					break;
-//				case "Control_F7":
-//					processAnimation(Constants.BACK, print_writers, "Change$Both_Team$Change_Out", "START");
-//					break;
+				case "Control_F7":
+					processAnimation(Constants.BACK, print_writers, "Change$Both_Teams", "START");
+					break;
 				case "Control_F11": case "Shift_F11":
 					processAnimation(Constants.BACK, print_writers, "Change$Summary", "START");
 					break;
@@ -5776,6 +5794,9 @@ public class Animation
 						processAnimation(Constants.BACK, print_writers, "Change$BatStyle3$Change_In", "START");
 					}
 					break;
+				case "Control_Shift_F1":
+					processAnimation(Constants.BACK, print_writers, "Change$BattingPerformer", "START");
+					break;
 				case "F2":
 					processAnimation(Constants.BACK, print_writers, "Change$BowlingCard", "START");
 					break;
@@ -5794,9 +5815,9 @@ public class Animation
 //				case "Control_F10":
 //					processAnimation(Constants.BACK, print_writers, "Change$Manhattan$Change_In", "START");
 //					break;
-//				case "Control_F7":
-//					processAnimation(Constants.BACK, print_writers, "Change$Both_Team$Change_In", "START");
-//					break;
+				case "Control_F7":
+					processAnimation(Constants.BACK, print_writers, "Change$Both_Teams", "START");
+					break;
 				case "Control_F11": case "Shift_F11":
 					processAnimation(Constants.BACK, print_writers, "Change$Summary", "START");
 					break;
@@ -7934,7 +7955,7 @@ public class Animation
 					processAnimation(Constants.FRONT, print_writers, "Anim_BugsChange$Text", "SHOW 0.0");
 					break;
 			case "F1": case "Shift_T": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11":
-			case "F2": case "Alt_F11": case "Shift_F10": case "z": case "x": case "c": case "v": case "Alt_F5":
+			case "F2": case "Alt_F11": case "Shift_F10": case "z": case "x": case "c": case "v": case "Alt_F5": case "Control_Shift_F1":
 				switch(whatToProcess.split(",")[0]) {
 				case "F1":
 					if(caption.this_fullFramesGfx.WhichScoreCard.equalsIgnoreCase("NORMAL")) {
@@ -7951,6 +7972,10 @@ public class Animation
 						processAnimation(Constants.BACK, print_writers, "Change$BatStyle3", "SHOW 0.0");
 					}
 					whichScorecard = caption.this_fullFramesGfx.WhichScoreCard;
+					break;
+				case "Control_Shift_F1":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$BattingPerformer", "SHOW 2.700");
+					processAnimation(Constants.BACK, print_writers, "Change$BattingPerformer", "SHOW 0.0");
 					break;
 				case "F2":
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$BowlingCard", "SHOW 2.700");
@@ -7976,10 +8001,10 @@ public class Animation
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Partnership", "SHOW 2.500");
 					processAnimation(Constants.BACK, print_writers, "Change$Partnership", "SHOW 0.0");
 					break;
-//				case "Control_F7":
-//					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Both_Team", "SHOW 2.500");
-//					processAnimation(Constants.BACK, print_writers, "Change$Both_Team", "SHOW 0.0");
-//					break;
+				case "Control_F7":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Both_Teams", "SHOW 2.500");
+					processAnimation(Constants.BACK, print_writers, "Change$Both_Teams", "SHOW 0.0");
+					break;
 				case "Control_F11": case "Shift_F11":
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Summary", "SHOW 2.500");
 					processAnimation(Constants.BACK, print_writers, "Change$Summary", "SHOW 0.0");
@@ -8014,6 +8039,9 @@ public class Animation
 					}
 					whichScorecard = caption.this_fullFramesGfx.WhichScoreCard;
 					break;
+				case "Control_Shift_F1":
+					processAnimation(Constants.BACK, print_writers, "Change$BattingPerformer", "SHOW 0.0");
+					break;
 				case "F2":
 					processAnimation(Constants.BACK, print_writers, "Change$BowlingCard", "SHOW 0.0");
 					break;	
@@ -8032,9 +8060,9 @@ public class Animation
 				case "Shift_K":
 					processAnimation(Constants.BACK, print_writers, "Change$Partnership", "SHOW 0.0");
 					break;
-//				case "Control_F7":
-//					processAnimation(Constants.BACK, print_writers, "Change$Both_Team", "SHOW 0.0");
-//					break;
+				case "Control_F7":
+					processAnimation(Constants.BACK, print_writers, "Change$Both_Teams", "SHOW 0.0");
+					break;
 				case "Control_F11": case "Shift_F11":
 					processAnimation(Constants.BACK, print_writers, "Change$Summary", "SHOW 0.0");
 					break;
@@ -18725,7 +18753,7 @@ public class Animation
 						switch(whatToProcess.split(",")[0]) {
 						case "F1":  case "Control_Shift_A": case "F2": case "F4": case "Control_F11": case "Control_F7": case "Shift_F8":
 						case "Shift_K":	case "Control_p": case "Shift_F11": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x":
-						case "Control_c": case "Control_v": case "Shift_V": case "Control_F10": case "Shift_T":
+						case "Control_c": case "Control_v": case "Shift_V": case "Control_F10": case "Shift_T": case "Control_Shift_F1":
 							previewCommand = "Anim_Infobar$Push 0.500 anim_Fullframes$In_Out$Essentials$In 2.700 anim_Fullframes$In_Out$Header$In 2.700 "
 									+ "anim_Fullframes$In_Out$SubHeader$In 2.700 anim_Fullframes$In_Out$Footer$In 2.700";
 							break;
@@ -18734,12 +18762,15 @@ public class Animation
 									+ "anim_MatchId$In_Out$Logo 1.900 anim_MatchId$In_Out$Logo$In 1.900 anim_MatchId$In_Out$Footer 1.900 anim_MatchId$In_Out$Footer$In 1.900";
 							break;
 						case "Shift_D": // target
-							previewCommand = "Anim_Target$In_Out$In 1.500";
+							previewCommand = "anim_Target$In_Out 1.720 anim_Target$In_Out$In 1.720";
 							break;	
 						}
 						switch(whatToProcess.split(",")[0]) {
 						case "F1": case "Control_Shift_A"://battingCard
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$BattingCard$In 2.700";
+							break;
+						case "Control_Shift_F1":
+							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$BattingPerformer$In 2.700";
 							break;
 						case "F2"://bowlingCard
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$BowlingCard$In 2.700 anim_Fullframes$In_Out$Footer$In 2.700";
@@ -18751,7 +18782,7 @@ public class Animation
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Summary$In 2.700";
 							break;
 						case "Control_F7":
-							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Teams$In 2.700";
+							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Both_Teams$In 2.700";
 							break;
 						case "Shift_T": //Playing XI
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$PlayingXI$In 2.700";
@@ -18781,43 +18812,50 @@ public class Animation
 					if(whatToProcess.contains(",")) {
 						switch(whatToProcess.split(",")[0]) {
 						case "F1": case "Control_Shift_A": case "F2": case "F4": case "Control_F11": case "Shift_T": case "Shift_F8": case "Shift_K":
-						case "Control_p": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x":
-							previewCommand = previewCommand + "Change$Header 1.600 Change$Header$Change_In 1.600 Change$Header$Change_Out 0.420 "
-									+ "Change$Footer 1.600 Change$Footer$Change_In 1.600 Change$Footer$Change_Out 0.420";
+						case "Control_p": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_F7": case "Control_Shift_F1":
+							previewCommand = previewCommand + "Change$Header 1.300 Change$Header$Change_In 1.300 Change$Header$Change_Out 0.800 "
+									+ "Change$SubHeader 1.100 Change$SubHeader$Change_In 1.100 Change$SubHeader$Change_Out 0.500 "
+									+ "Change$Footer 1.300 Change$Footer$Change_In 1.300 Change$Footer$Change_Out 0.500";
 							if(whichGraphicOnScreen.contains(",")) {
 								switch(whichGraphicOnScreen.split(",")[0]) {
 								case "F1": case "Control_Shift_A":  
-									previewCommand = previewCommand + " Change$BattingCard 1.900 Change$BattingCard$Change_Out 0.860 Change$BattingCard$Change_In 1.900";
+									previewCommand = previewCommand + " Change$BattingCard 2.100 Change$BattingCard$Out 0.720 Change$BattingCard$Change_In 2.100";
+									break;
+								case "Control_Shift_F1":
+									previewCommand = previewCommand + " Change$BattingPerformer 2.120 Change$BattingPerformer$Out 0.720 Change$BattingPerformer$Change_In 2.120";
 									break;
 								case "F2":  
-									previewCommand = previewCommand + " Change$BowlingCard 1.820 Change$BowlingCard$Change_Out 0.760 Change$BowlingCard$Change_In 1.820";
+									previewCommand = previewCommand + " Change$BowlingCard 2.020 Change$BowlingCard$Change_Out 0.700 Change$BowlingCard$Change_In 2.020";
 									break;
 								case "F4":  
-									previewCommand = previewCommand + " Change$Partnership_List 1.900 Change$Partnership_List$Change_Out 0.860 "
-											+ "Change$Partnership_List$Change_In 1.900";
+									previewCommand = previewCommand + " Change$Partnership_List 2.100 Change$Partnership_List$Change_Out 0.720 "
+											+ "Change$Partnership_List$Change_In 2.100";
 									break;
 								case "Control_F11":  
-									previewCommand = previewCommand + " Change$Summary 1.580 Change$Summary$Change_Out 0.760 Change$Summary$Change_In 1.580";
+									previewCommand = previewCommand + " Change$Summary 1.320 Change$Summary$Change_Out 0.700 Change$Summary$Change_In 1.320";
+									break;
+								case "Control_F7":  
+									previewCommand = previewCommand + " Change$Both_Teams 1.918 Change$Both_Teams$Change_Out 0.734 Change$Both_Teams$Change_In 1.918";
 									break;
 								case "Shift_T":
-									previewCommand = previewCommand + " Change$Team_Single 1.940 Change$PlayingXI$Change_Out 0.820 Change$PlayingXI$Change_In 1.940";
+									previewCommand = previewCommand + " Change$PlayingXI 1.782 Change$PlayingXI$Change_Out 0.679 Change$PlayingXI$Change_In 1.782";
 									break;
-								case "Shift_F8":
-									previewCommand = previewCommand + " Change$LineUp_Image 1.940 Change$LineUp_Image$Change_Out 0.820 Change$LineUp_Image$Change_In 1.940";
-									break;
+//								case "Shift_F8":
+//									previewCommand = previewCommand + " Change$LineUp_Image 1.940 Change$LineUp_Image$Change_Out 0.820 Change$LineUp_Image$Change_In 1.940";
+//									break;
 								case "Shift_K":
-									previewCommand = previewCommand + " Change$Partnership 1.900 Change$Partnership$Change_Out 0.860 "
-											+ "Change$Partnership$Change_In 1.900";
+									previewCommand = previewCommand + " Change$Partnership 1.420 Change$Partnership$Change_Out 0.600 "
+											+ "Change$Partnership$Change_In 1.420";
 									break;
-								case "Control_p":
-									previewCommand = previewCommand + " Change$Standings 1.543 Change$Standings$Change_Out 0.760 "
-											+ "Change$Standings$Change_In 1.543";
-									break;
-								case "z": case "x": case "c": case "v":	case "Control_z": case "Control_x":
-									previewCommand = previewCommand + " Change$LeaderBoard 2.200 Change$LeaderBoard$Change_Out 0.760 "
-											+ "Change$LeaderBoard$Change_In 2.200";
-									previewCommand = previewCommand + " LeaderBoardHighlight$Side2$Player" + whatToProcess.split(",")[2].split("_")[0] + " 1.574";
-									break;	
+//								case "Control_p":
+//									previewCommand = previewCommand + " Change$Standings 1.543 Change$Standings$Change_Out 0.760 "
+//											+ "Change$Standings$Change_In 1.543";
+//									break;
+//								case "z": case "x": case "c": case "v":	case "Control_z": case "Control_x":
+//									previewCommand = previewCommand + " Change$LeaderBoard 2.200 Change$LeaderBoard$Change_Out 0.760 "
+//											+ "Change$LeaderBoard$Change_In 2.200";
+//									previewCommand = previewCommand + " LeaderBoardHighlight$Side2$Player" + whatToProcess.split(",")[2].split("_")[0] + " 1.574";
+//									break;	
 								}
 							}
 							if(!whichGraphicOnScreen.split(",")[0].equalsIgnoreCase(whatToProcess.split(",")[0])) {
@@ -18828,33 +18866,44 @@ public class Animation
 //									break;
 //								}
 								switch(whatToProcess.split(",")[0]) {
-								/* case "F1": */ case "Control_Shift_A":  
-									previewCommand = previewCommand + " Change$BattingCard 1.900 Change$BattingCard$Change_Out 0.860 Change$BattingCard$Change_In 1.900";
+								case "F1": case "Control_Shift_A":  
+									previewCommand = previewCommand + " Change$BattingCard 2.100 Change$BattingCard$Out 0.720 Change$BattingCard$Change_In 2.100";
+									break;
+								case "Control_Shift_F1":
+									previewCommand = previewCommand + " Change$BattingPerformer 2.120 Change$BattingPerformer$Out 0.720 Change$BattingPerformer$Change_In 2.120";
 									break;
 								case "F2":  
-									previewCommand = previewCommand + " Change$BowlingCard 1.820 Change$BowlingCard$Change_Out 0.760 Change$BowlingCard$Change_In 1.820";
+									previewCommand = previewCommand + " Change$BowlingCard 2.020 Change$BowlingCard$Change_Out 0.700 Change$BowlingCard$Change_In 2.020";
 									break;
-								case "F4":
-									previewCommand = previewCommand + " Change$Partnership_List 1.900 Change$Partnership_List$Change_Out 0.860 "
-											+ "Change$Partnership_List$Change_In 1.900";
+								case "F4":  
+									previewCommand = previewCommand + " Change$Partnership_List 2.100 Change$Partnership_List$Change_Out 0.720 "
+											+ "Change$Partnership_List$Change_In 2.100";
 									break;
 								case "Control_F11":  
-									previewCommand = previewCommand + " Change$Summary 1.580 Change$Summary$Change_Out 0.760 Change$Summary$Change_In 1.580";
+									previewCommand = previewCommand + " Change$Summary 1.320 Change$Summary$Change_Out 0.700 Change$Summary$Change_In 1.320";
+									break;
+								case "Control_F7":  
+									previewCommand = previewCommand + " Change$Both_Teams 1.918 Change$Both_Teams$Change_Out 0.734 Change$Both_Teams$Change_In 1.918";
 									break;
 								case "Shift_T":
-									previewCommand = previewCommand + " Change$Team_Single 1.940 Change$Team_Single$Change_Out 0.820 Change$Team_Single$Change_In 1.940";
+									previewCommand = previewCommand + " Change$PlayingXI 1.782 Change$PlayingXI$Change_Out 0.679 Change$PlayingXI$Change_In 1.782";
 									break;
-								case "Shift_F8":
-									previewCommand = previewCommand + " Change$LineUp_Image 1.940 Change$LineUp_Image$Change_Out 0.820 Change$LineUp_Image$Change_In 1.940";
-									break;
+//								case "Shift_F8":
+//									previewCommand = previewCommand + " Change$LineUp_Image 1.940 Change$LineUp_Image$Change_Out 0.820 Change$LineUp_Image$Change_In 1.940";
+//									break;
 								case "Shift_K":
-									previewCommand = previewCommand + " Change$Partnership 1.900 Change$Partnership$Change_Out 0.860 "
-											+ "Change$Partnership$Change_In 1.900";
+									previewCommand = previewCommand + " Change$Partnership 1.420 Change$Partnership$Change_Out 0.600 "
+											+ "Change$Partnership$Change_In 1.420";
 									break;
-								case "Control_p":
-									previewCommand = previewCommand + " Change$Standings 1.543 Change$Standings$Change_Out 0.760 "
-											+ "Change$Standings$Change_In 1.543";
-									break;
+//								case "Control_p":
+//									previewCommand = previewCommand + " Change$Standings 1.543 Change$Standings$Change_Out 0.760 "
+//											+ "Change$Standings$Change_In 1.543";
+//									break;
+//								case "z": case "x": case "c": case "v":	case "Control_z": case "Control_x":
+//									previewCommand = previewCommand + " Change$LeaderBoard 2.200 Change$LeaderBoard$Change_Out 0.760 "
+//											+ "Change$LeaderBoard$Change_In 2.200";
+//									previewCommand = previewCommand + " LeaderBoardHighlight$Side2$Player" + whatToProcess.split(",")[2].split("_")[0] + " 1.574";
+//									break;
 								}
 							}
 //							previewCommand = previewCommand + " Change$Footer 1.700 Change$Footer$Change_In 1.700 Change$Footer$Chnage_Out 0.580";
