@@ -658,6 +658,13 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "Anim_LT_HowOut", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
+			case "m": case "Control_m":
+				AnimateIn("ArrowDown,", print_writers, config); // Push infobar
+				TimeUnit.MILLISECONDS.sleep(500);
+				processAnimation(Constants.BACK, print_writers, "Start_End", "START");
+				processAnimation(Constants.BACK, print_writers, "anim_MatchId$In_Out", "START");
+				this.whichGraphicOnScreen = whatToProcess;
+				break;
 			case "Shift_I":
 				if(!infobar.getInfobar_status().equalsIgnoreCase(Constants.FORCED+Constants.SHRUNK_INFOBAR)) {
 					AnimateIn("ArrowLeft" + ",", print_writers, config); // Shrink infobar
@@ -3803,6 +3810,13 @@ public class Animation
 				TimeUnit.MILLISECONDS.sleep(400);
 				AnimateIn("ArrowUp,", print_writers, config); // Push infobar
 				this.whichScorecard = "";
+				this.whichGraphicOnScreen = "";
+				break;
+			case "m": case "Control_m":
+				processAnimation(Constants.BACK, print_writers, "anim_MatchId$In_Out", "CONTINUE");
+				processAnimation(Constants.BACK, print_writers, "Start_End", "CONTINUE");
+				TimeUnit.MILLISECONDS.sleep(500);
+				AnimateIn("ArrowUp,", print_writers, config); // Push infobar
 				this.whichGraphicOnScreen = "";
 				break;
 				

@@ -42793,6 +42793,12 @@ public class FullFramesGfx
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Header$Side" + WhichSide + 
 					"$HeaderType2$txt_Header2*GEOM*TEXT SET " + inning.getBatting_team().getTeamName3()+"\0", print_writers);
 			break;	
+		case "m":
+			//header
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Header$Side" + WhichSide + 
+					"$txt_SubHeader*GEOM*TEXT SET "+ matchAllData.getSetup().getMatchIdent() +"\0", print_writers);
+			break;
+			
 		}
 		return Constants.OK;
 	}
@@ -46543,6 +46549,34 @@ public class FullFramesGfx
 						+ "*TEXTURE*IMAGE SET " + Constants.ISPL_LOGOS_PATH +  logo_name1 + "\0", print_writers);
 						
 				break;
+			case Constants.ISPL_S4:
+				
+				logo_name = matchAllData.getSetup().getHomeTeam().getTeamBadge();
+				color_name = matchAllData.getSetup().getHomeTeam().getTeamBadge();
+				
+				logo_name1 = matchAllData.getSetup().getAwayTeam().getTeamBadge();
+				color_name1 = matchAllData.getSetup().getAwayTeam().getTeamBadge();
+//				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Footer$Side" + WhichSide + "$txt_Footer*GEOM*TEXT SET " 
+//						+ "FROM LALBHAI CONTRACTOR STADIUM, SURAT" + "\0", print_writers);
+				
+				//Home
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Logos$Side" + WhichSide + "$Team1$img_TeamLogo"
+						+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH +  logo_name + "\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Logos$Side" + WhichSide + "$Team1$img_TeamLogoShadow"
+						+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH +  logo_name + "\0", print_writers);
+				
+				//Away
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Logos$Side" + WhichSide + "$Team2$img_TeamLogo"
+						+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH +  logo_name1 + "\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Logos$Side" + WhichSide + "$Team2$img_TeamLogoShadow"
+						+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH +  logo_name1 + "\0", print_writers);
+						
+				//footer
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Footer$Side" + WhichSide + "$txt_Footer"
+						+ "*GEOM*TEXT SET " + matchAllData.getSetup().getVenueName() + "\0", print_writers);
+				break;
 			case Constants.LEGENDS: case Constants.ASSAM:
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Full_Frame$All$EventLogo$Side" + WhichSide
 						+ "$Select_EventLogo*FUNCTION*Omo*vis_con SET 0\0", print_writers);
@@ -47019,6 +47053,74 @@ public class FullFramesGfx
 					}
 				}
 				break;
+			case Constants.ISPL_S4:
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Header$Side" + WhichSide + "$txt_SubHeader*GEOM*TEXT SET " 
+						+ match_name + "\0", print_writers);
+				
+				cal = Calendar.getInstance();
+				cal.add(Calendar.DATE, +1);
+				if(fixture.getDate().equalsIgnoreCase(new SimpleDateFormat("dd-MM-yyyy").format(cal.getTime()))) {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Footer$Side" + WhichSide + "$txt_Footer"
+							+ "*GEOM*TEXT SET " + "TOMORROW @ " + fixture.getLocalTime() + " " + fixture.getVenue() + "\0", print_writers);
+				}else {
+					cal.add(Calendar.DATE, -1);
+					if(fixture.getDate().equalsIgnoreCase(new SimpleDateFormat("dd-MM-yyyy").format(cal.getTime()))) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Footer$Side" + WhichSide + "$txt_Footer"
+								+ "*GEOM*TEXT SET " + "UP NEXT - "  + fixture.getVenue()+ "\0", print_writers);
+					}else {
+						newDate = fixture.getDate().split("-")[0];
+						if(Integer.valueOf(newDate) < 10) {
+							newDate = newDate.replaceFirst("0", "");
+						}
+						date_data = CricketFunctions.ordinal(Integer.valueOf(newDate)) + " " + 
+								Month.of(Integer.valueOf(fixture.getDate().split("-")[1])) + " " + fixture.getDate().split("-")[2];
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Footer$Side" + WhichSide + "$txt_Footer"
+								+ "*GEOM*TEXT SET " + date_data + " @ " + fixture.getLocalTime() + " "  + fixture.getVenue() + "\0", print_writers);
+					}
+				}
+				
+				for(Team tm : Teams) {
+					if(tm.getTeamId() == fixture.getHometeamid()) {
+						
+						logo_name = tm.getTeamBadge();
+						color_name = tm.getTeamBadge();
+						
+						//Home
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Logos$Side" + WhichSide + "$Team1$img_TeamLogo"
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH +  logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Logos$Side" + WhichSide + "$Team1$img_TeamLogoShadow"
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH +  logo_name + "\0", print_writers);
+						
+						
+					}
+					
+					if(tm.getTeamId() == fixture.getAwayteamid()) {
+						
+						if(tm.getTeamName4().contains("KHILADI XI") || tm.getTeamName4().contains("MASTER 11")) {
+							if(tm.getTeamName4().equalsIgnoreCase("KHILADI XI")) {
+								logo_name = "KHILADI_XI";
+								color_name = "KHILADI_XI";
+							}else if(tm.getTeamName4().equalsIgnoreCase("MASTER 11")) {
+								logo_name = "MASTER_XI";
+								color_name = "MASTER_XI";
+							}
+						}else {
+							logo_name = tm.getTeamBadge();
+							color_name = tm.getTeamBadge();
+						}
+						
+						//Away
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Logos$Side" + WhichSide + "$Team2$img_TeamLogo"
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH +  logo_name + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Logos$Side" + WhichSide + "$Team2$img_TeamLogoShadow"
+								+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH +  logo_name + "\0", print_writers);
+					}
+				}
+				break;	
 			case Constants.LEGENDS: case Constants.ASSAM:
 				if(fixture.getMatchnumber() > 9) {
 					match_name = fixture.getMatchfilename();
