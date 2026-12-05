@@ -321,7 +321,7 @@ public class Caption
 				this_fullFramesGfx.FirstPlayerId = Integer.valueOf(whatToProcess.split(",")[2]);
 				this_fullFramesGfx.WhichType = whatToProcess.split(",")[3];
 				switch (config.getBroadcaster()) {
-				case Constants.T20_MUMBAI:
+				case Constants.T20_MUMBAI: case Constants.ISPL_S4:
 					break;
 				case Constants.NPL: case Constants.MPL: case Constants.APL:
 					if(!this_anim.whichGraphicOnScreen.equalsIgnoreCase("F1") && !this_anim.whichGraphicOnScreen.equalsIgnoreCase("Control_Shift_F1")) {

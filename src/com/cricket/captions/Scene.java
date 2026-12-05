@@ -15,7 +15,6 @@ public class Scene
 		CricketFunctions.DoadWriteCommandToAllViz("-1 GEOM CLEANUP\0", print_writers);
 		CricketFunctions.DoadWriteCommandToAllViz("-1 FONT CLEANUP\0", print_writers);
         CricketFunctions.DoadWriteCommandToAllViz("-1 IMAGE INFO\0", print_writers);
-		
 		switch (config.getBroadcaster().toUpperCase()) {
 		case Constants.T20_MUMBAI: case Constants.ISPL_S4:
 			switch (whatToProcess) {
@@ -30,7 +29,7 @@ public class Scene
 //		        CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*STAGE SHOW 0.0 \0", print_writers);
 //				break;
 			case "FULL-FRAMERS":
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER SET_OBJECT SCENE*/Default/gfx_Fullframes \0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER SET_OBJECT SCENE*/Default/gfx_FullFrames \0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*SCENE_DATA INITIALIZE \0", print_writers);
 		        CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*STAGE SHOW 0.0 \0", print_writers);
 				break;

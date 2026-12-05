@@ -105,7 +105,13 @@ public class Animation
 					return Constants.BOUNDARIES + Constants.LOWER_THIRD;
 				default:
 					return Constants.LOWER_THIRD;
-				}	
+				}
+			case "F1": case "F2": case "F4": case "Shift_F10": case "Shift_F11": case "m": case "Control_m": case "Shift_T": case "Shift_F8": case "Control_d": case "Control_e": 
+			case "Control_F7": case "Control_F10": case "Shift_K": case "Shift_D": case "p": case "Alt_F10": case "Control_F1": case "Control_p": case "Shift_P": case "Shift_Q": 
+			case "Control_F11": case "Control_Shift_F7": case "z": case "x": case "c": case "v": case "Alt_F11": case "Alt_z": case "Control_z": case "Control_x": 
+			case "r": case "Control_c": case "Control_v": case "Shift_V": case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_F5": case "Alt_Shift_F11":
+			case "Alt_x": case "Control_Shift_F8":
+				return Constants.FULL_FRAMER;
 			}
 			break;
 		case Constants.T20_MUMBAI:
@@ -319,6 +325,67 @@ public class Animation
 		switch (config.getBroadcaster().toUpperCase()) {
 		case Constants.ISPL_S4:
 			switch (whatToProcess.split(",")[0]) {
+			//ff animate in
+			case "F1":
+				AnimateIn("ArrowDown,", print_writers, config); // Push infobar
+				TimeUnit.MILLISECONDS.sleep(500);
+				processAnimation(Constants.BACK, print_writers, "Loop", "START");
+				
+				processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Essentials", "START");
+				processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Header", "START");
+				processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$SubHeader", "START");
+				this.whichScorecard = caption.this_fullFramesGfx.WhichScoreCard;
+				switch (whatToProcess.split(",")[0]) {
+				case "F1":
+					if(caption.this_fullFramesGfx.WhichScoreCard.equalsIgnoreCase("NORMAL")) {
+						processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$BatStyle2", "START");
+					}else if(caption.this_fullFramesGfx.WhichScoreCard.equalsIgnoreCase("SPLIT")) {
+						processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$SplitBatBall_Card", "START");
+					}else if(caption.this_fullFramesGfx.WhichScoreCard.equalsIgnoreCase("TRADITIONAL")) {
+						processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$BattingCard", "START");
+					}else {
+						processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$BatStyle3", "START");
+					}
+					break;
+				case "F2":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$BowlingCard_Normal", "START");
+					break;
+				case "F4":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Partnership_List", "START");
+					break;
+				case "Shift_T":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$PlayingXI", "START");
+					break;
+				case "Control_Shift_F7":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$LineUp_Single", "START");
+					break;
+				case "Control_F10":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Manhattan", "START");
+					break;
+				case "Shift_K": 
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Manhattan", "START");
+					break;
+				case "Control_F7":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Both_Team", "START");
+					break;
+				case "Control_F11": case "Shift_F11":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Summary", "START");
+					break;
+				case "Alt_F11":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Doublemanhattan", "START");
+					break;
+				case "Shift_F10":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Worm", "START");
+					break;
+				case "Alt_F5":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$DoubleTeamManhattan", "START");
+					break;
+				}
+				processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Footer", "START");
+				this.whichGraphicOnScreen = whatToProcess;
+				caption.captionWhichGfx = whatToProcess.split(",")[0];
+				caption.this_fullFramesGfx.whichGFX = whatToProcess.split(",")[0];
+				break;
 			case "ArrowUp":
 				if(this.infobar.isInfobar_on_screen() == true && this.infobar.isInfobar_pushed()) {
 					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Push", "CONTINUE REVERSE");
@@ -3608,6 +3675,17 @@ public class Animation
 			break;
 		case Constants.ISPL_S4:
 			switch (whatToProcess.split(",")[0]) {
+			case "F1":
+				processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Essentials", "CONTINUE");
+				processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Header", "CONTINUE");
+				processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$SubHeader", "CONTINUE");
+				processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main", "CONTINUE");
+				processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Footer", "CONTINUE");
+				TimeUnit.MILLISECONDS.sleep(400);
+				AnimateIn("ArrowUp,", print_writers, config); // Push infobar
+				this.whichScorecard = "";
+				this.whichGraphicOnScreen = "";
+				break;
 			case "Control_F12":
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials", "CONTINUE");
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Ident", "CONTINUE");
