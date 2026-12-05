@@ -11358,8 +11358,7 @@ public class FullFramesGfx
 								+ "*GEOM*TEXT SET " + (inning.getSpecialRuns().equalsIgnoreCase("-0")?"0":inning.getSpecialRuns()) + "\0", print_writers);
 					}
 				}else {
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Footer$Side" + WhichSide 
-							+ "$FooterType1$Select*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Footer$Side" + WhichSide + "$FooterType1$ChallengeGrp*ACTIVE SET 0\0", print_writers);
 				}
 				break;
 			}
@@ -46575,7 +46574,7 @@ public class FullFramesGfx
 						
 				//footer
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Footer$Side" + WhichSide + "$txt_Footer"
-						+ "*GEOM*TEXT SET " + matchAllData.getSetup().getVenueName() + "\0", print_writers);
+						+ "*GEOM*TEXT SET LIVE FROM " + matchAllData.getSetup().getVenueName() + "\0", print_writers);
 				break;
 			case Constants.LEGENDS: case Constants.ASSAM:
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Full_Frame$All$EventLogo$Side" + WhichSide
@@ -47062,7 +47061,7 @@ public class FullFramesGfx
 				cal.add(Calendar.DATE, +1);
 				if(fixture.getDate().equalsIgnoreCase(new SimpleDateFormat("dd-MM-yyyy").format(cal.getTime()))) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Footer$Side" + WhichSide + "$txt_Footer"
-							+ "*GEOM*TEXT SET " + "TOMORROW @ " + fixture.getLocalTime() + " " + fixture.getVenue() + "\0", print_writers);
+							+ "*GEOM*TEXT SET " + "TOMORROW - AT " + fixture.getLocalTime() + " - " + fixture.getVenue() + "\0", print_writers);
 				}else {
 					cal.add(Calendar.DATE, -1);
 					if(fixture.getDate().equalsIgnoreCase(new SimpleDateFormat("dd-MM-yyyy").format(cal.getTime()))) {
@@ -47077,7 +47076,7 @@ public class FullFramesGfx
 								Month.of(Integer.valueOf(fixture.getDate().split("-")[1])) + " " + fixture.getDate().split("-")[2];
 						
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Footer$Side" + WhichSide + "$txt_Footer"
-								+ "*GEOM*TEXT SET " + date_data + " @ " + fixture.getLocalTime() + " "  + fixture.getVenue() + "\0", print_writers);
+								+ "*GEOM*TEXT SET " + date_data + " - AT " + fixture.getLocalTime() + " - "  + fixture.getVenue() + "\0", print_writers);
 					}
 				}
 				

@@ -193,7 +193,26 @@ public class InfobarGfx
 					if(infobar.isResult_on_screen() == false) {
 						if(CricketFunctions.GenerateMatchSummaryStatus(inning.getInningNumber(), matchAllData, 
 							CricketUtil.FULL, "|", config.getBroadcaster(), false).isMatchFinished() == true) {
-
+							
+							populateInfoBarResult(print_writers, matchAllData);
+							
+							if(infobar.getFull_section() != null && !infobar.getFull_section().isEmpty()) {
+								this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Analytics$In_Out", "CONTINUE");
+								
+								TimeUnit.MILLISECONDS.sleep(200);
+							}
+							if(infobar.getRight_full_section() != null && !infobar.getRight_full_section().isEmpty()) {
+								this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Section3$In_Out", "CONTINUE");
+								TimeUnit.MILLISECONDS.sleep(200);
+							}
+							
+							this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$NormalToResult", "CONTINUE");
+							
+							infobar.setFull_section("");
+							infobar.setLast_full_section("");
+							infobar.setRight_full_section("");
+							infobar.setLast_right_full_section("");
+							
 							this.infobar.setResult_on_screen(true);
 						}else {
 							populateInfobarTeamNameScore(true,print_writers,matchAllData,1);
@@ -205,9 +224,6 @@ public class InfobarGfx
 								switch(infobar.getSpecial_section()) {
 								case "CHALLENGED_IDENT": case "CHALLENGED_RUNS":
 									populateChallengedSection(true, print_writers, matchAllData, 1);
-									break;
-								case "SWING_BALL_OVER":
-									populateSwingBallOverSection(true, print_writers, matchAllData, 1);
 									break;
 								}
 							}
@@ -879,6 +895,35 @@ public class InfobarGfx
 				"TAPE BALL OVER" + "\0", print_writers);
 		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$InfoBar$Taped_Ball$FrontText$img_txt2*GEOM*TEXT SET " + 
 				"TAPE BALL OVER" + "\0", print_writers);
+		return Constants.OK;
+	}
+	
+	public String populateInfoBarResult(List<PrintWriter> print_writers, MatchAllData matchAllData) {
+		switch (config.getBroadcaster()) {
+		case Constants.ISPL_S4:
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Result$TeamLogos$Team1$img_TeamLogo*TEXTURE*IMAGE SET " 
+					+ Constants.ISPL_S4_LOGOS_PATH + matchAllData.getSetup().getHomeTeam().getTeamBadge() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Result$TeamLogos$Team1$img_TeamLogoTrail1*TEXTURE*IMAGE SET " 
+					+ Constants.ISPL_S4_LOGOS_PATH + matchAllData.getSetup().getHomeTeam().getTeamBadge() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Result$TeamLogos$Team1$img_TeamLogoTrail2*TEXTURE*IMAGE SET " 
+					+ Constants.ISPL_S4_LOGOS_PATH + matchAllData.getSetup().getHomeTeam().getTeamBadge() + "\0", print_writers);
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Result$TeamLogos$Team2$img_TeamLogo*TEXTURE*IMAGE SET " 
+					+ Constants.ISPL_S4_LOGOS_PATH + matchAllData.getSetup().getAwayTeam().getTeamBadge() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Result$TeamLogos$Team2$img_TeamLogoTrail1*TEXTURE*IMAGE SET " 
+					+ Constants.ISPL_S4_LOGOS_PATH + matchAllData.getSetup().getAwayTeam().getTeamBadge() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Result$TeamLogos$Team2$img_TeamLogoTrail2*TEXTURE*IMAGE SET " 
+					+ Constants.ISPL_S4_LOGOS_PATH + matchAllData.getSetup().getAwayTeam().getTeamBadge() + "\0", print_writers);
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Result$InfoGrp$InfoAll$TopInfo$txt_Info*GEOM*TEXT SET " 
+					+ matchAllData.getSetup().getMatchIdent() + " - " +  matchAllData.getSetup().getHomeTeam().getTeamName1() + " vs " 
+					+ matchAllData.getSetup().getAwayTeam().getTeamName1() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Result$InfoGrp$InfoAll$BottomInfo$txt_Info*GEOM*TEXT SET " 
+					+ CricketFunctions.GenerateMatchSummaryStatus(2, matchAllData, CricketUtil.FULL, "", config.getBroadcaster(), 
+							false).getTargetOrResult().toUpperCase() + "\0", print_writers);
+			
+			break;
+		}
 		return Constants.OK;
 	}
 	

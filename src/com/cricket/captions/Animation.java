@@ -3701,12 +3701,15 @@ public class Animation
 			case "F12": //Infobar
 				if(infobar.isInfobar_on_screen() == true) {
 					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials", "CONTINUE");
-					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Normal", "CONTINUE");
+//					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Normal", "CONTINUE");
 					infobar.setInfobar_on_screen(false);
 				}
 				this.whichGraphicOnScreen = "";
 				caption.this_infobarGfx.infobar.setInfobar_on_screen(false);
 				caption.this_infobarGfx.infobar.setInfobar_status("");
+				caption.this_infobarGfx.infobar.setResult_on_screen(false);
+				
+				processAnimation(Constants.FRONT, print_writers, "anim_Infobar", "SHOW 0.0");
 				break;
 				
 			case "Alt_c": 
