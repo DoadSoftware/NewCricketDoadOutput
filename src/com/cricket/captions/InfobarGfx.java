@@ -11854,7 +11854,7 @@ public class InfobarGfx
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Head*GEOM*TEXT SET "
 						+ matchAllData.getSetup().getMatchIdent() + "\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$$Normal$AllSections$Section1$Side" + WhichSide + "$FreeText$txt_Info*GEOM*TEXT SET "
-						+ "" + "\0", print_writers);
+						+ "ISPL SEASON 4" + "\0", print_writers);
 				break;
 			case "BOUNDARY":
 				inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);

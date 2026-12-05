@@ -229,7 +229,8 @@ public class LowerThirdGfx
 	                        List<PrintWriter> print_writers) throws Exception {
 
 	    boolean local = config.getPrimaryIpAddress().equalsIgnoreCase("LOCALHOST");
-	    String base = local
+	    String base ="\\\\" + config.getPrimaryIpAddress() + "\\\\" + Constants.ISPL_S4_PHOTO_PATH + "\\\\Blank" ;
+	    base = local
 	            ? Constants.ISPL_S4_LOCAL_PHOTO_PATH + team.getTeamName4() + Constants.STRAIGHT_1024
 	            : "\\\\" + config.getPrimaryIpAddress() + "\\\\" + Constants.ISPL_S4_PHOTO_PATH + team.getTeamName4() + Constants.STRAIGHT_1024;
 
@@ -16169,7 +16170,7 @@ public class LowerThirdGfx
 						} else {
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
 									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\\\" + Constants.ISPL_S4_PHOTO_PATH 
-									+ team.getTeamName4() + Constants.STRAIGHT_1024 + Constants.BLANK_IMG  + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+									+ Constants.BLANK_IMG  + CricketUtil.PNG_EXTENSION + "\0", print_writers);
 							
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
 									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\\\" + Constants.ISPL_S4_PHOTO_PATH 
@@ -16290,7 +16291,7 @@ public class LowerThirdGfx
 						
 						if (config.getPrimaryIpAddress().equalsIgnoreCase("LOCALHOST")) {
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
-									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + team.getTeamName4() + Constants.STRAIGHT_1024 + Constants.BLANK_IMG 
+									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + Constants.BLANK_IMG 
 									+ CricketUtil.PNG_EXTENSION + "\0", print_writers);
 							
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
@@ -16299,7 +16300,7 @@ public class LowerThirdGfx
 						} else {
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
 									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\\\" + Constants.ISPL_S4_PHOTO_PATH 
-									+ team.getTeamName4() + Constants.STRAIGHT_1024 + Constants.BLANK_IMG  + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+									+ Constants.BLANK_IMG  + CricketUtil.PNG_EXTENSION + "\0", print_writers);
 							
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
 									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\\\" + Constants.ISPL_S4_PHOTO_PATH 

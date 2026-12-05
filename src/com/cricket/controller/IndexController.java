@@ -1033,9 +1033,9 @@ public class IndexController
 			if(this_caption.this_infobarGfx.infobar.getFull_section() != null && !this_caption.this_infobarGfx.infobar.getFull_section().isEmpty() 
 					&& !this_caption.this_infobarGfx.infobar.getFull_section().equalsIgnoreCase("BLANK")) {
 					
-				this_caption.PopulateGraphics("Alt_8,,BLANK", session_match);
+				this_caption.PopulateGraphics("Alt_6,,BLANK", session_match);
 				this_animation.caption = this_caption;
-				processAnimations("ANIMATE-IN-GRAPHICS", session_configuration, "Alt_8," + Inn_Number + ",BLANK", print_writers, headToHead, 
+				processAnimations("ANIMATE-IN-GRAPHICS", session_configuration, "Alt_6," + Inn_Number + ",BLANK", print_writers, headToHead, 
 						session_MasterCricketDirectory);
 			}
 			

@@ -18753,7 +18753,7 @@ public class Animation
 						switch(whatToProcess.split(",")[0]) {
 						case "F1":  case "Control_Shift_A": case "F2": case "F4": case "Control_F11": case "Control_F7": case "Shift_F8":
 						case "Shift_K":	case "Control_p": case "Shift_F11": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x":
-						case "Control_c": case "Control_v": case "Shift_V": case "Control_F10": case "Shift_T": case "Control_Shift_F1":
+						case "Control_c": case "Control_v": case "Shift_V": case "Control_F10": case "Shift_T": case "Control_Shift_F1": case "Shift_F10":
 							previewCommand = "Anim_Infobar$Push 0.500 anim_Fullframes$In_Out$Essentials$In 2.700 anim_Fullframes$In_Out$Header$In 2.700 "
 									+ "anim_Fullframes$In_Out$SubHeader$In 2.700 anim_Fullframes$In_Out$Footer$In 2.700";
 							break;
@@ -18796,6 +18796,9 @@ public class Animation
 						case "Control_F10":
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Manhattan$In 2.700";
 							break;
+						case "Shift_F10":
+							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Worm$In 2.700 anim_Fullframes$In_Out$Main$Worm$In$Runs 2.440";
+							break;	
 						case "Control_p":
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Standings$In 2.700";
 							break;

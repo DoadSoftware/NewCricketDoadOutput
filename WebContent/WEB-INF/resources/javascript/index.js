@@ -6699,10 +6699,10 @@ function addItemsToList(whatToProcess,dataToProcess)
 				option.text = 'This Over';
 				select.appendChild(option);
 				
-				option = document.createElement('option');
+				/*option = document.createElement('option');
 				option.value = 'BOWLING_END';
 				option.text = 'Bowling End';
-				select.appendChild(option);
+				select.appendChild(option);*/
 				
 				option = document.createElement('option');
 				option.value = 'ECONOMY';

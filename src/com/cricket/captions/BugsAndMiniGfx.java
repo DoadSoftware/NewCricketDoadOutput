@@ -5346,7 +5346,7 @@ public class BugsAndMiniGfx
 				}
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Toss_Bug$Data$txt_Info*GEOM*TEXT SET " + team.getTeamName4() 
-					+ " WON THE TENX-U TIP TOP TOSS & CHOSE TO " + whatToProcess.split(",")[2].split("-")[1] + "\0", print_writers);
+					+ " WON THE TIP TOP TOSS & CHOSE TO " + whatToProcess.split(",")[2].split("-")[1] + "\0", print_writers);
 				
 				break;
 			case "h":
