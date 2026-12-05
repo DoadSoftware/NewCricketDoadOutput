@@ -3013,10 +3013,10 @@ function addItemsToList(whatToProcess,dataToProcess)
             option.text = 'TRADITIONAL';
             select.appendChild(option);
 							
-            option = document.createElement('option');
+           /*option = document.createElement('option');
             option.value = 'BOWLING_CHANGE_ON';
             option.text = 'BOWLING CHANGE ON';
-            select.appendChild(option);
+            select.appendChild(option);*/
             
 			select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 0)");
 			row.insertCell(cellCount).appendChild(select);
