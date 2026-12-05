@@ -730,7 +730,7 @@ public class Animation
 					}else if(caption.this_fullFramesGfx.WhichScoreCard.equalsIgnoreCase("SPLIT")) {
 						processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$SplitBatBall_Card", "START");
 					}else if(caption.this_fullFramesGfx.WhichScoreCard.equalsIgnoreCase("TRADITIONAL")) {
-						processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$BattingCard_Normal", "START");
+						processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$BattingCard", "START");
 					}else {
 						processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$BatStyle3", "START");
 					}
