@@ -30206,6 +30206,135 @@ public class FullFramesGfx
 				break;
 			}
 		}
+			break;
+		case Constants.ISPL_S4:
+			
+			if(inning.getBatting_team().getTeamName4().contains("KHILADI XI") || inning.getBatting_team().getTeamName4().contains("MASTER 11")) {
+				if(inning.getBatting_team().getTeamName4().equalsIgnoreCase("KHILADI XI")) {
+					color_name = "KHILADI_XI";
+					logo_name = "KHILADI_XI";
+				}else if(inning.getBatting_team().getTeamName4().equalsIgnoreCase("MASTER 11")) {
+					color_name = "MASTER_XI";
+					logo_name = "MASTER_XI";
+				}
+			}else {
+				color_name = inning.getBatting_team().getTeamBadge();
+				logo_name = inning.getBatting_team().getTeamName4();
+			}
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$SubHeader$Side"+ WhichSide + 
+					"$SubHeader2$txt_SubHeader*GEOM*TEXT SET " + CricketFunctions.ordinal(inning.getPartnerships().get(inning.getPartnerships().size()-1).getPartnershipNumber()) + 
+					" WICKET PARTNERSHIP" + "\0", print_writers);
+			
+			//---------------------
+			
+//			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+//					+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData1$img_Base2*TEXTURE*IMAGE SET " + 
+//					Constants.ISPL_BASE2 + color_name + "\0", print_writers);
+//			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+//					+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData1$BatterGrp$img_Text2*TEXTURE*IMAGE SET " + 
+//					Constants.ISPL_TEXT2 + color_name + "\0", print_writers);
+//			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+//					+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData1$ScoreGrp$img_Base1*TEXTURE*IMAGE SET " + 
+//					Constants.ISPL_BASE1 + color_name + "\0", print_writers);
+//			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+//					+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData1$ScoreGrp$img_Text1*TEXTURE*IMAGE SET " + 
+//					Constants.ISPL_TEXT1 + color_name + "\0", print_writers);
+//			
+//			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+//					+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData2$img_Base2*TEXTURE*IMAGE SET " + 
+//					Constants.ISPL_BASE2 + color_name + "\0", print_writers);
+//			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+//					+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData2$BatterGrp$img_Text2*TEXTURE*IMAGE SET " + 
+//					Constants.ISPL_TEXT2 + color_name + "\0", print_writers);
+//			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+//					+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData2$ScoreGrp$img_Base1*TEXTURE*IMAGE SET " + 
+//					Constants.ISPL_BASE1 + color_name + "\0", print_writers);
+//			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+//					+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData2$ScoreGrp$img_Text1*TEXTURE*IMAGE SET " + 
+//					Constants.ISPL_TEXT1 + color_name + "\0", print_writers);
+			
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+					+ "$Select_GraphicsStyle*FUNCTION*Omo*vis_con SET 6\0", print_writers);
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+					+ "$Select_GraphicsStyle$Partnership$RunsGrp$fig_Runs*GEOM*TEXT SET " + 
+					inning.getPartnerships().get(inning.getPartnerships().size() - 1).getTotalRuns() + "*" + "\0", print_writers);
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+					+ "$Select_GraphicsStyle$Partnership$RunsGrp$fig_Balls*GEOM*TEXT SET " + 
+					inning.getPartnerships().get(inning.getPartnerships().size() - 1).getTotalBalls() + "\0", print_writers);
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+					+ "$Select_GraphicsStyle$Partnership$RunsGrp$txt_Balls*GEOM*TEXT SET " + 
+					"BALL" + CricketFunctions.Plural(inning.getPartnerships().get(inning.getPartnerships().size() - 1).getTotalBalls()).toUpperCase() + "\0", print_writers);
+		
+		
+		if(config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST)) {
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+					+ "$Select_GraphicsStyle$Partnership$PlayerAllGrp$PlayerGrp1$img_Player*TEXTURE*IMAGE SET " + 
+					Constants.ISPL_S4_LOCAL_PHOTO_PATH  + logo_name + Constants.LEFT_1024 + battingCardList.get(0).getPlayer().getPhoto() +
+					CricketUtil.PNG_EXTENSION + "\0", print_writers);
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+					+ "$Select_GraphicsStyle$Partnership$PlayerAllGrp$PlayerGrp2$img_Player*TEXTURE*IMAGE SET " + 
+					Constants.ISPL_S4_LOCAL_PHOTO_PATH  + logo_name + Constants.RIGHT_1024 + battingCardList.get(1).getPlayer().getPhoto() + 
+					CricketUtil.PNG_EXTENSION + "\0", print_writers);
+		}else {
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+					+ "$Select_GraphicsStyle$Partnership$PlayerAllGrp$PlayerGrp1$img_Player*TEXTURE*IMAGE SET " + 
+					"\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH  + logo_name + Constants.LEFT_1024
+					+ battingCardList.get(0).getPlayer().getPhoto() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+					+ "$Select_GraphicsStyle$Partnership$PlayerAllGrp$PlayerGrp2$img_Player*TEXTURE*IMAGE SET " + 
+					"\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH  + logo_name + Constants.RIGHT_1024
+					+ battingCardList.get(1).getPlayer().getPhoto()+ CricketUtil.PNG_EXTENSION + "\0", print_writers);
+		}
+		
+		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+				+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData1$txt_Name*GEOM*TEXT SET " + 
+				battingCardList.get(0).getPlayer().getTicker_name() + "\0", print_writers);
+		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+				+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData1$txt_Runs*GEOM*TEXT SET " + 
+				inning.getPartnerships().get(inning.getPartnerships().size() - 1).getFirstBatterRuns() + "\0", print_writers);
+		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+				+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData1$txt_Balls*GEOM*TEXT SET " + 
+				inning.getPartnerships().get(inning.getPartnerships().size() - 1).getFirstBatterBalls() + "\0", print_writers);
+		
+		
+		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+				+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData2$txt_Name*GEOM*TEXT SET " + 
+				battingCardList.get(1).getPlayer().getTicker_name() + "\0", print_writers);
+		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+				+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData2$txt_Runs*GEOM*TEXT SET " + 
+				inning.getPartnerships().get(inning.getPartnerships().size() - 1).getSecondBatterRuns() + "\0", print_writers);
+		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+				+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData2$txt_Balls*GEOM*TEXT SET " + 
+				inning.getPartnerships().get(inning.getPartnerships().size() - 1).getSecondBatterBalls() + "\0", print_writers);
+		
+		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+				+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData1$select_GoogleImpact*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+		if(!CricketFunctions.checkBatAndBallImpactInOutPlayerISPL(matchAllData.getEventFile().getEvents(), inning.getInningNumber(),battingCardList.get(0).getPlayer().getPlayerId()).isEmpty()) {
+			switch(CricketFunctions.checkBatAndBallImpactInOutPlayerISPL(matchAllData.getEventFile().getEvents(), inning.getInningNumber(),battingCardList.get(0).getPlayer().getPlayerId())) {
+			case "IMP_IN":  case "IMP_OUT":
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+						+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData1$select_GoogleImpact*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+				break;
+			}
+		}
+		
+		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+				+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData2$select_GoogleImpact*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+		if(!CricketFunctions.checkBatAndBallImpactInOutPlayerISPL(matchAllData.getEventFile().getEvents(), inning.getInningNumber(),battingCardList.get(1).getPlayer().getPlayerId()).isEmpty()) {
+			switch(CricketFunctions.checkBatAndBallImpactInOutPlayerISPL(matchAllData.getEventFile().getEvents(), inning.getInningNumber(),battingCardList.get(1).getPlayer().getPlayerId())) {
+			case "IMP_IN":  case "IMP_OUT":
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+						+ "$Select_GraphicsStyle$Partnership$ContributionGrp$PartData2$select_GoogleImpact*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+				break;
+			}
+		}
 			break;	
 		}
 		return Constants.OK;
@@ -42670,6 +42799,42 @@ public class FullFramesGfx
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$SubHeader$Side" + WhichSide + 
 					"$SubHeader1$txt_SubHeader*GEOM*TEXT SET " + matchAllData.getSetup().getMatchIdent() +"\0", print_writers);
 			
+			break;
+		case "Shift_K":
+			
+			inning = matchAllData.getMatch().getInning().stream().filter(inn -> inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES))
+				.findAny().orElse(null);
+			if(inning == null) {
+				return "In Current Partnership PopulateFfHeader: current inning is NULL";
+			}
+			
+			if(inning.getBatting_team().getTeamName4().contains("KHILADI XI") || inning.getBatting_team().getTeamName4().contains("MASTER 11")) {
+				if(inning.getBatting_team().getTeamName4().equalsIgnoreCase("KHILADI XI")) {
+					color_name = "KHILADI_XI";
+					logo_name = "KHILADI_XI";
+				}else if(inning.getBatting_team().getTeamName4().equalsIgnoreCase("MASTER 11")) {
+					color_name = "MASTER_XI";
+					logo_name = "MASTER_XI";
+				}
+			}else {
+				color_name = inning.getBatting_team().getTeamBadge();
+				logo_name = inning.getBatting_team().getTeamBadge();
+			}
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Header$Side"+ WhichSide + 
+					"$Select_HeaderType*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$SubHeader$Side"+ WhichSide + 
+					"$Select_SubHeaderrType*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Header$Side"+ WhichSide + 
+					"$HeaderType2$select_Icon*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Header$Side" + WhichSide + 
+					"$HeaderType2$img_TeamLogo*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + logo_name + "\0", print_writers);
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Header$Side" + WhichSide + 
+					"$HeaderType2$txt_Header1*GEOM*TEXT SET " + inning.getBatting_team().getTeamName2()+"\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Header$Side" + WhichSide + 
+					"$HeaderType2$txt_Header2*GEOM*TEXT SET " + inning.getBatting_team().getTeamName3()+"\0", print_writers);
 			break;	
 		}
 		return Constants.OK;

@@ -751,7 +751,7 @@ public class Animation
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Manhattan", "START");
 					break;
 				case "Shift_K": 
-					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Manhattan", "START");
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Partnership", "START");
 					break;
 				case "Control_F7":
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Both_Team", "START");
@@ -15880,7 +15880,8 @@ public class Animation
 			    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/FullFrames "
 				    	+ "C:/Temp/Preview.tga " + previewCommand + " \0", print_writer);
 				break;
-			case Constants.LEGENDS: case Constants.ASSAM: case Constants.NPL: case Constants.APL: case Constants.MPL: case Constants.ISPL:
+			case Constants.LEGENDS: case Constants.ASSAM: case Constants.NPL: case Constants.APL: case Constants.MPL: case Constants.ISPL: 
+			case Constants.ISPL_S4:	
 				processLegendFullFramesPreview(whatToProcess,print_writer,whichside,config,whichGraphicOnScreen);
 				break;
 			}
@@ -18540,7 +18541,6 @@ public class Animation
 				}
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/FullFrames " + "C:/Temp/Preview.tga " + previewCommand + "\0", print_writer);
 				break;	
-			
 			case Constants.ISPL:
 				if(whichside == 1) {
 					if(whatToProcess.contains(",")) {
@@ -18689,6 +18689,154 @@ public class Animation
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/FullFrames "
 				    	+ "C:/Temp/Preview.png " + previewCommand + " \0", print_writer);
 				break;
+//			case Constants.ISPL_S4:
+//				if(whichside == 1) {
+//					if(whatToProcess.contains(",")) {
+//						switch(whatToProcess.split(",")[0]) {
+//						case "F1":  case "Control_Shift_A": case "F2": case "F4": case "Control_F11": case "Control_F7": case "Shift_F8":
+//						case "Shift_K":	case "Control_p": case "Shift_F11": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x":
+//						case "Control_c": case "Control_v": case "Shift_V": case "Control_F10": 
+//							previewCommand = "Anim_Infobar$Push 0.500 anim_Fullframes$In_Out$Essentials$In 2.700 anim_Fullframes$In_Out$Header$In 2.700";
+//							break;
+//						case "m": case "Control_m":
+//							previewCommand = "Start_End$Essentials$In 1.720 anim_MatchId$In_Out$In 2.560";
+//							break;
+//						case "Shift_D": // target
+//							previewCommand = "Anim_Target$In_Out$In 1.500";
+//							break;	
+//						}
+//						switch(whatToProcess.split(",")[0]) {
+//						case "F1": case "Control_Shift_A"://battingCard
+//							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$BattingCard$In 2.700";
+//							break;
+//						case "F2"://bowlingCard
+//							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$BowlingCard$In 2.700";
+//							break;
+//						case "F4":
+//							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Partnership_List$In 2.700";
+//							break;
+//						case "Control_F11": case "Shift_F11":
+//							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Summary$In 2.700";
+//							break;
+//						case "Control_F7":
+//							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Teams$In 2.700";
+//							break;
+//						case "Shift_T": //Playing XI
+//							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Team_Single$In 2.700";
+//							break;
+//						case "Shift_F8":
+//							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$LineUp_Image$In 2.700";
+//							break;
+//						case "Shift_K":
+//							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Partnership$In 2.700";
+//							break;
+//						case "Control_F10":
+//							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Manhattan$In 2.700";
+//							break;
+//						case "Control_p":
+//							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Standings$In 2.700";
+//							break;
+//						case "z": case "x": case "c": case "v":	case "Control_c": case "Control_v": case "Control_z": case "Control_x":
+//							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$LeaderBoard$In 2.700";
+//							previewCommand = previewCommand + " LeaderBoardHighlight$Side1$Player" + whatToProcess.split(",")[2].split("_")[0] + " 1.574";
+//							break;
+//						case "Shift_V":
+//							previewCommand = previewCommand + " Anim_FullFrames$In_Out$Main$LeaderBoard$In 2.220";
+//							break;
+//						}
+//					}
+//				}else if(whichside == 2) {
+//					if(whatToProcess.contains(",")) {
+//						switch(whatToProcess.split(",")[0]) {
+//						case "F1": case "Control_Shift_A": case "F2": case "F4": case "Control_F11": case "Shift_T": case "Shift_F8": case "Shift_K":
+//						case "Control_p": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x":
+//							previewCommand = previewCommand + "Change$Header 1.600 Change$Header$Change_In 1.600 Change$Header$Change_Out 0.420";
+//							if(whichGraphicOnScreen.contains(",")) {
+//								switch(whichGraphicOnScreen.split(",")[0]) {
+//								case "F1": case "Control_Shift_A":  
+//									previewCommand = previewCommand + " Change$BattingCard 1.900 Change$BattingCard$Change_Out 0.860 Change$BattingCard$Change_In 1.900";
+//									break;
+//								case "F2":  
+//									previewCommand = previewCommand + " Change$BowlingCard 1.820 Change$BowlingCard$Change_Out 0.760 Change$BowlingCard$Change_In 1.820";
+//									break;
+//								case "F4":  
+//									previewCommand = previewCommand + " Change$Partnership_List 1.900 Change$Partnership_List$Change_Out 0.860 "
+//											+ "Change$Partnership_List$Change_In 1.900";
+//									break;
+//								case "Control_F11":  
+//									previewCommand = previewCommand + " Change$Summary 1.580 Change$Summary$Change_Out 0.760 Change$Summary$Change_In 1.580";
+//									break;
+//								case "Shift_T":
+//									previewCommand = previewCommand + " Change$Team_Single 1.940 Change$Team_Single$Change_Out 0.820 Change$Team_Single$Change_In 1.940";
+//									break;
+//								case "Shift_F8":
+//									previewCommand = previewCommand + " Change$LineUp_Image 1.940 Change$LineUp_Image$Change_Out 0.820 Change$LineUp_Image$Change_In 1.940";
+//									break;
+//								case "Shift_K":
+//									previewCommand = previewCommand + " Change$Partnership 1.900 Change$Partnership$Change_Out 0.860 "
+//											+ "Change$Partnership$Change_In 1.900";
+//									break;
+//								case "Control_p":
+//									previewCommand = previewCommand + " Change$Standings 1.543 Change$Standings$Change_Out 0.760 "
+//											+ "Change$Standings$Change_In 1.543";
+//									break;
+//								case "z": case "x": case "c": case "v":	case "Control_z": case "Control_x":
+//									previewCommand = previewCommand + " Change$LeaderBoard 2.200 Change$LeaderBoard$Change_Out 0.760 "
+//											+ "Change$LeaderBoard$Change_In 2.200";
+//									previewCommand = previewCommand + " LeaderBoardHighlight$Side2$Player" + whatToProcess.split(",")[2].split("_")[0] + " 1.574";
+//									break;	
+//								}
+//							}
+//							if(!whichGraphicOnScreen.split(",")[0].equalsIgnoreCase(whatToProcess.split(",")[0])) {
+////								switch(whatToProcess.split(",")[0]) {
+////								/* case "F1": */ case "Control_Shift_A": case "F2":case "F4": case "Control_F11": case "Shift_K": case "Control_p":
+////								case "Shift_T":	case "Shift_F8": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x":
+////									previewCommand = previewCommand + " Header_Shrink 0.000 Header_Shrink$In 0.000";
+////									break;
+////								}
+//								switch(whatToProcess.split(",")[0]) {
+//								/* case "F1": */ case "Control_Shift_A":  
+//									previewCommand = previewCommand + " Change$BattingCard 1.900 Change$BattingCard$Change_Out 0.860 Change$BattingCard$Change_In 1.900";
+//									break;
+//								case "F2":  
+//									previewCommand = previewCommand + " Change$BowlingCard 1.820 Change$BowlingCard$Change_Out 0.760 Change$BowlingCard$Change_In 1.820";
+//									break;
+//								case "F4":
+//									previewCommand = previewCommand + " Change$Partnership_List 1.900 Change$Partnership_List$Change_Out 0.860 "
+//											+ "Change$Partnership_List$Change_In 1.900";
+//									break;
+//								case "Control_F11":  
+//									previewCommand = previewCommand + " Change$Summary 1.580 Change$Summary$Change_Out 0.760 Change$Summary$Change_In 1.580";
+//									break;
+//								case "Shift_T":
+//									previewCommand = previewCommand + " Change$Team_Single 1.940 Change$Team_Single$Change_Out 0.820 Change$Team_Single$Change_In 1.940";
+//									break;
+//								case "Shift_F8":
+//									previewCommand = previewCommand + " Change$LineUp_Image 1.940 Change$LineUp_Image$Change_Out 0.820 Change$LineUp_Image$Change_In 1.940";
+//									break;
+//								case "Shift_K":
+//									previewCommand = previewCommand + " Change$Partnership 1.900 Change$Partnership$Change_Out 0.860 "
+//											+ "Change$Partnership$Change_In 1.900";
+//									break;
+//								case "Control_p":
+//									previewCommand = previewCommand + " Change$Standings 1.543 Change$Standings$Change_Out 0.760 "
+//											+ "Change$Standings$Change_In 1.543";
+//									break;
+//								}
+//							}
+////							previewCommand = previewCommand + " Change$Footer 1.700 Change$Footer$Change_In 1.700 Change$Footer$Chnage_Out 0.580";
+////							System.out.println("Number of rows : " + caption.this_fullFramesGfx.numberOfRows);
+////							System.out.println("L Number of rows : " + lastNumberOfRows);
+////							if(caption.this_fullFramesGfx.numberOfRows != lastNumberOfRows) {
+////								previewCommand = previewCommand + " ConcussExtend_Y 0.500 ConcussExtend_Y$In 0.500";
+////							}
+//							break;
+//						}
+//					}
+//				}
+//				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/gfx_FullFrames "
+//				    	+ "C:/Temp/Preview.tga " + previewCommand + " \0", print_writer);
+//				break;
 			}
 		}
 	}

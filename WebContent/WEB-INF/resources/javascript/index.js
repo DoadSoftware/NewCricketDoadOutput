@@ -2935,7 +2935,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			            option.text = 'TRADITIONAL';
 			            select.appendChild(option);
 										
-						option = document.createElement('option');
+						/*option = document.createElement('option');
 			            option.value = 'NORMAL';
 			            option.text = 'NORMAL';
 			            select.appendChild(option);
@@ -2948,7 +2948,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			            option = document.createElement('option');
 			            option.value = 'BATTING_CHANGE_ON';
 			            option.text = 'BATTING CHANGE ON';
-			            select.appendChild(option);
+			            select.appendChild(option);*/
 			            
 						select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 0)");
 						row.insertCell(cellCount).appendChild(select);
