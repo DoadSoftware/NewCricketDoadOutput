@@ -538,7 +538,7 @@ public class Animation
 					}
 					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives$In_Out", "START");
 					processAnimation(Constants.FRONT, print_writers, "EventAnimation$9", "START");
-					TimeUnit.MILLISECONDS.sleep(4500);
+					TimeUnit.MILLISECONDS.sleep(3000);
 					break;
 				}
 				
@@ -16975,7 +16975,14 @@ public class Animation
 						}
 					}
 					
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/Overlays C:/Temp/Preview.tga " + previewCommand + "\0", print_writer);
+					switch (config.getBroadcaster().toUpperCase()) {
+					case Constants.ISPL_S4:
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/gfx_Overlays C:/Temp/Preview.tga " + previewCommand + "\0", print_writer);
+						break;
+					default:
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/Overlays C:/Temp/Preview.tga " + previewCommand + "\0", print_writer);
+						break;
+					}
 				}
 				break;
 			}

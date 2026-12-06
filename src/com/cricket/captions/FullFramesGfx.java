@@ -8198,7 +8198,7 @@ public class FullFramesGfx
 				String log_50_type="";
 				powerPlay = "";
 				
-				if(config.getBroadcaster().equalsIgnoreCase(Constants.ISPL)) {
+				if(config.getBroadcaster().equalsIgnoreCase(Constants.ISPL) || config.getBroadcaster().equalsIgnoreCase(Constants.ISPL_S4)) {
 					for(int i=1;i<=10;i++) {
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + 
 								"$Manhattan$ManhattanGrp$Bar$" + i + "$Select_TapeBall*FUNCTION*Omo*vis_con SET 0 \0", print_writers);

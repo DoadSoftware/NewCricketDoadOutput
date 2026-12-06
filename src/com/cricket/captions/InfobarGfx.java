@@ -5636,27 +5636,27 @@ public class InfobarGfx
 		case Constants.ISPL_S4:
 			if(infobar.getLast_batsmen() != null && infobar.getLast_batsmen().size() >= 2) {
 				if(infobar.getLast_batsmen().get(0).getPlayerId() != battingCardList.get(0).getPlayerId()) {
-					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 2, 1, battingCardList);
+					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, 2, 1, 1, battingCardList);
 					this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Batter_Change$1", "START");
 					TimeUnit.MILLISECONDS.sleep(800);
-					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 1, 1, battingCardList);
+					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, 1, 1, 1, battingCardList);
 					this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Batter_Change$1", "SHOW 0.0");
 				} else {
-					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 1, 1, battingCardList);
+					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, 1, 1, 1, battingCardList);
 				}
 				
 				if(infobar.getLast_batsmen().get(1).getPlayerId() != battingCardList.get(1).getPlayerId()) {
-					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 2, 2, battingCardList);
+					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, 2, 1, 2, battingCardList);
 					this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Batter_Change$2", "START");
 					TimeUnit.MILLISECONDS.sleep(800);
-					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 1, 2, battingCardList);
+					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, 1, 1, 2, battingCardList);
 					this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Batter_Change$2", "SHOW 0.0");
 				} else {
-					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 1, 2, battingCardList);
+					populateTwoBatsmenSingleBatsman(print_writers, matchAllData, 1, 1, 2, battingCardList);
 				}
 			} else {
-				populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 1, 1, battingCardList);
-				populateTwoBatsmenSingleBatsman(print_writers, matchAllData, WhichSide, 1, 2, battingCardList);
+				populateTwoBatsmenSingleBatsman(print_writers, matchAllData, 1, 1, 1, battingCardList);
+				populateTwoBatsmenSingleBatsman(print_writers, matchAllData, 1, 1, 2, battingCardList);
 			}
 			infobar.setLast_batsmen(battingCardList);
 			break;
