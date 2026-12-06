@@ -17119,14 +17119,13 @@ public class FullFramesGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide 
 							+ "$Batting_Performer$ImageDataGrp$select_DataType*FUNCTION*Omo*vis_con SET 0\0", print_writers);
 					
-					
-					
 					if(config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST)) {
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide + "$Batting_Performer$ImageDataGrp$Performer$img_Player"
 								+ "*TEXTURE*IMAGE SET "+Constants.ISPL_S4_LOCAL_PHOTO_PATH+ inning.getBatting_team().getTeamName4() +"\\\\" + Constants.STRAIGHT_1024 + "\\\\"+player.getPhoto()+CricketUtil.PNG_EXTENSION+"\0", print_writers);
 					}else {
-						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrameMain$All_Graphics$Side_" + WhichSide + "$Batting_Performer$ImageDataGrp$Performer$img_Player"
-								+ "*TEXTURE*IMAGE SET "+"\\\\"+config.getPrimaryIpAddress()+Constants.ISPL_S4_PHOTO_PATH+ inning.getBatting_team().getTeamBadge() +"\\\\" + Constants.STRAIGHT_1024 + "\\\\"+player.getPhoto()+CricketUtil.PNG_EXTENSION+ "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide + "$Batting_Performer$ImageDataGrp$Performer$img_Player"
+								+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + Constants.ISPL_S4_PHOTO_PATH + inning.getBatting_team().getTeamName4() + "\\\\" + Constants.STRAIGHT_1024 
+								+ "\\\\" + player.getPhoto()+CricketUtil.PNG_EXTENSION+ "\0", print_writers);
 					}
 					if(player.getSurname() != null) {
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide + "$Batting_Performer$ImageDataGrp$Performer$NameBand$img_Text1$txt_PlayerFirstName"
@@ -17204,8 +17203,6 @@ public class FullFramesGfx
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide + "$Batting_Performer$ImageDataGrp$Partnership$img_Player1"
 								+ "*TEXTURE*IMAGE SET "+Constants.ISPL_S4_LOCAL_PHOTO_PATH +inning.getBatting_team().getTeamBadge()+"\\\\" + Constants.STRAIGHT_1024 + "\\\\"+
 								inning.getPartnerships().get(inning.getPartnerships().size()-1).getFirstPlayer().getPhoto()+CricketUtil.PNG_EXTENSION+"\0", print_writers);
-								
-								
 					}else {
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide + "$Batting_Performer$ImageDataGrp$Partnership$img_Player1"
 								+ "*TEXTURE*IMAGE SET "+ "\\\\" + config.getPrimaryIpAddress()+Constants.ISPL_S4_PHOTO_PATH +inning.getBatting_team().getTeamBadge()+"\\\\" + Constants.STRAIGHT_1024 + "\\\\"+
@@ -18226,11 +18223,11 @@ public class FullFramesGfx
 						+ "$Bowling_Performer$ImageDataGrp$select_DataType*FUNCTION*Omo*vis_con SET 0\0", print_writers);
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide + "$Bowling_Performer$ImageDataGrp$Performer$img_Base1"
-		                + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + inning.getBatting_team().getTeamBadge() + " \0", print_writers);
+		                + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + inning.getBowling_team().getTeamBadge() + " \0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide + "$Bowling_Performer$ImageDataGrp$Performer$NameBand$img_Base1"
-	                + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + inning.getBatting_team().getTeamBadge() + " \0", print_writers);
+	                + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + inning.getBowling_team().getTeamBadge() + " \0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide + "$Bowling_Performer$ImageDataGrp$Performer$NameBand$img_Text1"
-	                + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT1 + inning.getBatting_team().getTeamBadge() + " \0", print_writers);
+	                + "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT1 + inning.getBowling_team().getTeamBadge() + " \0", print_writers);
 				
 				
 				BowlingCard boc = inning.getBowlingCard().stream().filter(bc1 -> bc1.getPlayerId() == FirstPlayerId).findAny().orElse(null);
@@ -18240,10 +18237,11 @@ public class FullFramesGfx
 				
 				if(config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST)) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide + "$Bowling_Performer$ImageDataGrp$Performer$img_Player"
-							+ "*TEXTURE*IMAGE SET "+Constants.ISPL_S4_LOCAL_PHOTO_PATH+ inning.getBatting_team().getTeamName4() +"\\\\" + Constants.STRAIGHT_1024 + "\\\\"+player.getPhoto()+CricketUtil.PNG_EXTENSION+"\0", print_writers);
+							+ "*TEXTURE*IMAGE SET "+Constants.ISPL_S4_LOCAL_PHOTO_PATH+ inning.getBowling_team().getTeamName4() +"\\\\" + Constants.STRAIGHT_1024 + "\\\\"+player.getPhoto()+CricketUtil.PNG_EXTENSION+"\0", print_writers);
 				}else {
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrameMain$All_Graphics$Side_" + WhichSide + "$Bowling_Performer$ImageDataGrp$Performer$img_Player"
-							+ "*TEXTURE*IMAGE SET "+"\\\\"+config.getPrimaryIpAddress()+Constants.ISPL_S4_PHOTO_PATH+ inning.getBatting_team().getTeamBadge() +"\\\\" + Constants.STRAIGHT_1024 + "\\\\"+player.getPhoto()+CricketUtil.PNG_EXTENSION+ "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide + "$Bowling_Performer$ImageDataGrp$Performer$img_Player"
+							+ "*TEXTURE*IMAGE SET "+"\\\\"+config.getPrimaryIpAddress()+Constants.ISPL_S4_PHOTO_PATH+ inning.getBowling_team().getTeamBadge() +"\\\\" + Constants.STRAIGHT_1024 + "\\\\"
+							+player.getPhoto()+CricketUtil.PNG_EXTENSION+ "\0", print_writers);
 				}
 				if(player.getSurname() != null) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide + "$Bowling_Performer$ImageDataGrp$Performer$NameBand$img_Text1$txt_PlayerFirstName"
