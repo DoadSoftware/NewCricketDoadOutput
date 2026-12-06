@@ -81,7 +81,7 @@ public class Animation
 		case Constants.ISPL_S4:
 			switch (whatToProcess.split(",")[0]) {
 			case "Control_F12": case "Shift_F12":
-			case "Alt_2": case "Alt_5": case "Alt_6": case "Alt_7": case "Alt_c":
+			case "Alt_2": case "Alt_5": case "Alt_6": case "Alt_7": case "Alt_c": case "Alt_e":
 				return Constants.INFO_BAR;
 
 			case "Shift_O": case "Control_k": case "k": case "g": case "y": case "Alt_p": case "o": case "t": case "Control_Shift_R": case "Control_Shift_F3":
@@ -399,6 +399,18 @@ public class Animation
 				this.infobar.setInfobar_status(Constants.TWO_LINER_INFOBAR);
 				break;
 				
+			case "Tab":
+				if(infobar.isRight_bottom_play() == false) {
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$SponsorSection$In_Out", "START");
+					infobar.setRight_bottom_play(true);
+				}else {
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$SponsorSection$In_Out", "CONTINUE");
+					TimeUnit.MILLISECONDS.sleep(1000);
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$SponsorSection", "SHOW 0.0");
+					infobar.setRight_bottom_play(false);
+				}
+				break;
+				
 			case "i":
 				if(infobar.isFreeHit_on_screen() == false) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$BaseIn$noname*TEXTURE*IMAGE SET " 
@@ -561,11 +573,18 @@ public class Animation
 				case "CURR_PARTNERSHIP":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$CurrentPartnership", "START");
 					break;
-				case "TARGET":
+				case "TARGET": case "EQUATION":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BigTarget", "START");
 					break;
 				case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
-					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Profile", "START");
+					switch(whatToProcess.split(",")[3].toUpperCase()) {
+					case "SINGLE_DATA":
+						processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Profile_Debut", "START");
+						break;
+					default:
+						processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Profile", "START");
+						break;
+					}
 					break;
 				}
 				
@@ -3716,8 +3735,12 @@ public class Animation
 				break;
 			case "F12": //Infobar
 				if(infobar.isInfobar_on_screen() == true) {
-					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials", "CONTINUE");
-//					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Normal", "CONTINUE");
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials$Out", "CONTINUE");
+					if(caption.this_infobarGfx.infobar.isResult_on_screen()) {
+						processAnimation(Constants.FRONT, print_writers, "anim_Infobar$NormalToResult", "CONTINUE");
+					}else {
+						processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Normal", "CONTINUE");
+					}					
 					infobar.setInfobar_on_screen(false);
 				}
 				this.whichGraphicOnScreen = "";
@@ -3765,11 +3788,18 @@ public class Animation
 				case "CURR_PARTNERSHIP":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$CurrentPartnership", "CONTINUE");
 					break;
-				case "TARGET":
+				case "TARGET": case "EQUATION":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BigTarget", "CONTINUE");
 					break;
 				case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
-					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Profile", "CONTINUE");
+					switch(whichGraphicOnScreen.split(",")[3].toUpperCase()) {
+					case "SINGLE_DATA":
+						processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Profile_Debut", "CONTINUE");
+						break;
+					default:
+						processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Profile", "CONTINUE");
+						break;
+					}
 					break;
 				}
 				
@@ -5659,11 +5689,18 @@ public class Animation
 					case "CURR_PARTNERSHIP":
 						processAnimation(Constants.FRONT, print_writers, "Change_LOF$CurrentPartnership", "START");
 						break;
-					case "TARGET":
+					case "TARGET": case "EQUATION":
 						processAnimation(Constants.FRONT, print_writers, "Change_LOF$BigTarget", "START");
 						break;
 					case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
-						processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile", "START");
+						switch(whichGraphicOnScreen.split(",")[3].toUpperCase()) {
+						case "SINGLE_DATA":
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile_Debut", "START");
+							break;
+						default:
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile", "START");
+							break;
+						}
 						break;
 					}
 					
@@ -5690,13 +5727,24 @@ public class Animation
 						case "CURR_PARTNERSHIP":
 							processAnimation(Constants.FRONT, print_writers, "Change_LOF$CurrentPartnership", "START");
 							break;
-						case "TARGET":
-							processAnimation(Constants.FRONT, print_writers, "Change_LOF$BigTarget", "START");
+						case "TARGET": case "EQUATION":
+							if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("TARGET") && 
+									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("EQUATION")) {
+								processAnimation(Constants.FRONT, print_writers, "Change_LOF$BigTarget", "START");
+							}
 							break;
 						case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
 							if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_PROFILE_CAREER") && 
 									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BAT_PROFILE_CAREER")) {
-								processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile", "START");
+								
+								switch(whatToProcess.split(",")[3].toUpperCase()) {
+								case "SINGLE_DATA":
+									processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile_Debut", "START");
+									break;
+								default:
+									processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile", "START");
+									break;
+								}
 							}
 							break;
 						}
@@ -7855,7 +7903,7 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section2", "SHOW 0.0");
 				break;
 				
-			case "Alt_1": case "Control_9":
+			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
 				if(caption.this_infobarGfx.infobar.getLast_lof_section() != null && !caption.this_infobarGfx.infobar.getLast_lof_section().isEmpty()) {
 					switch(caption.this_infobarGfx.infobar.getLast_lof_section()) {
 					case "TAPE_BALL_FULL":
@@ -7876,11 +7924,18 @@ public class Animation
 					case "CURR_PARTNERSHIP":
 						processAnimation(Constants.FRONT, print_writers, "Change_LOF$CurrentPartnership", "SHOW 0.0");
 						break;
-					case "TARGET":
+					case "TARGET": case "EQUATION":
 						processAnimation(Constants.FRONT, print_writers, "Change_LOF$BigTarget", "SHOW 0.0");
 						break;
 					case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
-						processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile", "SHOW 0.0");
+						switch(whichGraphicOnScreen.split(",")[3].toUpperCase()) {
+						case "SINGLE_DATA":
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile_Debut", "SHOW 0.0");
+							break;
+						default:
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile", "SHOW 0.0");
+							break;
+						}
 						break;
 					}
 					
@@ -7913,15 +7968,27 @@ public class Animation
 							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$CurrentPartnership", "SHOW 0.800");
 							processAnimation(Constants.FRONT, print_writers, "Change_LOF$CurrentPartnership", "SHOW 0.0");
 							break;
-						case "TARGET":
-							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BigTarget", "SHOW 0.800");
-							processAnimation(Constants.FRONT, print_writers, "Change_LOF$BigTarget", "SHOW 0.0");
+						case "TARGET": case "EQUATION":
+							if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("TARGET") && 
+									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("EQUATION")) {
+								processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BigTarget", "SHOW 0.800");
+								processAnimation(Constants.FRONT, print_writers, "Change_LOF$BigTarget", "SHOW 0.0");
+							}
 							break;
 						case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
 							if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_PROFILE_CAREER") && 
 									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BAT_PROFILE_CAREER")) {
-								processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Profile", "SHOW 0.800");
-								processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile", "SHOW 0.0");
+								
+								switch(whatToProcess.split(",")[3].toUpperCase()) {
+								case "SINGLE_DATA":
+									processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Profile_Debut", "SHOW 0.800");
+									processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile_Debut", "SHOW 0.0");
+									break;
+								default:
+									processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Profile", "SHOW 0.800");
+									processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile", "SHOW 0.0");
+									break;
+								}
 							}
 							break;
 						}
@@ -16870,11 +16937,18 @@ public class Animation
 		    				case "CURR_PARTNERSHIP":
 		    					previewCommands = previewCommands + " anim_LOF$In_Out$CurrentPartnership 0.800 anim_LOF$In_Out$CurrentPartnership$In 0.800";
 		    					break;
-		    				case "TARGET":
+		    				case "TARGET": case "EQUATION":
 		    					previewCommands = previewCommands + " anim_LOF$In_Out$BigTarget 0.800 anim_LOF$In_Out$BigTarget$In 0.800";
 		    					break;
 		    				case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
-		    					previewCommands = previewCommands + " anim_LOF$In_Out$Profile 0.800 anim_LOF$In_Out$Profile$In 0.800";
+		    					switch(whichGraphicOnScreen.split(",")[3].toUpperCase()) {
+		    					case "SINGLE_DATA":
+		    						previewCommands = previewCommands + " anim_LOF$In_Out$Profile_Debut 0.800 anim_LOF$In_Out$Profile_Debut$In 0.683";
+		    						break;
+		    					default:
+		    						previewCommands = previewCommands + " anim_LOF$In_Out$Profile 0.800 anim_LOF$In_Out$Profile$In 0.800";
+		    						break;
+		    					}
 		    					break;
 		    				}
 	                		break;
@@ -16907,11 +16981,18 @@ public class Animation
 	        					case "CURR_PARTNERSHIP":
 	        						previewCommands = previewCommands + " Change_LOF$CurrentPartnership 0.800 Change_LOF$CurrentPartnership$Change_Out 0.500 Change_LOF$CurrentPartnership$Change_In 0.800";
 	        						break;
-	        					case "TARGET":
+	        					case "TARGET": case "EQUATION":
 	        						previewCommands = previewCommands + " Change_LOF$BigTarget 0.800 Change_LOF$BigTarget$Change_Out 0.500 Change_LOF$BigTarget$Change_In 0.800";
 	        						break;
 	        					case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
-	        						previewCommands = previewCommands + " Change_LOF$Profile 0.800 Change_LOF$Profile$Change_Out 0.500 Change_LOF$Profile$Change_In 0.800";
+	        						switch(whichGraphicOnScreen.split(",")[3].toUpperCase()) {
+	        						case "SINGLE_DATA":
+	        							previewCommands = previewCommands + " Change_LOF$Profile_Debut 0.683 Change_LOF$Profile_Debut$Change_Out 0.500 Change_LOF$Profile_Debut$Change_In 0.683";
+	        							break;
+	        						default:
+	        							previewCommands = previewCommands + " Change_LOF$Profile 0.800 Change_LOF$Profile$Change_Out 0.500 Change_LOF$Profile$Change_In 0.800";
+	        							break;
+	        						}
 	        						break;
 	        					}
 	        					
@@ -16938,13 +17019,24 @@ public class Animation
 		        					case "CURR_PARTNERSHIP":
 		        						previewCommands = previewCommands + " Change_LOF$CurrentPartnership 0.800 Change_LOF$CurrentPartnership$Change_Out 0.500 Change_LOF$CurrentPartnership$Change_In 0.800";
 		        						break;
-		        					case "TARGET":
-		        						previewCommands = previewCommands + " Change_LOF$BigTarget 0.800 Change_LOF$BigTarget$Change_Out 0.500 Change_LOF$BigTarget$Change_In 0.800";
+		        					case "TARGET": case "EQUATION":
+		        						if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("TARGET") && 
+	        									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("EQUATION")) {
+		        							previewCommands = previewCommands + " Change_LOF$BigTarget 0.800 Change_LOF$BigTarget$Change_Out 0.500 Change_LOF$BigTarget$Change_In 0.800";
+	        							}
 		        						break;
 		        					case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
 		        						if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_PROFILE_CAREER") && 
 	        									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BAT_PROFILE_CAREER")) {
-		        							previewCommands = previewCommands + " Change_LOF$Profile 0.800 Change_LOF$Profile$Change_Out 0.500 Change_LOF$Profile$Change_In 0.800";
+		        							
+		        							switch(whatToProcess.split(",")[3].toUpperCase()) {
+			        						case "SINGLE_DATA":
+			        							previewCommands = previewCommands + " Change_LOF$Profile_Debut 0.683 Change_LOF$Profile_Debut$Change_Out 0.500 Change_LOF$Profile_Debut$Change_In 0.683";
+			        							break;
+			        						default:
+			        							previewCommands = previewCommands + " Change_LOF$Profile 0.800 Change_LOF$Profile$Change_Out 0.500 Change_LOF$Profile$Change_In 0.800";
+			        							break;
+			        						}
 	        							}
 		        						break;
 	        						}

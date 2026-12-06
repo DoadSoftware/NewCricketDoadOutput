@@ -296,6 +296,10 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 		case '=':
 			processCricketProcedures('ANIMATE-OUT-SECOND_PLAYING');
 			break;
+		case 'Tab':
+			processCricketProcedures("ANIMATE-IN-GRAPHICS", dataToProcess);
+			break;
+			
 		case '1': case '2': case '3': case '4':
 			if(session_match.setup.maxOvers > 0 && session_match.setup.matchType !='TEST'&& session_match.setup.matchType != 'FC' ){
 				switch (dataToProcess) {
@@ -3820,6 +3824,11 @@ function addItemsToList(whatToProcess,dataToProcess)
 								option = document.createElement('option');
 								option.value = 'TARGET';
 								option.text = 'Target';
+								select.appendChild(option);
+								
+								option = document.createElement('option');
+								option.value = 'EQUATION';
+								option.text = 'Equation';
 								select.appendChild(option);
 							}
 						}
@@ -10870,6 +10879,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 						break;
 					case 'ISPL_S4':
 						[['THIS_SERIES', 'THIS SERIES'],
+							['SINGLE_DATA', 'DEBUT'],
 							['ISPL S3', 'ISPL S3'],
 							['ISPL S2', 'ISPL S2'],
 							['ISPL S1', 'ISPL S1'],
@@ -11258,6 +11268,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 							break;
 						case 'ISPL_S4':
 							[['THIS_SERIES', 'THIS SERIES'],
+								['SINGLE_DATA', 'DEBUT'],
 								['THIS_SERIES_TAPE_BALL', 'THIS SERIES ISPL BALL'],
 								['ISPL S3', 'ISPL S3'],
 								['ISPL S2', 'ISPL S2'],
