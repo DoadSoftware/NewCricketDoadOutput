@@ -697,18 +697,13 @@ public class Animation
 				
 				processAnimation(Constants.FRONT, print_writers, "Anim_GooglySub$In_Out", "START");
 				this.whichGraphicOnScreen = whatToProcess.split(",")[0];
-				break;	
-			case "F5": case "F7": case "F9": case "F11": case "Control_F2":
-			case "Control_F5": case "Control_F9": case "Control_a":  case "Control_F3": case "Alt_k":
-			case "Shift_F3": case "u": case "d": case "e": case "Shift_F5": case "Shift_F9": case "Alt_F12":
-			case "Control_h": case "Shift_F6": case "Control_s": case "Control_f":  case "Shift_E": 
-			case "Alt_F8": case "F8": case "F10": case "a":
-				
+				break;
+			case "Alt_F8": case "F8": case "F10":
 				if(this.infobar.isInfobar_on_screen() == true) {
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Position_With_Graphics*"
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_NameSuper$Position_With_Graphics*"
 						+ "TRANSFORMATION*POSITION*X SET 180.0 \0",print_writers);
 				}else {
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Position_With_Graphics*"
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_NameSuper$Position_With_Graphics*"
 							+ "TRANSFORMATION*POSITION*X SET 0.0 \0",print_writers);
 				}
 				
@@ -718,6 +713,33 @@ public class Animation
 					TimeUnit.MILLISECONDS.sleep(500);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Toss_Bug$obj_Position_Y*"
 							+ "TRANSFORMATION*POSITION*Y SET 190.0 \0",print_writers);
+				}
+				
+				if(!infobar.getInfobar_status().equalsIgnoreCase(Constants.FORCED+Constants.SHRUNK_INFOBAR)) {
+					AnimateIn("ArrowLeft" + ",", print_writers, config); // Shrink infobar
+					TimeUnit.MILLISECONDS.sleep(1000);
+					infobar.setInfobar_status(Constants.SHRUNK_INFOBAR);
+				}
+				
+				if(audioenabled.equalsIgnoreCase("TRUE")) {
+					processAnimation(Constants.FRONT, print_writers, "Audio$In", "START");
+				}
+				
+				processAnimation(Constants.FRONT, print_writers, "Anim_LT_NameSuper", "START");
+				this.whichGraphicOnScreen = whatToProcess;
+				break;
+			case "F5": case "F7": case "F9": case "F11": case "Control_F2":
+			case "Control_F5": case "Control_F9": case "Control_a":  case "Control_F3": case "Alt_k":
+			case "Shift_F3": case "u": case "d": case "e": case "Shift_F5": case "Shift_F9": case "Alt_F12":
+			case "Control_h": case "Shift_F6": case "Control_s": case "Control_f":  case "Shift_E": 
+			case "a":
+				
+				if(this.infobar.isInfobar_on_screen() == true) {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Position_With_Graphics*"
+						+ "TRANSFORMATION*POSITION*X SET 180.0 \0",print_writers);
+				}else {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Position_With_Graphics*"
+							+ "TRANSFORMATION*POSITION*X SET 0.0 \0",print_writers);
 				}
 				
 				if(!infobar.getInfobar_status().equalsIgnoreCase(Constants.FORCED+Constants.SHRUNK_INFOBAR)) {
@@ -3878,12 +3900,27 @@ public class Animation
 				AnimateIn("ArrowUp,", print_writers, config); // Push infobar
 				this.whichGraphicOnScreen = "";
 				break;
+			
+			case "Alt_F8": case "F8": case "F10": 
+				processAnimation(Constants.FRONT, print_writers, "Anim_LT_NameSuper", "CONTINUE");
 				
+				if(!this.specialBugOnScreen.isEmpty()) {
+					processAnimation(Constants.FRONT, print_writers, "TossBugPosition", "CONTINUE REVERSE");
+				}
+				
+				if(!infobar.getInfobar_status().equalsIgnoreCase(Constants.FORCED+Constants.SHRUNK_INFOBAR)) {
+					TimeUnit.MILLISECONDS.sleep(1000);
+					AnimateIn("ArrowRight" + ",", print_writers, config); // Restore infobar
+					infobar.setInfobar_status(Constants.TWO_LINER_INFOBAR);
+				}
+				
+				this.whichGraphicOnScreen = "";
+				break;
 			case "F5": case "F7": case "F9": case "F11": case "Control_F2":
 			case "Control_F5": case "Control_F9": case "Control_a":  case "Control_F3": case "Alt_k":
 			case "Shift_F3": case "u": case "d": case "e": case "Shift_F5": case "Shift_F9": case "Alt_F12":
 			case "Control_h": case "Shift_F6": case "Control_s": case "Control_f":  case "Shift_E": 
-			case "Alt_F8": case "F8": case "F10": case "a":	case "Alt_Shift_F5":
+			case "a":	case "Alt_Shift_F5":
 				processAnimation(Constants.FRONT, print_writers, "Anim_Lower_Third", "CONTINUE");
 				
 				if(!this.specialBugOnScreen.isEmpty()) {
@@ -14134,6 +14171,8 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "Anim_Lower_Third", "SHOW 0.0");
 				processAnimation(Constants.FRONT, print_writers, "Anim_LtChange", "SHOW 0.0");
 				
+				processAnimation(Constants.FRONT, print_writers, "Anim_LT_NameSuper", "SHOW 0.0");
+				
 				processAnimation(Constants.FRONT, print_writers, "Anim_LT_HowOut", "SHOW 0.0");
 				processAnimation(Constants.FRONT, print_writers, "Anim_LT_LineUp", "SHOW 0.0");
 				
@@ -16500,6 +16539,9 @@ public class Animation
 							break;
 						case Constants.ISPL_S4:
 							switch(whatToProcess.split(",")[0]) {
+							case "F8": case "Alt_F8": case "F10":
+								previewCommands = "Shrink 0.500 Anim_LT_NameSuper 1.320 Anim_LT_NameSuper$in_Out 1.320 Anim_LT_NameSuper$in_Out$In 1.320";
+								break;
 							case "F6": case "Control_F6":
 								previewCommands = "Shrink 0.500 Anim_LT_HowOut 1.320 Anim_LT_HowOut$In_Out 1.320 Anim_LT_HowOut$In_Out$In 1.320";
 								break;
@@ -18852,6 +18894,7 @@ public class Animation
 						case "F1":  case "Control_Shift_A": case "F2": case "F4": case "Control_F11": case "Control_F7": case "Shift_F8":
 						case "Shift_K":	case "Control_p": case "Shift_F11": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x":
 						case "Control_c": case "Control_v": case "Shift_V": case "Control_F10": case "Shift_T": case "Control_Shift_F1": case "Shift_F10":
+						case "Control_Shift_F7":	
 							previewCommand = "Anim_Infobar$Push 0.500 anim_Fullframes$In_Out$Essentials$In 2.700 anim_Fullframes$In_Out$Header$In 2.700 "
 									+ "anim_Fullframes$In_Out$SubHeader$In 2.700 anim_Fullframes$In_Out$Footer$In 2.700";
 							break;
@@ -18885,6 +18928,9 @@ public class Animation
 						case "Shift_T": //Playing XI
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$PlayingXI$In 2.700";
 							break;
+						case "Control_Shift_F7":
+							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$LineUp_Single$In 2.700";
+							break;
 						case "Shift_F8":
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$LineUp_Image$In 2.700";
 							break;
@@ -18914,6 +18960,7 @@ public class Animation
 						switch(whatToProcess.split(",")[0]) {
 						case "F1": case "Control_Shift_A": case "F2": case "F4": case "Control_F11": case "Shift_T": case "Shift_F8": case "Shift_K":
 						case "Control_p": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_F7": case "Control_Shift_F1":
+						case "Control_Shift_F7":	
 							previewCommand = previewCommand + "Change$Header 1.300 Change$Header$Change_In 1.300 Change$Header$Change_Out 0.800 "
 									+ "Change$SubHeader 1.100 Change$SubHeader$Change_In 1.100 Change$SubHeader$Change_Out 0.500 "
 									+ "Change$Footer 1.300 Change$Footer$Change_In 1.300 Change$Footer$Change_Out 0.500";
@@ -18940,6 +18987,9 @@ public class Animation
 									break;
 								case "Shift_T":
 									previewCommand = previewCommand + " Change$PlayingXI 1.782 Change$PlayingXI$Change_Out 0.679 Change$PlayingXI$Change_In 1.782";
+									break;
+								case "Control_Shift_F7":
+									previewCommand = previewCommand + " Change$LineUp_Single 1.918 Change$LineUp_Single$Change_Out 0.734 Change$LineUp_Single$Change_In 1.918";
 									break;
 //								case "Shift_F8":
 //									previewCommand = previewCommand + " Change$LineUp_Image 1.940 Change$LineUp_Image$Change_Out 0.820 Change$LineUp_Image$Change_In 1.940";
@@ -18989,6 +19039,9 @@ public class Animation
 								case "Shift_T":
 									previewCommand = previewCommand + " Change$PlayingXI 1.782 Change$PlayingXI$Change_Out 0.679 Change$PlayingXI$Change_In 1.782";
 									break;
+								case "Control_Shift_F7":
+									previewCommand = previewCommand + " Change$LineUp_Single 1.918 Change$LineUp_Single$Change_Out 0.734 Change$LineUp_Single$Change_In 1.918";
+									break;	
 //								case "Shift_F8":
 //									previewCommand = previewCommand + " Change$LineUp_Image 1.940 Change$LineUp_Image$Change_Out 0.820 Change$LineUp_Image$Change_In 1.940";
 //									break;

@@ -2810,10 +2810,10 @@ function addItemsToList(whatToProcess,dataToProcess)
 	            option.text = 'Normal Summary';
 	            select.appendChild(option);
 	            
-				option = document.createElement('option');
+				/*option = document.createElement('option');
 	            option.value = 'photosummary';
 	            option.text = 'Photo Summary';
-	            select.appendChild(option);
+	            select.appendChild(option);*/
 				break;
 			default:
 				option = document.createElement('option');
@@ -9419,10 +9419,10 @@ function addItemsToList(whatToProcess,dataToProcess)
 		            option.text = 'Normal Summary';
 		            select.appendChild(option);
 		            
-					option = document.createElement('option');
+					/*option = document.createElement('option');
 		            option.value = 'photosummary';
 		            option.text = 'Photo Summary';
-		            select.appendChild(option);
+		            select.appendChild(option);*/
 		            
 		            select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 1)");
 					row.insertCell(cellCount).appendChild(select);
