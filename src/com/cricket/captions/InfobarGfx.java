@@ -1611,7 +1611,7 @@ public class InfobarGfx
 			Collections.sort(top_bowler_beststats, new CricketFunctions.PlayerBestStatsComparator());
 			Collections.sort(tapeBall_beststats, new CricketFunctions.PlayerBestStatsComparator());
 			
-			switch (infobar.getMiddle_section().toUpperCase()) {
+			switch (infobar.getLof_section().toUpperCase()) {
 			case "BAT_PROFILE_CAREER":
 				for(int j=0;j<= top_batsman_beststats.size()-1;j++) {
 					if(top_batsman_beststats.get(j).getPlayerId() == FirstPlayerId) {
@@ -1703,7 +1703,7 @@ public class InfobarGfx
 			}
 		}
 		else if(WhichProfile.equalsIgnoreCase("SINGLE_DATA")) {
-			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Profile$NameRoleGrp$"
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$ProfileDebut$NameRoleGrp$"
 					+ "Barlow-Condensed-Medium*GEOM*TEXT SET " + "ISPL SEASON 4" + "\0", print_writers);
 		}
 		

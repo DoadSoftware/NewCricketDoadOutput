@@ -10568,6 +10568,11 @@ function addItemsToList(whatToProcess,dataToProcess)
 					select.appendChild(option);
 					
 					option = document.createElement('option');
+					option.value = 'ISPL S3';
+					option.text = 'ISPL S3';
+					select.appendChild(option);
+					
+					option = document.createElement('option');
 					option.value = 'ISPL_CAREER';
 					option.text = 'ISPL CAREER';
 					select.appendChild(option);
@@ -11513,6 +11518,11 @@ function addItemsToList(whatToProcess,dataToProcess)
 					option = document.createElement('option');
 					option.value = 'ISPL S2';
 					option.text = 'ISPL S2';
+					select.appendChild(option);
+					
+					option = document.createElement('option');
+					option.value = 'ISPL S3';
+					option.text = 'ISPL S3';
 					select.appendChild(option);
 					
 					option = document.createElement('option');

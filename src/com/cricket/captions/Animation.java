@@ -95,7 +95,7 @@ public class Animation
 			case "Control_F7": case "Control_F10": case "Shift_K": case "Shift_D": case "p": case "Alt_F10": case "Control_F1": case "Control_p": case "Shift_P": case "Shift_Q": 
 			case "Control_F11": case "Control_Shift_F7": case "z": case "x": case "c": case "v": case "Alt_F11": case "Alt_z": case "Control_z": case "Control_x": 
 			case "r": case "Control_c": case "Control_v": case "Shift_V": case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_F5": case "Alt_Shift_F11":
-			case "Alt_x": case "Control_Shift_F8":
+			case "Alt_x": case "Control_Shift_F8": case "Control_Shift_F1": case "Control_Shift_F2":
 				return Constants.FULL_FRAMER;
 				
 			case "F5": case "F6": case "F7": case "F8": case "F9": case "F10": case "F11": case "Alt_F8": case "Control_F5": case "Control_F9": 
@@ -16633,16 +16633,24 @@ public class Animation
 						break;	
 					}
 				}
-				if(match.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.SUPER_OVER)) {
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/Overlays "
+				
+				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL_S4:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/gfx_Overlays "
 					    	+ "C:/Temp/Preview.tga " + previewCommands + " \0", print_writer);
-//					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/Overlays_SuperOver "
-//					    	+ "C:/Temp/Preview.tga " + previewCommands + " \0", print_writer);
-				}else {
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/Overlays "
-					    	+ "C:/Temp/Preview.tga " + previewCommands + " \0", print_writer);
+					break;
+				default:
+					if(match.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.SUPER_OVER)) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/Overlays "
+						    	+ "C:/Temp/Preview.tga " + previewCommands + " \0", print_writer);
+//						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/Overlays_SuperOver "
+//						    	+ "C:/Temp/Preview.tga " + previewCommands + " \0", print_writer);
+					}else {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/Overlays "
+						    	+ "C:/Temp/Preview.tga " + previewCommands + " \0", print_writer);
+					}
+					break;
 				}
-			    
 				break;
 			case Constants.LEGENDS: case Constants.ASSAM:
 				if(whichside == 1) {
@@ -17010,7 +17018,7 @@ public class Animation
 		    					previewCommands = previewCommands + " anim_LOF$In_Out$BigTarget 0.800 anim_LOF$In_Out$BigTarget$In 0.800";
 		    					break;
 		    				case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
-		    					switch(whichGraphicOnScreen.split(",")[3].toUpperCase()) {
+		    					switch(whatToProcess.split(",")[3].toUpperCase()) {
 		    					case "SINGLE_DATA":
 		    						previewCommands = previewCommands + " anim_LOF$In_Out$Profile_Debut 0.800 anim_LOF$In_Out$Profile_Debut$In 0.683";
 		    						break;
