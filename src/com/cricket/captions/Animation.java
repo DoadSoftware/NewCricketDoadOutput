@@ -5814,7 +5814,7 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "Anim_BugsChange$Text", "START");
 				break;
 			case "Shift_T": case "F1": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11": case "F2": case "Alt_F11":
-			case "Shift_F10": case "z": case "x": case "c": case "v": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1":
+			case "Shift_F10": case "z": case "x": case "c": case "v": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1": case "Control_Shift_F2": case "p":
 			
 				processAnimation(Constants.BACK, print_writers, "Change$Header", "START");
 				processAnimation(Constants.BACK, print_writers, "Change$SubHeader", "START");
@@ -5834,6 +5834,12 @@ public class Animation
 					break;
 				case "Control_Shift_F1":
 					processAnimation(Constants.BACK, print_writers, "Change$BattingPerformer", "START");
+					break;
+				case "Control_Shift_F2": 
+					processAnimation(Constants.BACK, print_writers, "Change$BowlingPerformer", "START");
+					break;
+				case "p":
+					processAnimation(Constants.BACK, print_writers, "Change$Standings", "START");
 					break;
 				case "F2":
 					processAnimation(Constants.BACK, print_writers, "Change$BowlingCard", "START");
@@ -5887,6 +5893,12 @@ public class Animation
 					break;
 				case "Control_Shift_F1":
 					processAnimation(Constants.BACK, print_writers, "Change$BattingPerformer", "START");
+					break;
+				case "Control_Shift_F2": 
+					processAnimation(Constants.BACK, print_writers, "Change$BowlingPerformer", "START");
+					break;
+				case "p":
+					processAnimation(Constants.BACK, print_writers, "Change$Standings", "START");
 					break;
 				case "F2":
 					processAnimation(Constants.BACK, print_writers, "Change$BowlingCard", "START");
@@ -8066,6 +8078,7 @@ public class Animation
 					break;
 			case "F1": case "Shift_T": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11":
 			case "F2": case "Alt_F11": case "Shift_F10": case "z": case "x": case "c": case "v": case "Alt_F5": case "Control_Shift_F1":
+			case "Control_Shift_F2": case "p":
 				switch(whatToProcess.split(",")[0]) {
 				case "F1":
 					if(caption.this_fullFramesGfx.WhichScoreCard.equalsIgnoreCase("NORMAL")) {
@@ -8086,6 +8099,14 @@ public class Animation
 				case "Control_Shift_F1":
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$BattingPerformer", "SHOW 2.700");
 					processAnimation(Constants.BACK, print_writers, "Change$BattingPerformer", "SHOW 0.0");
+					break;
+				case "Control_Shift_F2":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$BowlingPerformer", "SHOW 2.700");
+					processAnimation(Constants.BACK, print_writers, "Change$BowlingPerformer", "SHOW 0.0");
+					break;
+				case "p":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Standings", "SHOW 2.700");
+					processAnimation(Constants.BACK, print_writers, "Change$Standings", "SHOW 0.0");
 					break;
 				case "F2":
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$BowlingCard", "SHOW 2.700");
@@ -8151,6 +8172,12 @@ public class Animation
 					break;
 				case "Control_Shift_F1":
 					processAnimation(Constants.BACK, print_writers, "Change$BattingPerformer", "SHOW 0.0");
+					break;
+				case "Control_Shift_F2":
+					processAnimation(Constants.BACK, print_writers, "Change$BowlingPerformer", "SHOW 0.0");
+					break;
+				case "p":
+					processAnimation(Constants.BACK, print_writers, "Change$Standings", "SHOW 0.0");
 					break;
 				case "F2":
 					processAnimation(Constants.BACK, print_writers, "Change$BowlingCard", "SHOW 0.0");
@@ -18894,7 +18921,7 @@ public class Animation
 						case "F1":  case "Control_Shift_A": case "F2": case "F4": case "Control_F11": case "Control_F7": case "Shift_F8":
 						case "Shift_K":	case "Control_p": case "Shift_F11": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x":
 						case "Control_c": case "Control_v": case "Shift_V": case "Control_F10": case "Shift_T": case "Control_Shift_F1": case "Shift_F10":
-						case "Control_Shift_F7":	
+						case "Control_Shift_F7": case "Control_Shift_F2": case "p":
 							previewCommand = "Anim_Infobar$Push 0.500 anim_Fullframes$In_Out$Essentials$In 2.700 anim_Fullframes$In_Out$Header$In 2.700 "
 									+ "anim_Fullframes$In_Out$SubHeader$In 2.700 anim_Fullframes$In_Out$Footer$In 2.700";
 							break;
@@ -18912,6 +18939,12 @@ public class Animation
 							break;
 						case "Control_Shift_F1":
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$BattingPerformer$In 2.700";
+							break;
+						case "Control_Shift_F2":
+							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$BowlingPerformer$In 2.600";
+							break;
+						case "p":
+							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Standings$In 2.280";
 							break;
 						case "F2"://bowlingCard
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$BowlingCard$In 2.700 anim_Fullframes$In_Out$Footer$In 2.700";
@@ -18960,7 +18993,7 @@ public class Animation
 						switch(whatToProcess.split(",")[0]) {
 						case "F1": case "Control_Shift_A": case "F2": case "F4": case "Control_F11": case "Shift_T": case "Shift_F8": case "Shift_K":
 						case "Control_p": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_F7": case "Control_Shift_F1":
-						case "Control_Shift_F7":	
+						case "Control_Shift_F7": case "Control_Shift_F2": case "p":
 							previewCommand = previewCommand + "Change$Header 1.300 Change$Header$Change_In 1.300 Change$Header$Change_Out 0.800 "
 									+ "Change$SubHeader 1.100 Change$SubHeader$Change_In 1.100 Change$SubHeader$Change_Out 0.500 "
 									+ "Change$Footer 1.300 Change$Footer$Change_In 1.300 Change$Footer$Change_Out 0.500";
@@ -18971,6 +19004,12 @@ public class Animation
 									break;
 								case "Control_Shift_F1":
 									previewCommand = previewCommand + " Change$BattingPerformer 2.120 Change$BattingPerformer$Out 0.720 Change$BattingPerformer$Change_In 2.120";
+									break;
+								case "Control_Shift_F2":
+									previewCommand = previewCommand + " Change$BowlingPerformer 2.020 Change$BowlingPerformer$Out 0.700 Change$BowlingPerformer$Change_In 2.020";
+									break;
+								case "p":
+									previewCommand = previewCommand + " Change$BattingPerformer 1.680 Change$BattingPerformer$Out 0.680 Change$BattingPerformer$Change_In 1.680";
 									break;
 								case "F2":  
 									previewCommand = previewCommand + " Change$BowlingCard 2.020 Change$BowlingCard$Change_Out 0.700 Change$BowlingCard$Change_In 2.020";
