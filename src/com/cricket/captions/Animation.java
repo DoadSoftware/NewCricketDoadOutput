@@ -3855,6 +3855,8 @@ public class Animation
 				}
 				
 				this.whichGraphicOnScreen = "";
+				TimeUnit.MILLISECONDS.sleep(1000);
+				processAnimation(Constants.FRONT, print_writers, "Anim_LT_HowOut", "SHOW 0.0");
 				break;
 			case "Shift_I":
 				processAnimation(Constants.FRONT, print_writers, "Anim_GooglySub$In_Out", "CONTINUE");
@@ -3913,14 +3915,13 @@ public class Animation
 					AnimateIn("ArrowRight" + ",", print_writers, config); // Restore infobar
 					infobar.setInfobar_status(Constants.TWO_LINER_INFOBAR);
 				}
-				
+				TimeUnit.MILLISECONDS.sleep(1000);
+				processAnimation(Constants.FRONT, print_writers, "Anim_LT_NameSuper", "SHOW 0.0");
 				this.whichGraphicOnScreen = "";
 				break;
-			case "F5": case "F7": case "F9": case "F11": case "Control_F2":
-			case "Control_F5": case "Control_F9": case "Control_a":  case "Control_F3": case "Alt_k":
-			case "Shift_F3": case "u": case "d": case "e": case "Shift_F5": case "Shift_F9": case "Alt_F12":
-			case "Control_h": case "Shift_F6": case "Control_s": case "Control_f":  case "Shift_E": 
-			case "a":	case "Alt_Shift_F5":
+			case "F5": case "F7": case "F9": case "F11": case "Control_F2": case "Control_F5": case "Control_F9": case "Control_a":  
+			case "Control_F3": case "Alt_k": case "Shift_F3": case "u": case "d": case "e": case "Shift_F5": case "Shift_F9": case "Alt_F12":
+			case "Control_h": case "Shift_F6": case "Control_s": case "Control_f":  case "Shift_E": case "a":	case "Alt_Shift_F5":
 				processAnimation(Constants.FRONT, print_writers, "Anim_Lower_Third", "CONTINUE");
 				
 				if(!this.specialBugOnScreen.isEmpty()) {
@@ -3932,19 +3933,24 @@ public class Animation
 					AnimateIn("ArrowRight" + ",", print_writers, config); // Restore infobar
 					infobar.setInfobar_status(Constants.TWO_LINER_INFOBAR);
 				}
-				
+				TimeUnit.MILLISECONDS.sleep(1000);
+				processAnimation(Constants.FRONT, print_writers, "Anim_Lower_Third", "SHOW 0.0");
 				this.whichGraphicOnScreen = "";
 				break;
 			case "Alt_p":
 				if(this.specialBugOnScreen.equalsIgnoreCase(CricketUtil.TOSS)) {
 					processAnimation(Constants.FRONT, print_writers, "Anim_Toss_Bug", "CONTINUE");
 					this.specialBugOnScreen = "";
+					TimeUnit.MILLISECONDS.sleep(1000);
+					processAnimation(Constants.FRONT, print_writers, "Anim_Toss_Bug", "SHOW 0.0");
 				}
 				break;
 			case "y": case "g": case "Shift_F": case "Shift_O": case "Control_k": case "Shift_F4": case "h": case "k": case "Control_Shift_F3":
 			case "Control_Shift_R":	case "/": case "Control_y":
 				processAnimation(Constants.FRONT, print_writers, "Anim_Bugs$In_Out", "CONTINUE");
 				this.whichGraphicOnScreen = "";
+				TimeUnit.MILLISECONDS.sleep(1000);
+				processAnimation(Constants.FRONT, print_writers, "Anim_Bugs$In_Out", "SHOW 0.0");
 				break;
 			case "Shift_C":
 				processAnimation(Constants.FRONT, print_writers, "Anim_SixDistanceBug$In_Out", "CONTINUE");
@@ -3955,6 +3961,8 @@ public class Animation
 			case ".":
 				processAnimation(Constants.FRONT, print_writers, "Anim_ChallengeBug$In_Out", "CONTINUE");
 				this.whichGraphicOnScreen = "";
+				TimeUnit.MILLISECONDS.sleep(1000);
+				processAnimation(Constants.FRONT, print_writers, "Anim_ChallengeBug$In_Out", "SHOW 0.0");
 				break;
 			case "Control_Shift_F11":
 				processAnimation(Constants.FRONT, print_writers, "Anim_DRS_Bug$In_Out", "CONTINUE");

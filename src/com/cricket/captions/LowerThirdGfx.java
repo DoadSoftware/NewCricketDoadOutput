@@ -9622,15 +9622,14 @@ public class LowerThirdGfx
 			if(chnageOn) {
 				if(config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST)) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_GooglySub$PlayerGrp$PlayerImage$Side" + WhichSide + "$img_Player"
-							+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + team.getTeamName4() + "\\\\" + lowerThird.getBallsFacedText() 
+							+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + team.getTeamName4() + Constants.SMALL_512 + "\\\\" + lowerThird.getBallsFacedText()  
 							+ CricketUtil.PNG_EXTENSION + "\0", print_writers);
 				}else {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_GooglySub$PlayerGrp$PlayerImage$Side" + WhichSide + "$img_Player"
-							+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH + team.getTeamName4() 
-							+ "\\\\Blank" + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+							+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH + "\\\\Blank" + CricketUtil.PNG_EXTENSION + "\0", print_writers);
 					
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_GooglySub$PlayerGrp$PlayerImage$Side" + WhichSide + "$img_Player"
-							+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH + team.getTeamName4() 
+							+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH + team.getTeamName4() + Constants.SMALL_512
 							+ "\\\\" + lowerThird.getBallsFacedText() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
 				}
 				
@@ -9657,16 +9656,15 @@ public class LowerThirdGfx
 				
 				if(config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST)) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_GooglySub$PlayerGrp$PlayerImage$Side" + WhichSide + "$img_Player"
-							+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + team.getTeamName4() + "\\\\" + lowerThird.getSurName() 
+							+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + team.getTeamName4() + Constants.SMALL_512 + "\\\\" + lowerThird.getSurName() 
 							+ CricketUtil.PNG_EXTENSION + "\0", print_writers);
 				}else {
 					
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_GooglySub$PlayerGrp$PlayerImage$Side" + WhichSide + "$img_Player"
-							+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH + team.getTeamName4() 
-							+ "\\\\Blank" + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+							+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH + "\\\\Blank" + CricketUtil.PNG_EXTENSION + "\0", print_writers);
 					
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_GooglySub$PlayerGrp$PlayerImage$Side" + WhichSide + "$img_Player"
-							+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH + team.getTeamName4() 
+							+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH + team.getTeamName4() + Constants.SMALL_512
 							+ "\\\\" + lowerThird.getSurName() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
 				}
 				
@@ -9688,16 +9686,15 @@ public class LowerThirdGfx
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
 				if(config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST)) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_GooglySub$PlayerGrp$PlayerImage$Side" + (3-WhichSide) + "$img_Player"
-							+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + team.getTeamName4() + "\\\\" + lowerThird.getBallsFacedText() 
+							+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + team.getTeamName4() + Constants.SMALL_512 + "\\\\" + lowerThird.getBallsFacedText() 
 							+ CricketUtil.PNG_EXTENSION + "\0", print_writers);
 				}else {
 					
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_GooglySub$PlayerGrp$PlayerImage$Side" + (3-WhichSide) + "$img_Player"
-							+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH + team.getTeamName4() 
-							+ "\\\\Blank" + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+							+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH + "\\\\Blank" + CricketUtil.PNG_EXTENSION + "\0", print_writers);
 					
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_GooglySub$PlayerGrp$PlayerImage$Side" + (3-WhichSide) + "$img_Player"
-							+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH + team.getTeamName4() 
+							+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\" + Constants.ISPL_S4_PHOTO_PATH + team.getTeamName4() + Constants.SMALL_512
 							+ "\\\\" + lowerThird.getBallsFacedText() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
 				}
 				
