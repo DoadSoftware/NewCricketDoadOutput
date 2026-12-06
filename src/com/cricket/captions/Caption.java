@@ -343,7 +343,7 @@ public class Caption
 				this_fullFramesGfx.WhichType = whatToProcess.split(",")[3];
 				System.out.println("WHAT : "+captionWhichGfx);
 				switch (config.getBroadcaster()) {
-				case Constants.T20_MUMBAI:
+				case Constants.T20_MUMBAI: case Constants.ISPL_S4:
 					break;
 				case Constants.NPL: case Constants.MPL: case Constants.APL:
 					if(!this_anim.whichGraphicOnScreen.equalsIgnoreCase("F2") && !this_anim.whichGraphicOnScreen.equalsIgnoreCase("Control_Shift_F2")) {

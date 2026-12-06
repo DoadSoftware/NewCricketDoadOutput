@@ -722,7 +722,7 @@ public class Animation
 				break;
 				
 			case "Shift_T": case "F1": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11": 
-			case "F2": case "Alt_F11": case "Shift_F10": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1":
+			case "F2": case "Alt_F11": case "Shift_F10": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1":  case "Control_Shift_F2": case "p":
 				AnimateIn("ArrowDown,", print_writers, config); // Push infobar
 				TimeUnit.MILLISECONDS.sleep(500);
 				
@@ -748,6 +748,9 @@ public class Animation
 					}else {
 						processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$BatStyle3", "START");
 					}
+					break;
+				case "Control_Shift_F2":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$BowlingPerformer", "START");
 					break;
 				case "Control_Shift_F1":
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$BattingPerformer", "START");
@@ -784,6 +787,9 @@ public class Animation
 					break;
 				case "Alt_F5":
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$DoubleTeamManhattan", "START");
+					break;
+				case "p":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Standings", "START");
 					break;
 				}
 				processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Footer", "START");
@@ -3821,7 +3827,7 @@ public class Animation
 				break;
 				
 			case "Shift_T": case "F1": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11": case "F2": 
-			case "Alt_F11": case "Shift_F10": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1":
+			case "Alt_F11": case "Shift_F10": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1":  case "Control_Shift_F2": case "p":
 				processAnimation(Constants.BACK, print_writers, "Start_End", "CONTINUE");
 				processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Essentials", "CONTINUE");
 				processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Header", "CONTINUE");
