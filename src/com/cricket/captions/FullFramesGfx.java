@@ -10242,7 +10242,8 @@ public class FullFramesGfx
 				}
 				rowId1 = 0;
 				for (String str : new String[]{"EZ : EAST ZONE", "WZ : WEST ZONE", "NZ : NORTH ZONE", 
-						"SZ : SOUTH ZONE", "CZ : CENTRAL ZONE", "U19 : UNDER 19"}) {
+						"CN : CENTRAL NORTH","NW : NORTH WEST","SC : SOUTH CENTRAL",
+						"SE : SOUTH EAST","SW : SOUTH WEST"}) {
 				    rowId1++;
 				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
 				        + "$PlayingXI$Legend$ZoneLegend_" + rowId1 + "$txt_Legend*GEOM*TEXT SET " + str + "\0", print_writers);
