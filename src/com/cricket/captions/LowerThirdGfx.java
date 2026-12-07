@@ -3059,9 +3059,9 @@ public class LowerThirdGfx
 			break;
 		case Constants.ISPL_S4:
 			lowerThird = new LowerThird("", battingCard.getPlayer().getFirstname(), surName,outOrNot, String.valueOf(battingCard.getRuns()),
-					"", 2, "",inning.getBatting_team().getTeamName4(),new String[] {"BALLS","DOTS","FOURS","SIXES","S/R"},new String[] {String.valueOf(battingCard.getBalls()),
-					Count[0],String.valueOf(battingCard.getFours()),String.valueOf(battingCard.getSixes()),striktRate},null,null,
-					new String[] {"-517.0","-270.0","7.0","284.0","560.0","576"});
+					"", 2, "",inning.getBatting_team().getTeamName4(),new String[] {"BALLS","DOTS","FOURS","SIXES","NINES","S/R"},new String[] {String.valueOf(battingCard.getBalls()),
+					Count[0],String.valueOf(battingCard.getFours()),String.valueOf(battingCard.getSixes()),String.valueOf(battingCard.getNines()),striktRate},null,null,
+					new String[] {"-517.0","-319.0","-97.0","139.0","385.0","576"});
 			break;	
 		case Constants.NPL: case Constants.MPL: case Constants.APL:
 			lowerThird = new LowerThird("", battingCard.getPlayer().getFirstname(), surName,outOrNot, String.valueOf(battingCard.getRuns()),
@@ -16157,7 +16157,7 @@ public class LowerThirdGfx
 						
 						if (config.getPrimaryIpAddress().equalsIgnoreCase("LOCALHOST")) {
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
-									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + team.getTeamName4() + Constants.SMALL_512 + Constants.BLANK_IMG 
+									+ row_id + "$Image$img_Player*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOCAL_PHOTO_PATH + Constants.BLANK_IMG 
 									+ CricketUtil.PNG_EXTENSION + "\0", print_writers);
 							
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 

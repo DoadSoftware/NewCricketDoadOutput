@@ -95,7 +95,7 @@ public class Animation
 			case "Control_F7": case "Control_F10": case "Shift_K": case "Shift_D": case "p": case "Alt_F10": case "Control_F1": case "Control_p": case "Shift_P": case "Shift_Q": 
 			case "Control_F11": case "Control_Shift_F7": case "z": case "x": case "c": case "v": case "Alt_F11": case "Alt_z": case "Control_z": case "Control_x": 
 			case "r": case "Control_c": case "Control_v": case "Shift_V": case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_F5": case "Alt_Shift_F11":
-			case "Alt_x": case "Control_Shift_F8": case "Control_Shift_F1": case "Control_Shift_F2": case "Control_Alt_ṁ":
+			case "Alt_x": case "Control_Shift_F8": case "Control_Shift_F1": case "Control_Shift_F2": case "Control_Alt_k":
 				return Constants.FULL_FRAMER;
 				
 			case "F5": case "F6": case "F7": case "F8": case "F9": case "F10": case "F11": case "Alt_F8": case "Control_F5": case "Control_F9": 
@@ -14213,6 +14213,8 @@ public class Animation
 			processAnimation(Constants.BACK, print_writers, "Change", "SHOW 0.0");
 			processAnimation(Constants.BACK, print_writers, "anim_Target", "SHOW 0.0");
 			
+			processAnimation(Constants.BACK, print_writers, "anim_MatchIdImage", "SHOW 0.0");
+			
 			if(whatToProcess.contains("CLEAR-ALL")) {
 				
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar", "SHOW 0.0");
@@ -18968,6 +18970,9 @@ public class Animation
 							previewCommand = "anim_MatchId$In_Out 1.900 anim_MatchId$In_Out$Essentials 1.900 anim_MatchId$In_Out$Essentials$In 1.900 anim_MatchId$In_Out$Header 1.900 anim_MatchId$In_Out$Header$In 1.900 "
 									+ "anim_MatchId$In_Out$Logo 1.900 anim_MatchId$In_Out$Logo$In 1.900 anim_MatchId$In_Out$Footer 1.900 anim_MatchId$In_Out$Footer$In 1.900";
 							break;
+						case "Control_Alt_k":
+							previewCommand = "anim_MatchIdImage$In_Out 1.720 anim_MatchIdImage$In_Out$In 1.720 anim_MatchIdImage$In_Out$In$WipeStart 1.000";
+							break;	
 						case "Shift_D": // target
 							previewCommand = "anim_Target$In_Out 1.720 anim_Target$In_Out$In 1.720";
 							break;	
