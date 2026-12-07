@@ -95,7 +95,7 @@ public class Animation
 			case "Control_F7": case "Control_F10": case "Shift_K": case "Shift_D": case "p": case "Alt_F10": case "Control_F1": case "Control_p": case "Shift_P": case "Shift_Q": 
 			case "Control_F11": case "Control_Shift_F7": case "z": case "x": case "c": case "v": case "Alt_F11": case "Alt_z": case "Control_z": case "Control_x": 
 			case "r": case "Control_c": case "Control_v": case "Shift_V": case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_F5": case "Alt_Shift_F11":
-			case "Alt_x": case "Control_Shift_F8": case "Control_Shift_F1": case "Control_Shift_F2":
+			case "Alt_x": case "Control_Shift_F8": case "Control_Shift_F1": case "Control_Shift_F2": case "Control_Alt_ṁ":
 				return Constants.FULL_FRAMER;
 				
 			case "F5": case "F6": case "F7": case "F8": case "F9": case "F10": case "F11": case "Alt_F8": case "Control_F5": case "Control_F9": 
@@ -682,6 +682,13 @@ public class Animation
 				TimeUnit.MILLISECONDS.sleep(500);
 				processAnimation(Constants.BACK, print_writers, "Start_End", "START");
 				processAnimation(Constants.BACK, print_writers, "anim_MatchId$In_Out", "START");
+				this.whichGraphicOnScreen = whatToProcess;
+				break;
+			case "Control_Alt_k":	
+				AnimateIn("ArrowDown,", print_writers, config); // Push infobar
+				TimeUnit.MILLISECONDS.sleep(500);
+				processAnimation(Constants.BACK, print_writers, "Start_End", "START");
+				processAnimation(Constants.BACK, print_writers, "anim_MatchIdImage$In_Out", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
 			case "Shift_I":
@@ -3905,7 +3912,13 @@ public class Animation
 				AnimateIn("ArrowUp,", print_writers, config); // Push infobar
 				this.whichGraphicOnScreen = "";
 				break;
-			
+			case "Control_Alt_k":	
+				processAnimation(Constants.BACK, print_writers, "anim_MatchIdImage$In_Out", "CONTINUE");
+				processAnimation(Constants.BACK, print_writers, "Start_End", "CONTINUE");
+				TimeUnit.MILLISECONDS.sleep(500);
+				AnimateIn("ArrowUp,", print_writers, config); // Push infobar
+				this.whichGraphicOnScreen = "";
+				break;
 			case "Alt_F8": case "F8": case "F10": 
 				processAnimation(Constants.FRONT, print_writers, "Anim_LT_NameSuper", "CONTINUE");
 				

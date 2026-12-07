@@ -557,7 +557,7 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 					break;
 				 }
 				break;
-			case 'Control_F7': case 'm':
+			case 'Control_F7': case 'm': case 'Control_Alt_k': 
 				switch($('#selected_broadcaster').val().toUpperCase()){
 				case 'T20_MUMBAI':
 					addItemsToList(dataToProcess,null); 

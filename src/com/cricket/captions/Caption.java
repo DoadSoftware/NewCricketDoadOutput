@@ -769,6 +769,15 @@ public class Caption
 				
 				status = this_fullFramesGfx.populateFFMatchId(whichSide,whatToProcess.split(",")[0], matchAllData);
 				break;
+			case "Control_Alt_k": //Match id image
+				switch(config.getBroadcaster()) {
+				case Constants.T20_MUMBAI:
+					this_fullFramesGfx.WhichProfile = whatToProcess.split(",")[2];
+					break;
+				}
+				
+				status = this_fullFramesGfx.populateFFMatchIdImage(whichSide,whatToProcess.split(",")[0], matchAllData);
+				break;	
 			case "Control_Shift_M": //LT Match id
 				switch(config.getBroadcaster()) {
 				case Constants.T20_MUMBAI: 

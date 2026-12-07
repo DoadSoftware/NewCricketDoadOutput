@@ -1513,6 +1513,23 @@ public class FullFramesGfx
 			return status;
 		}
 	}
+	
+	public String populateFFMatchIdImage(int WhichSide, String whatToProcess, MatchAllData matchAllData) throws Exception
+	{
+		status = PopulateFfHeader(WhichSide, whatToProcess, matchAllData, 0);
+		if(status == Constants.OK) {
+			status = PopulateFfBody(WhichSide, whatToProcess, matchAllData, 0);
+			if(status == Constants.OK) {
+				this.numberOfRows = 11;
+				setFullFrameFooterPosition(WhichSide, 4, whatToProcess);
+				return PopulateFfFooter(WhichSide, whatToProcess, matchAllData, 0);
+			} else {
+				return status;
+			}
+		} else {
+			return status;
+		}
+	}
 	public String populateMatchStatsSummary(int WhichSide, String whatToProcess, MatchAllData matchAllData, int WhichInning) throws Exception
 	{
 		ground = Grounds.stream().filter(grnd -> grnd.getFullname().contains(matchAllData.getSetup().getVenueName())).findAny().orElse(null);
@@ -10066,7 +10083,7 @@ public class FullFramesGfx
 				break;
 			}
 			break;
-		case "m": case "Control_m": //MATCH PROMO
+		case "m": case "Control_m": case "Control_Alt_k": //MATCH PROMO // image 
 			return matchIdentAndPromoBody(WhichSide, whatToProcess, matchAllData);
 		}
 		return Constants.OK;
@@ -45387,6 +45404,11 @@ public class FullFramesGfx
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Header$Side" + WhichSide + 
 					"$txt_SubHeader*GEOM*TEXT SET "+ matchAllData.getSetup().getMatchIdent() +"\0", print_writers);
 			break;
+		case "Control_Alt_k":
+			//header
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchIdImage$Main$Header$txt_SubHeader"
+					+ "*GEOM*TEXT SET "+ matchAllData.getSetup().getMatchIdent() +"\0", print_writers);
+			break;	
 		case "Shift_F11":
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Header$Side" + WhichSide + 
 					"$Select_HeaderType*FUNCTION*Omo*vis_con SET 4\0", print_writers);
@@ -49032,6 +49054,65 @@ public class FullFramesGfx
 	}
 	private String matchIdentAndPromoBody(int WhichSide, String whatToProcess, MatchAllData matchAllData) throws NumberFormatException, ParseException {
 		switch(whatToProcess) {
+		 case "Control_Alt_k":
+			 switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL_S4:
+					logo_name = matchAllData.getSetup().getHomeTeam().getTeamBadge();
+					color_name = matchAllData.getSetup().getHomeTeam().getTeamBadge();
+					
+					logo_name1 = matchAllData.getSetup().getAwayTeam().getTeamBadge();
+					color_name1 = matchAllData.getSetup().getAwayTeam().getTeamBadge();
+//					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Footer$Side" + WhichSide + "$txt_Footer*GEOM*TEXT SET " 
+//							+ "FROM LALBHAI CONTRACTOR STADIUM, SURAT" + "\0", print_writers);
+					
+					//Home
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchIdImage$Main$Logos$Team1$img_TeamLogo"
+							+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH +  logo_name + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchIdImage$Main$Logos$Team1$img_TeamLogoShadow"
+							+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH +  logo_name + "\0", print_writers);
+					
+					//Away
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchIdImage$Main$Logos$Team2$img_TeamLogo"
+							+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH +  logo_name1 + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchIdImage$Main$Logos$Team2$img_TeamLogoShadow"
+							+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH +  logo_name1 + "\0", print_writers);
+							
+					//footer
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchIdImage$Main$Footer$txt_Footer"
+							+ "*GEOM*TEXT SET LIVE FROM " + matchAllData.getSetup().getVenueName() + "\0", print_writers);
+					
+					for(Player hs : matchAllData.getSetup().getHomeSquad()) {
+						if(hs.getCaptainWicketKeeper() != null && !hs.getCaptainWicketKeeper().isEmpty() && 
+								!hs.getCaptainWicketKeeper().equalsIgnoreCase(CricketUtil.WICKET_KEEPER)) {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchIdImage$Main$PlayerImage$Team1$img_PlayerShadow*TEXTURE*IMAGE SET " 
+									+ (config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST) ? Constants.ISPL_S4_LOCAL_PHOTO_PATH : "\\\\" + config.getPrimaryIpAddress() 
+									+ "\\\\" + Constants.ISPL_PHOTO_PATH) + Constants.STRAIGHT_1024 
+									+ matchAllData.getSetup().getHomeTeam().getTeamName4() + "\\\\" + hs.getPhoto() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchIdImage$Main$PlayerImage$Team1$img_Player*TEXTURE*IMAGE SET " 
+									+ (config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST) ? Constants.ISPL_S4_LOCAL_PHOTO_PATH : "\\\\" + config.getPrimaryIpAddress() 
+									+ "\\\\" + Constants.ISPL_PHOTO_PATH) + Constants.STRAIGHT_1024 
+									+ matchAllData.getSetup().getHomeTeam().getTeamName4() + "\\\\" + hs.getPhoto() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+						}
+					}
+					for(Player as : matchAllData.getSetup().getAwaySquad()) {
+						if(as.getCaptainWicketKeeper() != null && !as.getCaptainWicketKeeper().isEmpty() && 
+								!as.getCaptainWicketKeeper().equalsIgnoreCase(CricketUtil.WICKET_KEEPER)) {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchIdImage$Main$PlayerImage$Team1$img_PlayerShadow*TEXTURE*IMAGE SET " 
+									+ (config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST) ? Constants.ISPL_S4_LOCAL_PHOTO_PATH : "\\\\" + config.getPrimaryIpAddress() 
+									+ "\\\\" + Constants.ISPL_PHOTO_PATH) + Constants.STRAIGHT_1024 
+									+ matchAllData.getSetup().getAwayTeam().getTeamName4() + "\\\\" + as.getPhoto() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchIdImage$Main$PlayerImage$Team1$img_Player*TEXTURE*IMAGE SET " 
+									+ (config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST) ? Constants.ISPL_S4_LOCAL_PHOTO_PATH : "\\\\" + config.getPrimaryIpAddress() 
+									+ "\\\\" + Constants.ISPL_PHOTO_PATH) + Constants.STRAIGHT_1024 
+									+ matchAllData.getSetup().getAwayTeam().getTeamName4() + "\\\\" + as.getPhoto() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
+						}
+						}
+					
+					break;
+			 }
+			 break;
 		case "m": //MATCH Ident
 			switch (config.getBroadcaster().toUpperCase()) {
 			case Constants.T20_MUMBAI:
