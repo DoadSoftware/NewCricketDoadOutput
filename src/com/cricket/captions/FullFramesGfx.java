@@ -16854,21 +16854,31 @@ public class FullFramesGfx
 						how_out_txt = CricketFunctions.processHowOutText("FOUR-PART-HOW-OUT", bc);
 //						System.out.println("how_out_txt = " + how_out_txt);
 						if(how_out_txt != null && how_out_txt.split("|").length >= 4) {
-							System.out.println(how_out_txt);
-							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-									+ "$BattingCard$BattingData$Row" + rowId + containerName + "$Data$HowOut1$txt_HowOut*GEOM*TEXT SET " + 
-									how_out_txt.split("\\|")[0].trim() + "\0", print_writers);
-							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-									+ "$BattingCard$BattingData$Row" + rowId + containerName + "$Data$HowOut2$txt_HowOut*GEOM*TEXT SET " + 
-									how_out_txt.split("\\|")[2].trim() + "\0", print_writers);
-							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-									+ "$BattingCard$BattingData$Row" + rowId + containerName + "$Data$HowOut2$txt_BowlerName*GEOM*TEXT SET " + 
-									how_out_txt.split("\\|")[3].trim() + "\0", print_writers);
-							
-							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-									+ "$BattingCard$BattingData$Row" + rowId + containerName + "$Data$HowOut1$txt_FielderName*GEOM*TEXT SET " + 
-									how_out_txt.split("\\|")[1].trim().replace("substitute", "sub") + "\0", print_writers);
-							
+							if(how_out_txt.contains("timed out")) {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+										+ "$BattingCard$BattingData$Row" + rowId + containerName + "$Data$HowOut1$txt_HowOut*GEOM*TEXT SET " + "" + "\0", print_writers);
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+										+ "$BattingCard$BattingData$Row" + rowId + containerName + "$Data$HowOut2$txt_HowOut*GEOM*TEXT SET " + "" + "\0", print_writers);
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+										+ "$BattingCard$BattingData$Row" + rowId + containerName + "$Data$HowOut2$txt_BowlerName*GEOM*TEXT SET " + "" + "\0", print_writers);
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+										+ "$BattingCard$BattingData$Row" + rowId + containerName + "$Data$HowOut1$txt_FielderName*GEOM*TEXT SET " 
+										+ how_out_txt.split("\\|")[0].trim() + "\0", print_writers);
+							}else {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+										+ "$BattingCard$BattingData$Row" + rowId + containerName + "$Data$HowOut1$txt_HowOut*GEOM*TEXT SET " + 
+										how_out_txt.split("\\|")[0].trim() + "\0", print_writers);
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+										+ "$BattingCard$BattingData$Row" + rowId + containerName + "$Data$HowOut2$txt_HowOut*GEOM*TEXT SET " + 
+										how_out_txt.split("\\|")[2].trim() + "\0", print_writers);
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+										+ "$BattingCard$BattingData$Row" + rowId + containerName + "$Data$HowOut2$txt_BowlerName*GEOM*TEXT SET " + 
+										how_out_txt.split("\\|")[3].trim() + "\0", print_writers);
+								
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+										+ "$BattingCard$BattingData$Row" + rowId + containerName + "$Data$HowOut1$txt_FielderName*GEOM*TEXT SET " + 
+										how_out_txt.split("\\|")[1].trim().replace("substitute", "sub") + "\0", print_writers);
+							}
 							
 						}else {
 							switch (bc.getStatus().toUpperCase()) {

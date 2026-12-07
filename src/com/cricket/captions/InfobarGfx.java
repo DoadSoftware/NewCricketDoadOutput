@@ -2731,11 +2731,11 @@ public class InfobarGfx
 					break;
 				case Constants.ISPL_S4:
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Speed$Speed$Normal$txt_SpeedValue"
-							+ "*GEOM*TEXT SET " + text_to_return + "\0", print_writers);
+							+ "*ANIMATION*KEY*$c1*VALUE SET " + text_to_return + "\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Speed$Speed$Normal$txt_SpeedUnit"
 							+ "*GEOM*TEXT SET " + "KPH" + "\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Speed$Speed$Special$txt_SpeedValue"
-							+ "*GEOM*TEXT SET " + text_to_return + "\0", print_writers);
+							+ "*ANIMATION*KEY*$c1*VALUE SET " + text_to_return + "\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Speed$Speed$Special$txt_SpeedUnit"
 							+ "*GEOM*TEXT SET " + "KPH" + "\0", print_writers);
 					break;
@@ -3449,6 +3449,8 @@ public class InfobarGfx
 				if(bowlingCard != null) {
 					bowler_id = bowlingCard.getPlayerId();
 				}
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Speed$Speed$select_SpeedType"
+						+ "*FUNCTION*Omo*vis_con SET 0\0",print_writers);
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$PwerPlay$txt_PowerPlay*GEOM*TEXT SET POWERPLAY\0", print_writers);
 				
