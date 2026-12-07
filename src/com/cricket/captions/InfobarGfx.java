@@ -116,6 +116,7 @@ public class InfobarGfx
 	public List<BestStats> top_bowler_beststats = new ArrayList<BestStats>();
 	public List<BestStats> tapeBall_beststats = new ArrayList<BestStats>();
 	public TargetData this_targetData = new TargetData();
+	private final Map<String, Boolean> lastLowLightState = new HashMap<>();
 	
 	public Player player;
 	public Statistics stat;
@@ -229,6 +230,13 @@ public class InfobarGfx
 							}
 							
 							populateVizInfobarMiddleSection(false,print_writers, matchAllData, 1);
+							
+							if(infobar.getLast_full_section() != null && !infobar.getLast_full_section().isEmpty()) {
+								populateFullSection(true, print_writers, matchAllData, 1);
+							}
+							if(infobar.getLast_right_full_section() != null && !infobar.getLast_right_full_section().isEmpty()) {
+								populateVizInfobarRightFullSection(true, print_writers, matchAllData, 1, 1);
+							}
 						}
 					}
 				}
@@ -5908,10 +5916,18 @@ public class InfobarGfx
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$OutForSection3$BowlerData$DataForSpecialOver$Side" + WhichSide 
 					+ "$txt_Balls*GEOM*TEXT SET " + CricketFunctions.OverBalls(bowlingCard.getOvers(), bowlingCard.getBalls()) + "\0", print_writers);
 			
-			if(bowlingCard.getStatus().equalsIgnoreCase(CricketUtil.CURRENT + CricketUtil.BOWLER)) {
-				this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Bowler_LowLight", "SHOW 0.0");
-			} else {
-				this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Bowler_LowLight", "SHOW 0.500");
+			boolean isCurrentBowler = bowlingCard.getStatus().equalsIgnoreCase(CricketUtil.CURRENT + CricketUtil.BOWLER);
+			String stateKey = String.valueOf(WhichSide);   // track each side separately
+			Boolean previousState = lastLowLightState.get(stateKey);
+
+			// Fire only on first time or when the state has changed
+			if (previousState == null || previousState != isCurrentBowler) {
+			    if (isCurrentBowler) {
+			        this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Bowler_LowLight", "SHOW 0.0");
+			    } else {
+			        this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Bowler_LowLight", "START");
+			    }
+			    lastLowLightState.put(stateKey, isCurrentBowler);
 			}
 			break;
 		case Constants.VIDARBHA: case Constants.ODISHA:
@@ -10317,11 +10333,15 @@ public class InfobarGfx
 								+ "Figures_Grp$txt_Figures*GEOM*TEXT SET " + inning.getTotalFours() + "\0", print_writers);
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Boundaries$BottomText$Six_Grp$"
 								+ "Figures_Grp$txt_Figures*GEOM*TEXT SET " + inning.getTotalSixes() + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Boundaries$BottomText$NIne_Grp$"
+								+ "Figures_Grp$txt_Figures*GEOM*TEXT SET " + inning.getTotalNines() + "\0", print_writers);
 						
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Boundaries$BottomText$Fours_Grp$"
 								+ "Header_Grp$txt_Head*GEOM*TEXT SET " + "FOUR" + CricketFunctions.Plural(inning.getTotalFours()).toUpperCase() + "\0", print_writers);
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Boundaries$BottomText$Six_Grp$"
 								+ "Header_Grp$txt_Head*GEOM*TEXT SET " + (inning.getTotalSixes() == 1 ? "SIX" : "SIXES") + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Boundaries$BottomText$NIne_Grp$"
+								+ "Header_Grp$txt_Head*GEOM*TEXT SET " + "NINE" + CricketFunctions.Plural(inning.getTotalNines()).toUpperCase() + "\0", print_writers);
 						break;
 					case "BALLS_SINCE_LAST_BOUNDARY":
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Section3$Side" + WhichSide + "$Select_DataType"
@@ -21358,7 +21378,7 @@ public class InfobarGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Analytics$Side" + WhichSide + "$Equation$TopLine$fig_Runs"
 							+ "*GEOM*TEXT SET " + CricketFunctions.GetTargetData(matchAllData).getRemaningRuns() + "\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Analytics$Side" + WhichSide + "$Equation$TopLine$txt_Runs"
-							+ "*GEOM*TEXT SET " + "RUN" + CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase()  + "\0", print_writers);
+							+ "*GEOM*TEXT SET " + "RUN" + CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " FROM"  + "\0", print_writers);
 					
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Analytics$Side" + WhichSide + "$Equation$TopLine$fig_Balls"
 							+ "*GEOM*TEXT SET " + CricketFunctions.GetTargetData(matchAllData).getRemaningBall() + "\0", print_writers);

@@ -3770,6 +3770,9 @@ public class Animation
 				caption.this_infobarGfx.infobar.setInfobar_status("");
 				caption.this_infobarGfx.infobar.setResult_on_screen(false);
 				
+				caption.this_infobarGfx.infobar.setSpecial_section("");
+				caption.this_infobarGfx.infobar.setLast_special_section("");
+				
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar", "SHOW 0.0");
 				break;
 				
@@ -3933,9 +3936,9 @@ public class Animation
 					AnimateIn("ArrowRight" + ",", print_writers, config); // Restore infobar
 					infobar.setInfobar_status(Constants.TWO_LINER_INFOBAR);
 				}
+				this.whichGraphicOnScreen = "";
 				TimeUnit.MILLISECONDS.sleep(1000);
 				processAnimation(Constants.FRONT, print_writers, "Anim_Lower_Third", "SHOW 0.0");
-				this.whichGraphicOnScreen = "";
 				break;
 			case "Alt_p":
 				if(this.specialBugOnScreen.equalsIgnoreCase(CricketUtil.TOSS)) {

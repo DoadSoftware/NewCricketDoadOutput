@@ -10883,12 +10883,12 @@ function addItemsToList(whatToProcess,dataToProcess)
 						].forEach(([value, text]) => addOption(value, text));
 						break;
 					case 'ISPL_S4':
-						[['THIS_SERIES', 'THIS SERIES'],
+						[['ISPL_CAREER', 'ISPL CAREER'],
+							['THIS_SERIES', 'THIS SERIES'],
 							['SINGLE_DATA', 'DEBUT'],
 							['ISPL S3', 'ISPL S3'],
 							['ISPL S2', 'ISPL S2'],
 							['ISPL S1', 'ISPL S1'],
-							['ISPL_CAREER', 'ISPL CAREER']
 						].forEach(([value, text]) => addOption(value, text));
 						break;
 					case 'ISPL':
@@ -11272,13 +11272,13 @@ function addItemsToList(whatToProcess,dataToProcess)
 							].forEach(([value, text]) => addOption(value, text));
 							break;
 						case 'ISPL_S4':
-							[['THIS_SERIES', 'THIS SERIES'],
+							[['ISPL_CAREER', 'ISPL CAREER'], 
+								['THIS_SERIES', 'THIS SERIES'],
 								['SINGLE_DATA', 'DEBUT'],
 								['THIS_SERIES_TAPE_BALL', 'THIS SERIES ISPL BALL'],
 								['ISPL S3', 'ISPL S3'],
 								['ISPL S2', 'ISPL S2'],
 								['ISPL S1', 'ISPL S1'],
-								['ISPL_CAREER', 'ISPL CAREER']
 							].forEach(([value, text]) => addOption(value, text));
 							break;
 						case 'ISPL':
@@ -11511,6 +11511,11 @@ function addItemsToList(whatToProcess,dataToProcess)
 					break;
 				case 'ISPL': case 'ISPL_S4':
 					option = document.createElement('option');
+					option.value = 'ISPL_CAREER';
+					option.text = 'ISPL CAREER';
+					select.appendChild(option);	
+				
+					option = document.createElement('option');
 					option.value = 'ISPL S1';
 					option.text = 'ISPL S1';
 					select.appendChild(option);
@@ -11523,11 +11528,6 @@ function addItemsToList(whatToProcess,dataToProcess)
 					option = document.createElement('option');
 					option.value = 'ISPL S3';
 					option.text = 'ISPL S3';
-					select.appendChild(option);
-					
-					option = document.createElement('option');
-					option.value = 'ISPL_CAREER';
-					option.text = 'ISPL CAREER';
 					select.appendChild(option);
 					break;
 				case 'AFG-T20':			
