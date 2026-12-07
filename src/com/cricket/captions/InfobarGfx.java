@@ -2392,9 +2392,6 @@ public class InfobarGfx
 		switch(config.getBroadcaster()) {
 		case Constants.ISPL_S4:
 			if(is_this_updating == false) {
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Speed$Speed$select_SpeedType"
-						+ "*FUNCTION*Omo*vis_con SET 1\0",print_writers);
-				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$OutForAnalytics$SpecialOver$Data_Group$select_DataType"
 						+ "*FUNCTION*Omo*vis_con SET 0\0",print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$OutForAnalytics$SpecialOver$Header$txt_Head1"
@@ -2730,12 +2727,20 @@ public class InfobarGfx
 //							+ "$KPH$img_Highlight*ACTIVE SET 0\0", print_writers);
 					break;
 				case Constants.ISPL_S4:
+					if(infobar.getSpecial_section() != null && !infobar.getSpecial_section().isEmpty()) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Speed$Speed$select_SpeedType"
+								+ "*FUNCTION*Omo*vis_con SET 1\0",print_writers);
+					}else {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Speed$Speed$select_SpeedType"
+								+ "*FUNCTION*Omo*vis_con SET 0\0",print_writers);
+					}
+					
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Speed$Speed$Normal$txt_SpeedValue"
 							+ "*ANIMATION*KEY*$c1*VALUE SET " + text_to_return + "\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Speed$Speed$Normal$txt_SpeedUnit"
 							+ "*GEOM*TEXT SET " + "KPH" + "\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Speed$Speed$Special$txt_SpeedValue"
-							+ "*ANIMATION*KEY*$c1*VALUE SET " + text_to_return + "\0", print_writers);
+							+ "*ANIMATION*KEY*$c2*VALUE SET " + text_to_return + "\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Speed$Speed$Special$txt_SpeedUnit"
 							+ "*GEOM*TEXT SET " + "KPH" + "\0", print_writers);
 					break;

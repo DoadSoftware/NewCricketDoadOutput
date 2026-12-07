@@ -969,6 +969,128 @@ public class BugsAndMiniGfx
 	}
 	public String populatePopupSubSideData(int WhichSide, String whatToProcess, MatchAllData matchAllData) throws InterruptedException {
 		switch (config.getBroadcaster().toUpperCase()) {
+		case Constants.ISPL_S4:
+			switch (whatToProcess.split(",")[0]) {
+			case "Control_Shift_U_change_on": 
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$Header$txt_Header*GEOM*TEXT SET " 
+						+ battingCard.getPlayer().getTicker_name() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Base$img_Base1*TEXTURE*IMAGE SET " 
+						+ Constants.ISPL_S4_BASE1 + Teams.get(battingCard.getPlayer().getTeamId() -1).getTeamBadge() + "\0", print_writers);
+				
+				switch (whatToProcess.split(",")[3].toUpperCase()) {
+				case "SCORE":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$SubHeader$Side" + WhichSide 
+							+ "$txt_Header*GEOM*TEXT SET " + "THIS MATCH" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Score*GEOM*TEXT SET " 
+							+ battingCard.getRuns() + (battingCard.getStatus().equalsIgnoreCase(CricketUtil.NOT_OUT)?"*":"") + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Balls*GEOM*TEXT SET " 
+							+ battingCard.getBalls() + " BALL" + CricketFunctions.Plural(battingCard.getBalls()).toUpperCase() + "\0", print_writers);
+					TimeUnit.MILLISECONDS.sleep(500);
+					break;
+
+				case "STRIKERATE":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$SubHeader$Side" + WhichSide 
+							+ "$txt_Header*GEOM*TEXT SET " + "THIS MATCH" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Score*GEOM*TEXT SET " 
+							+ CricketFunctions.generateStrikeRate(battingCard.getRuns(), battingCard.getBalls(), 1) + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Balls*GEOM*TEXT SET " 
+							+ "STRIKE RATE" + "\0", print_writers);
+					TimeUnit.MILLISECONDS.sleep(500);
+					break;
+					
+				case "BOUNDARY_PERCENT":
+
+				    int fours = battingCard.getFours();
+				    int sixes = battingCard.getSixes();
+				    int nines = battingCard.getNines();
+				    int totalRuns = battingCard.getRuns();
+
+				    int boundaryRuns = (fours * 4) + (sixes * 6) + (nines * 9);
+
+				    double boundaryPercent = 0;
+
+				    if (totalRuns > 0) {
+				        boundaryPercent = (boundaryRuns * 100.0) / totalRuns;
+				    }
+				    
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$SubHeader$Side" + WhichSide 
+							+ "$txt_Header*GEOM*TEXT SET " + "THIS MATCH" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Score*GEOM*TEXT SET " 
+							+ String.format("%.0f", boundaryPercent) + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Balls*GEOM*TEXT SET " 
+							+ "BOUNDARY %" + "\0", print_writers);
+				    TimeUnit.MILLISECONDS.sleep(500);
+				    break;
+				    	
+				 case "BOUNDARY":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$SubHeader$Side" + WhichSide 
+								+ "$txt_Header*GEOM*TEXT SET " + "THIS MATCH" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Score*GEOM*TEXT SET " 
+								+ battingCard.getFours() + "/" + battingCard.getSixes() + "/" + battingCard.getNines() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Balls*GEOM*TEXT SET " 
+								+ "4s/6s/9s" + "\0", print_writers);
+					TimeUnit.MILLISECONDS.sleep(500);
+					break;	
+				}
+				break;
+			case "Control_Shift_V_change_on":
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$Header$txt_Header*GEOM*TEXT SET " 
+						+ bowlingCard.getPlayer().getTicker_name() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Base$img_Base1*TEXTURE*IMAGE SET " 
+						+ Constants.ISPL_S4_BASE1 + Teams.get(bowlingCard.getPlayer().getTeamId() -1).getTeamBadge() + "\0", print_writers);
+				
+				switch (whatToProcess.split(",")[3].toUpperCase()) {
+				
+				case "DOT_PERCENT":
+
+				    String[] Count = CricketFunctions.getScoreTypeData(CricketUtil.BOWLER, matchAllData, inning.getInningNumber(),
+				            bowlingCard.getPlayerId(),"-",matchAllData.getEventFile().getEvents()).split("-");
+
+				    int dotBalls = Integer.parseInt(Count[0]);
+
+				    int totalBallsBowled = (bowlingCard.getOvers() * 6) + bowlingCard.getBalls();
+
+				    double dotPercent = 0;
+
+				    if (totalBallsBowled > 0) {
+				        dotPercent = (dotBalls * 100.0) / totalBallsBowled;
+				    }
+				    
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$SubHeader$Side" + WhichSide 
+							+ "$txt_Header*GEOM*TEXT SET " + "THIS MATCH" + "\0", print_writers);
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Score*GEOM*TEXT SET " 
+							+ String.format("%.0f", dotPercent) + "\0", print_writers);
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Balls*GEOM*TEXT SET " 
+							+ "DOT BALL %" + "\0", print_writers);
+				    TimeUnit.MILLISECONDS.sleep(500);
+				    break;
+				    
+				case "FIGURE":
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$SubHeader$Side" + WhichSide 
+							+ "$txt_Header*GEOM*TEXT SET " + "THIS MATCH" + "\0", print_writers);
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Score*GEOM*TEXT SET " 
+							+ bowlingCard.getWickets() +"-"+ bowlingCard.getRuns() + "\0", print_writers);
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Balls*GEOM*TEXT SET " 
+							+ CricketFunctions.OverBalls(bowlingCard.getOvers(), bowlingCard.getBalls()) + (bowlingCard.getOvers() == 1 && 
+								bowlingCard.getBalls() == 0 ? " OVER" : " OVERS") + "\0", print_writers);
+					break;
+
+				case "ECONOMY":
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$SubHeader$Side" + WhichSide 
+							+ "$txt_Header*GEOM*TEXT SET " + "THIS MATCH" + "\0", print_writers);
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Score*GEOM*TEXT SET " 
+							+ bowlingCard.getEconomyRate() + "\0", print_writers);
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Balls*GEOM*TEXT SET " 
+							+ "ECONOMY" + "\0", print_writers);
+					TimeUnit.MILLISECONDS.sleep(500);
+					break;
+				}
+				break;
+			}
+			break;
 		case Constants.T20_MUMBAI:
 			switch (whatToProcess.split(",")[0]) {
 			case "Control_Shift_U_change_on": // POP-Up
@@ -4950,6 +5072,124 @@ public class BugsAndMiniGfx
 			
 		case Constants.ISPL: case Constants.ISPL_S4:
 			switch (whatToProcess.split(",")[0]) {
+			case "Control_Shift_U": 
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$Header$txt_Header*GEOM*TEXT SET " 
+						+ battingCard.getPlayer().getTicker_name() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Base$img_Base1*TEXTURE*IMAGE SET " 
+						+ Constants.ISPL_S4_BASE1 + Teams.get(battingCard.getPlayer().getTeamId() -1).getTeamBadge() + "\0", print_writers);
+				
+				switch (whatToProcess.split(",")[3].toUpperCase()) {
+				case "SCORE":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$SubHeader$Side" + WhichSide 
+							+ "$txt_Header*GEOM*TEXT SET " + "THIS MATCH" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Score*GEOM*TEXT SET " 
+							+ battingCard.getRuns() + (battingCard.getStatus().equalsIgnoreCase(CricketUtil.NOT_OUT)?"*":"") + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Balls*GEOM*TEXT SET " 
+							+ battingCard.getBalls() + " BALL" + CricketFunctions.Plural(battingCard.getBalls()).toUpperCase() + "\0", print_writers);
+					TimeUnit.MILLISECONDS.sleep(500);
+					break;
+
+				case "STRIKERATE":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$SubHeader$Side" + WhichSide 
+							+ "$txt_Header*GEOM*TEXT SET " + "THIS MATCH" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Score*GEOM*TEXT SET " 
+							+ CricketFunctions.generateStrikeRate(battingCard.getRuns(), battingCard.getBalls(), 1) + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Balls*GEOM*TEXT SET " 
+							+ "STRIKE RATE" + "\0", print_writers);
+					TimeUnit.MILLISECONDS.sleep(500);
+					break;
+					
+				case "BOUNDARY_PERCENT":
+
+				    int fours = battingCard.getFours();
+				    int sixes = battingCard.getSixes();
+				    int nines = battingCard.getNines();
+				    int totalRuns = battingCard.getRuns();
+
+				    int boundaryRuns = (fours * 4) + (sixes * 6) + (nines * 9);
+
+				    double boundaryPercent = 0;
+
+				    if (totalRuns > 0) {
+				        boundaryPercent = (boundaryRuns * 100.0) / totalRuns;
+				    }
+				    
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$SubHeader$Side" + WhichSide 
+							+ "$txt_Header*GEOM*TEXT SET " + "THIS MATCH" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Score*GEOM*TEXT SET " 
+							+ String.format("%.0f", boundaryPercent) + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Balls*GEOM*TEXT SET " 
+							+ "BOUNDARY %" + "\0", print_writers);
+				    TimeUnit.MILLISECONDS.sleep(500);
+				    break;
+				    	
+				 case "BOUNDARY":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$SubHeader$Side" + WhichSide 
+								+ "$txt_Header*GEOM*TEXT SET " + "THIS MATCH" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Score*GEOM*TEXT SET " 
+								+ battingCard.getFours() + "/" + battingCard.getSixes() + "/" + battingCard.getNines() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Balls*GEOM*TEXT SET " 
+								+ "4s/6s/9s" + "\0", print_writers);
+					TimeUnit.MILLISECONDS.sleep(500);
+					break;	
+				}
+				break;
+			case "Control_Shift_V":
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$Header$txt_Header*GEOM*TEXT SET " 
+						+ bowlingCard.getPlayer().getTicker_name() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Base$img_Base1*TEXTURE*IMAGE SET " 
+						+ Constants.ISPL_S4_BASE1 + Teams.get(bowlingCard.getPlayer().getTeamId() -1).getTeamBadge() + "\0", print_writers);
+				
+				switch (whatToProcess.split(",")[3].toUpperCase()) {
+				
+				case "DOT_PERCENT":
+
+				    String[] Count = CricketFunctions.getScoreTypeData(CricketUtil.BOWLER, matchAllData, inning.getInningNumber(),
+				            bowlingCard.getPlayerId(),"-",matchAllData.getEventFile().getEvents()).split("-");
+
+				    int dotBalls = Integer.parseInt(Count[0]);
+
+				    int totalBallsBowled = (bowlingCard.getOvers() * 6) + bowlingCard.getBalls();
+
+				    double dotPercent = 0;
+
+				    if (totalBallsBowled > 0) {
+				        dotPercent = (dotBalls * 100.0) / totalBallsBowled;
+				    }
+				    
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$SubHeader$Side" + WhichSide 
+							+ "$txt_Header*GEOM*TEXT SET " + "THIS MATCH" + "\0", print_writers);
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Score*GEOM*TEXT SET " 
+							+ String.format("%.0f", dotPercent) + "\0", print_writers);
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Balls*GEOM*TEXT SET " 
+							+ "DOT BALL %" + "\0", print_writers);
+				    TimeUnit.MILLISECONDS.sleep(500);
+				    break;
+				    
+				case "FIGURE":
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$SubHeader$Side" + WhichSide 
+							+ "$txt_Header*GEOM*TEXT SET " + "THIS MATCH" + "\0", print_writers);
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Score*GEOM*TEXT SET " 
+							+ bowlingCard.getWickets() +"-"+ bowlingCard.getRuns() + "\0", print_writers);
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Balls*GEOM*TEXT SET " 
+							+ CricketFunctions.OverBalls(bowlingCard.getOvers(), bowlingCard.getBalls()) + (bowlingCard.getOvers() == 1 && 
+								bowlingCard.getBalls() == 0 ? " OVER" : " OVERS") + "\0", print_writers);
+					break;
+
+				case "ECONOMY":
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$SubHeader$Side" + WhichSide 
+							+ "$txt_Header*GEOM*TEXT SET " + "THIS MATCH" + "\0", print_writers);
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Score*GEOM*TEXT SET " 
+							+ bowlingCard.getEconomyRate() + "\0", print_writers);
+				    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Popup$Data$ScoreGrp$Side" + WhichSide + "$Balls*GEOM*TEXT SET " 
+							+ "ECONOMY" + "\0", print_writers);
+					TimeUnit.MILLISECONDS.sleep(500);
+					break;
+				}
+				break;
 			case "6": case "Control_4": case "Control_Alt_3":
 				switch (whatToProcess.split(",")[0]) {
 				case "6": 

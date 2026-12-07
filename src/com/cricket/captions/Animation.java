@@ -85,8 +85,8 @@ public class Animation
 				return Constants.INFO_BAR;
 
 			case "Shift_O": case "Control_k": case "k": case "g": case "y": case "Alt_p": case "o": case "t": case "Control_Shift_R": case "Control_Shift_F3":
-			case "Control_y": case "h": case "Shift_F4": case "Shift_F":case "Alt_b": case ".": case "/": case "Control_Shift_F11": case "Shift_C":
-			case "6": case "Control_4": case "Control_Alt_3":
+			case "Control_y": case "h": case "Shift_F4": case "Shift_F":case "Alt_b": case ".": case "/": case "Control_Shift_F11": case "Shift_C": case "6": 
+			case "Control_4": case "Control_Alt_3": case "Control_Shift_U": case "Control_Shift_V": case "Control_Shift_U_change_on": case "Control_Shift_V_change_on":
 				return Constants.BUGS;
 				
 			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
@@ -549,6 +549,11 @@ public class Animation
 				TimeUnit.MILLISECONDS.sleep(1000);
 				processAnimation(Constants.FRONT, print_writers, "anim_LOF", "SHOW 0.0");
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives", "SHOW 0.0");
+				break;
+				
+			case "Control_Shift_U": case "Control_Shift_V":
+				processAnimation(Constants.FRONT, print_writers, "anim_PopUp$InOut", "START");
+				whichGraphicOnScreen = whatToProcess;
 				break;
 				
 			case "6": case "Control_4": case "Control_Alt_3":
@@ -3819,9 +3824,6 @@ public class Animation
 				
 			case "Alt_c": 
 				if(caption.this_infobarGfx.infobar.getSpecial_section() != null && !caption.this_infobarGfx.infobar.getSpecial_section().isEmpty()){
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BowlerGrp$Speed$Speed$select_SpeedType"
-							+ "*FUNCTION*Omo*vis_con SET 0\0",print_writers);
-					
 					processAnimation(Constants.FRONT, print_writers, "ChangeForSpecialOver$In_Out", "CONTINUE");
 					processAnimation(Constants.FRONT, print_writers, "Special_Overs$In_Out", "CONTINUE");
 					TimeUnit.MILLISECONDS.sleep(1000);
@@ -3831,6 +3833,14 @@ public class Animation
 					caption.this_infobarGfx.infobar.setSpecial_section("");
 					caption.this_infobarGfx.infobar.setLast_special_section("");
 				}
+				break;
+				
+			case "Control_Shift_U": case "Control_Shift_V":
+				processAnimation(Constants.FRONT, print_writers, "anim_PopUp$InOut", "CONTINUE");
+				
+				this.whichGraphicOnScreen = "";
+				TimeUnit.MILLISECONDS.sleep(1000);
+				processAnimation(Constants.FRONT, print_writers, "anim_PopUp", "SHOW 0.0");
 				break;
 				
 			case "6": case "Control_4": case "Control_Alt_3":
@@ -5769,6 +5779,10 @@ public class Animation
 					}
 				}
 				caption.this_infobarGfx.infobar.setLast_special_section(caption.this_infobarGfx.infobar.getSpecial_section());
+				break;
+				
+			case "Control_Shift_U": case "Control_Shift_V":
+				processAnimation(Constants.FRONT, print_writers, "Change", "START");
 				break;
 				
 			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
@@ -8018,6 +8032,10 @@ public class Animation
 				break;
 			case "Alt_7":
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section2", "SHOW 0.0");
+				break;
+				
+			case "Control_Shift_U": case "Control_Shift_V":
+				processAnimation(Constants.FRONT, print_writers, "Change", "SHOW 0.0");
 				break;
 				
 			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
@@ -17003,6 +17021,9 @@ public class Animation
 						case "6": case "Control_4": case "Control_Alt_3":
 							previewCommand = "anim-Counter$In_Out 1.000 anim-Counter$In_Out$In 0.825";
 							break;
+						case "Control_Shift_U": case "Control_Shift_V":
+							previewCommand = "anim_PopUp$InOut 0.600 anim_PopUp$InOut$In 0.600";
+							break; 
 							
 						case "Shift_O": case "Control_k": case "k": case "g": case "y": case "Control_y": case "h": case "Shift_F4": case "Shift_F":case "Alt_b":
 						case "/": case "Control_Shift_R": case "Control_Shift_F3": case "Control_Shift_J": 
@@ -17026,10 +17047,10 @@ public class Animation
 									break;
 								}
 							break;
-						 case "Control_Shift_U": case "Control_Shift_V": //case "6":
-							 previewCommand = "PopUps$In 1.700";
-							 CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*STAGE*DIRECTOR*PopUps$Out SHOW 1.100 \0", print_writer);
-							 break; 
+//						 case "Control_Shift_U": case "Control_Shift_V": //case "6":
+//							 previewCommand = "PopUps$In 1.700";
+//							 CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*STAGE*DIRECTOR*PopUps$Out SHOW 1.100 \0", print_writer);
+//							 break; 
 						}
 					}else {
 						switch(whatToProcess.split(",")[0]) {
@@ -17049,8 +17070,15 @@ public class Animation
 							}
 							break;
 						case "Control_Shift_U": case "Control_Shift_V":
-							previewCommand = "PopUps$Change 1.000";
-							 break;	
+							switch (config.getBroadcaster()) {
+							case Constants.ISPL_S4:
+								previewCommand = "Change 0.600 Change$SubHeader 0.600 Change$Score 0.600";
+								break;
+							default:
+								previewCommand = "PopUps$Change 1.000";
+								break;
+							}
+							break;	
 						}
 					}
 					
