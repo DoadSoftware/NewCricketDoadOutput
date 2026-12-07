@@ -1708,6 +1708,7 @@ public class IndexController
 
 	    this_caption.this_bugsAndMiniGfx.previous_sixes = sixes;
 	    this_caption.this_bugsAndMiniGfx.previous_fours = fours;
+	    this_caption.this_bugsAndMiniGfx.previous_nines = String.valueOf(past_tournament_boundaries.getTournament_nines());
 	}
 
 	private void updateGraphicsData(Configuration config) {

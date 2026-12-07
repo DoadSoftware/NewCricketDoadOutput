@@ -173,21 +173,24 @@ public class Caption
 				break;
 			case "Control_Alt_3":
 				switch (config.getBroadcaster().toUpperCase()) {
-				case Constants.ISPL: case Constants.ISPL_S4:
+				case Constants.ISPL:
 					if(config.getWhichInfobar().equalsIgnoreCase("LOF_INFOBAR")) {
 						this_lofInfobarGfx.infobar.setFull_section("NINE_COUNTER");
 						status = this_lofInfobarGfx.Counter(print_writers, matchAllData, whichSide);
 					}
+					break;
+				case Constants.ISPL_S4:
+					status = this_bugsAndMiniGfx.populateCounterNine(whatToProcess, whichSide, matchAllData);
 					break;
 				}
 				break;
 			case "Control_4":
 				switch (config.getBroadcaster().toUpperCase()) {
 				case Constants.NPL: case Constants.LEGENDS: case Constants.ASSAM: case Constants.MPL: case Constants.T20_MUMBAI: case Constants.BENGAL_T20:
-				case Constants.APL: case Constants.VIDARBHA: case Constants.ODISHA: case Constants.AFG_T20:
+				case Constants.APL: case Constants.VIDARBHA: case Constants.ODISHA: case Constants.AFG_T20: case Constants.ISPL_S4:
 					status = this_bugsAndMiniGfx.populateFourCounter(whatToProcess, whichSide, matchAllData);
 					break;
-				case Constants.ISPL: case Constants.ISPL_S4:
+				case Constants.ISPL: 
 					if(config.getWhichInfobar().equalsIgnoreCase("LOF_INFOBAR")) {
 						this_lofInfobarGfx.infobar.setFull_section("FOUR_COUNTER");
 						status = this_lofInfobarGfx.Counter(print_writers, matchAllData, whichSide);
@@ -197,7 +200,7 @@ public class Caption
 				break;	
 			case "6":
 				switch (config.getBroadcaster().toUpperCase()) {
-				case Constants.ISPL: case Constants.ISPL_S4:
+				case Constants.ISPL:
 					if(config.getWhichInfobar().equalsIgnoreCase("LOF_INFOBAR")) {
 						this_lofInfobarGfx.infobar.setFull_section("SIXES_COUNTER");
 						status = this_lofInfobarGfx.Counter(print_writers, matchAllData, whichSide);

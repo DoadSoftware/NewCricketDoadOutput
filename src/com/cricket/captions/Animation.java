@@ -86,6 +86,7 @@ public class Animation
 
 			case "Shift_O": case "Control_k": case "k": case "g": case "y": case "Alt_p": case "o": case "t": case "Control_Shift_R": case "Control_Shift_F3":
 			case "Control_y": case "h": case "Shift_F4": case "Shift_F":case "Alt_b": case ".": case "/": case "Control_Shift_F11": case "Shift_C":
+			case "6": case "Control_4": case "Control_Alt_3":
 				return Constants.BUGS;
 				
 			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
@@ -548,6 +549,35 @@ public class Animation
 				TimeUnit.MILLISECONDS.sleep(1000);
 				processAnimation(Constants.FRONT, print_writers, "anim_LOF", "SHOW 0.0");
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Disruptives", "SHOW 0.0");
+				break;
+				
+			case "6": case "Control_4": case "Control_Alt_3":
+				processAnimation(Constants.FRONT, print_writers, "anim-Counter$In_Out", "START");
+				TimeUnit.MILLISECONDS.sleep(1700);
+				this.whichGraphicOnScreen = whatToProcess;
+				if(!caption.this_bugsAndMiniGfx.this_data_str.get(caption.this_bugsAndMiniGfx.this_data_str.size()-2).split(",")[0].
+						equalsIgnoreCase(caption.this_bugsAndMiniGfx.this_data_str.get(caption.this_bugsAndMiniGfx.this_data_str.size()-1).split(",")[0])) {
+					processAnimation(Constants.FRONT, print_writers, "Change_Sixes$Thousands", "START");
+					processAnimation(Constants.FRONT, print_writers, "Change_Sixes$Hundreds", "START");
+					processAnimation(Constants.FRONT, print_writers, "Change_Sixes$Tens", "START");
+					processAnimation(Constants.FRONT, print_writers, "Change_Sixes$Units", "START");
+				}
+				else if(!caption.this_bugsAndMiniGfx.this_data_str.get(caption.this_bugsAndMiniGfx.this_data_str.size()-2).split(",")[1].
+						equalsIgnoreCase(caption.this_bugsAndMiniGfx.this_data_str.get(caption.this_bugsAndMiniGfx.this_data_str.size()-1).split(",")[1])) {
+					processAnimation(Constants.FRONT, print_writers, "Change_Sixes$Hundreds", "START");
+					processAnimation(Constants.FRONT, print_writers, "Change_Sixes$Tens", "START");
+					processAnimation(Constants.FRONT, print_writers, "Change_Sixes$Units", "START");
+				}
+				else if(!caption.this_bugsAndMiniGfx.this_data_str.get(caption.this_bugsAndMiniGfx.this_data_str.size()-2).split(",")[2].
+						equalsIgnoreCase(caption.this_bugsAndMiniGfx.this_data_str.get(caption.this_bugsAndMiniGfx.this_data_str.size()-1).split(",")[2])) {
+					processAnimation(Constants.FRONT, print_writers, "Change_Sixes$Tens", "START");
+					processAnimation(Constants.FRONT, print_writers, "Change_Sixes$Units", "START");
+				}
+				else if(!caption.this_bugsAndMiniGfx.this_data_str.get(caption.this_bugsAndMiniGfx.this_data_str.size()-2).split(",")[3].
+						equalsIgnoreCase(caption.this_bugsAndMiniGfx.this_data_str.get(caption.this_bugsAndMiniGfx.this_data_str.size()-1).split(",")[3])) {
+					processAnimation(Constants.FRONT, print_writers, "Change_Sixes$Units", "START");
+				}
+				whichGraphicOnScreen = whatToProcess;
 				break;
 				
 			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
@@ -3797,6 +3827,15 @@ public class Animation
 					caption.this_infobarGfx.infobar.setSpecial_section("");
 					caption.this_infobarGfx.infobar.setLast_special_section("");
 				}
+				break;
+				
+			case "6": case "Control_4": case "Control_Alt_3":
+				processAnimation(Constants.FRONT, print_writers, "anim-Counter$In_Out", "CONTINUE");
+				
+				this.whichGraphicOnScreen = "";
+				TimeUnit.MILLISECONDS.sleep(1000);
+				processAnimation(Constants.FRONT, print_writers, "anim-Counter", "SHOW 0.0");
+				processAnimation(Constants.FRONT, print_writers, "Change_Sixes", "SHOW 0.0");
 				break;
 				
 			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
@@ -14243,6 +14282,12 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "Anim_Toss_Bug", "SHOW 0.0");
 				processAnimation(Constants.FRONT, print_writers, "Anim_SixDistanceBug", "SHOW 0.0");
 				
+				processAnimation(Constants.FRONT, print_writers, "anim-Counter", "SHOW 0.0");
+				processAnimation(Constants.FRONT, print_writers, "Change_Sixes", "SHOW 0.0");
+				
+				processAnimation(Constants.FRONT, print_writers, "anim_PopUp", "SHOW 0.0");
+				processAnimation(Constants.FRONT, print_writers, "Change", "SHOW 0.0");
+				
 				this.infobar.setInfobar_on_screen(false);
 				this.infobar.setInfobar_status("");
 				
@@ -16950,6 +16995,9 @@ public class Animation
 						case ".":
 							previewCommand = "Anim_ChallengeBug$In_Out 0.500 Anim_ChallengeBug$In_Out$In 0.500";
 							break;
+						case "6": case "Control_4": case "Control_Alt_3":
+							previewCommand = "anim-Counter$In_Out 1.000 anim-Counter$In_Out$In 0.825";
+							break;
 							
 						case "Shift_O": case "Control_k": case "k": case "g": case "y": case "Control_y": case "h": case "Shift_F4": case "Shift_F":case "Alt_b":
 						case "/": case "Control_Shift_R": case "Control_Shift_F3": case "Control_Shift_J": 
@@ -16973,7 +17021,7 @@ public class Animation
 									break;
 								}
 							break;
-						 case "Control_Shift_U": case "Control_Shift_V": case "6":
+						 case "Control_Shift_U": case "Control_Shift_V": //case "6":
 							 previewCommand = "PopUps$In 1.700";
 							 CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*STAGE*DIRECTOR*PopUps$Out SHOW 1.100 \0", print_writer);
 							 break; 

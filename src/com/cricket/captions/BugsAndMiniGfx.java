@@ -59,7 +59,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 public class BugsAndMiniGfx 
 {
 	public String status = "",homecolor = "", awaycolor = "",WhichGroup = "",containerName = "", previous_sixes = "",today_sixes="",
-			previous_fours = "",today_fours="",logoCategory = "",reviewData="";
+			previous_fours = "",today_fours="",logoCategory = "",reviewData="", previous_nines="",today_nines="";
 	public int FirstPlayerId, rowId1 = 0, plyr_count=0, numberOfRows = 0,omo=0,whichTeam;
 	public String WhichScoreCard, WhichProfile, WhichStyle, WhichType, 
 			containerName_2 = "",containerName_3 = "",containerName_4 = "",logo_name = "" , color_name = "",
@@ -294,6 +294,32 @@ public class BugsAndMiniGfx
 			}
 		}
 		
+		if(PopulateBugBody(WhichSide, whatToProcess,matchAllData) == Constants.OK) {
+			status = Constants.OK;
+		}
+		return status;
+	}
+	
+	public String populateCounterNine(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws CloneNotSupportedException, IOException, InterruptedException {
+		
+		this_data_str = new ArrayList<String>();
+		today_nines = String.valueOf(CricketFunctions.extracttournamentFoursAndSixesData("CURRENT_MATCH_DATA", headToHead, matchAllData, null).getTournament_nines());
+		
+		if(Integer.valueOf(today_nines) > 0 && matchAllData.getEventFile().getEvents().get(matchAllData.getEventFile().getEvents().size()-1).getEventType()
+				.equalsIgnoreCase(CricketUtil.NINE)) {
+			if(matchAllData.getEventFile().getEvents().get(matchAllData.getEventFile().getEvents().size()-1).getEventWasABoundary() != null && 
+					matchAllData.getEventFile().getEvents().get(matchAllData.getEventFile().getEvents().size()-1).getEventWasABoundary().equalsIgnoreCase(CricketUtil.YES)) {
+				
+				today_nines = String.valueOf(Integer.valueOf(today_nines));
+			}
+		}
+		
+		this_data_str.add(CricketFunctions.hundredsTensUnits(String.valueOf(Integer.valueOf(previous_nines) + Integer.valueOf(today_nines))));
+		if(WhichSide == 1) {
+			String new_nine_value = String.valueOf((Integer.valueOf(previous_nines) + Integer.valueOf(today_nines) + 1));
+			this_data_str.add(CricketFunctions.hundredsTensUnits(new_nine_value));
+		}
+			
 		if(PopulateBugBody(WhichSide, whatToProcess,matchAllData) == Constants.OK) {
 			status = Constants.OK;
 		}
@@ -4924,6 +4950,61 @@ public class BugsAndMiniGfx
 			
 		case Constants.ISPL: case Constants.ISPL_S4:
 			switch (whatToProcess.split(",")[0]) {
+			case "6": case "Control_4": case "Control_Alt_3":
+				switch (whatToProcess.split(",")[0]) {
+				case "6": 
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$Header$txt_Header*GEOM*TEXT SET TOURNAMENT SIXES\0", print_writers);
+					break;
+				case "Control_4":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$Header$txt_Header*GEOM*TEXT SET TOURNAMENT FOURS\0", print_writers);
+					break;
+				case "Control_Alt_3":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$Header$txt_Header*GEOM*TEXT SET TOURNAMENT NINES\0", print_writers);
+					break;
+				}
+				
+				if(Integer.valueOf(this_data_str.get(0).split(",")[0]) <= 0 && Integer.valueOf(this_data_str.get(1).split(",")[0]) <= 0) {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_1$Thousands*ACTIVE SET 0\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_2$Thousands*ACTIVE SET 0\0", print_writers);
+				}else if(Integer.valueOf(this_data_str.get(0).split(",")[0]) <= 0 && Integer.valueOf(this_data_str.get(1).split(",")[0]) > 0) {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_1$Thousands*ACTIVE SET 0\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_2$Thousands*ACTIVE SET 1\0", print_writers);
+				}else if(Integer.valueOf(this_data_str.get(0).split(",")[0]) > 0 && Integer.valueOf(this_data_str.get(1).split(",")[0]) > 0) {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_1$Thousands*ACTIVE SET 1\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_2$Thousands*ACTIVE SET 1\0", print_writers);
+				}
+				
+				if(Integer.valueOf(this_data_str.get(0).split(",")[1]) <= 0 && Integer.valueOf(this_data_str.get(1).split(",")[1]) <= 0) {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_1$Hundreds*ACTIVE SET 0\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_2$Hundreds*ACTIVE SET 0\0", print_writers);
+				}else if(Integer.valueOf(this_data_str.get(0).split(",")[1]) <= 0 && Integer.valueOf(this_data_str.get(1).split(",")[1]) > 0) {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_1$Hundreds*ACTIVE SET 0\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_2$Hundreds*ACTIVE SET 1\0", print_writers);
+				}else if(Integer.valueOf(this_data_str.get(0).split(",")[1]) > 0 && Integer.valueOf(this_data_str.get(1).split(",")[1]) > 0) {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_1$Hundreds*ACTIVE SET 1\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_2$Hundreds*ACTIVE SET 1\0", print_writers);
+				}
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_1$Unit$txt_Unit*GEOM*TEXT SET " 
+						+ this_data_str.get(0).split(",")[3] + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_1$Ten$txt_Ten*GEOM*TEXT SET " 
+						+ this_data_str.get(0).split(",")[2] + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_1$Hundreds$txt_Hundread*GEOM*TEXT SET " 
+						+ this_data_str.get(0).split(",")[1] + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_1$Thousands$txt_Thousands*GEOM*TEXT SET " 
+						+ this_data_str.get(0).split(",")[0] + "\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_2$Unit$txt_Unit*GEOM*TEXT SET " 
+						+ this_data_str.get(1).split(",")[3] + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_2$Ten$txt_Ten*GEOM*TEXT SET " 
+						+ this_data_str.get(1).split(",")[2] + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_2$Hundreds$txt_Hundread*GEOM*TEXT SET " 
+						+ this_data_str.get(1).split(",")[1] + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Counter$MiniOut$DataAll$Data$Side_2$Thousands$txt_Thousands*GEOM*TEXT SET " 
+						+ this_data_str.get(1).split(",")[0] + "\0", print_writers);
+				
+				
+				break;
 			case "Control_Shift_R":
 				
 				String matchResult = CricketFunctions.GenerateMatchSummaryStatus(inning.getInningNumber(), matchAllData, CricketUtil.SHORT, "", 

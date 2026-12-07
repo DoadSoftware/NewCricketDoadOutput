@@ -633,14 +633,13 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 			case 'Control_4': 
 				switch($('#selected_broadcaster').val().toUpperCase()){
 				case 'NPL': case 'LEGENDS-90': case 'ASSAM-T20': case 'ISPL':  case 'MPL': case 'T20_MUMBAI': case 'BENGAL-T20': case 'APL': 
-				case 'VIDARBHA': case 'AFG-T20': case 'ODISHA':
+				case 'VIDARBHA': case 'AFG-T20': case 'ODISHA': case 'ISPL_S4':
 					switch(dataToProcess) {
 						case 'Control_4':
 							dataToProcess = dataToProcess + ',' + document.getElementById('which_inning').value;
 							processCricketProcedures("POPULATE-GRAPHICS", dataToProcess);
 							break;	
 					}
-					
 					break;
 				default:
 					addItemsToList(dataToProcess,null);
@@ -656,7 +655,7 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 			case '5': case '6': case '7': case '8': case '9': case 'Alt_Shift_Q': case 'Alt_Shift_P':
 				switch($('#selected_broadcaster').val().toUpperCase()){
 				case 'NPL': case 'LEGENDS-90': case 'ASSAM-T20': case 'ISPL':  case 'MPL': case 'T20_MUMBAI': case 'BENGAL-T20': case 'APL': 
-				case 'VIDARBHA': case 'AFG-T20': case 'ODISHA':
+				case 'VIDARBHA': case 'AFG-T20': case 'ODISHA': case 'ISPL_S4':
 					switch(dataToProcess) {
 						case '6': case '9': 
 							dataToProcess = dataToProcess + ',' + document.getElementById('which_inning').value;
