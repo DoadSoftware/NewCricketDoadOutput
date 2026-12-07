@@ -19052,7 +19052,7 @@ public class Animation
 						case "F1":  case "Control_Shift_A": case "F2": case "F4": case "Control_F11": case "Control_F7": case "Shift_F8":
 						case "Shift_K":	case "Control_p": case "Shift_F11": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x":
 						case "Control_c": case "Control_v": case "Shift_V": case "Control_F10": case "Shift_T": case "Control_Shift_F1": case "Shift_F10":
-						case "Control_Shift_F7": case "Control_Shift_F2": case "p":
+						case "Control_Shift_F7": case "Control_Shift_F2": case "p": case "Control_d": case "Control_e":
 							previewCommand = "Anim_Infobar$Push 0.500 anim_Fullframes$In_Out$Essentials$In 2.700 anim_Fullframes$In_Out$Header$In 2.700 "
 									+ "anim_Fullframes$In_Out$SubHeader$In 2.700 anim_Fullframes$In_Out$Footer$In 2.700";
 							break;
@@ -19065,11 +19065,14 @@ public class Animation
 							break;	
 						case "Shift_D": // target
 							previewCommand = "anim_Target$In_Out 1.720 anim_Target$In_Out$In 1.720";
-							break;	
+							break;
 						}
 						switch(whatToProcess.split(",")[0]) {
 						case "F1": case "Control_Shift_A"://battingCard
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$BattingCard$In 2.700";
+							break;
+						case "Control_d": case "Control_e":
+							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Profile$In 2.300";
 							break;
 						case "Control_Shift_F1":
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$BattingPerformer$In 2.700";

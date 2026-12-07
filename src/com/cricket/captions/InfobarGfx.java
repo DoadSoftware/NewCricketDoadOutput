@@ -21651,7 +21651,7 @@ public class InfobarGfx
 										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Analytics$Side" + WhichSide + "$Overs_TimeLine$"
 												+ "ThisOver$Over" + (j+1) + "$ChallengeOver$RunsAll$select_LineNumber*FUNCTION*Omo*vis_con SET 2\0",print_writers);
 										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Analytics$Side" + WhichSide + "$Overs_TimeLine$" 
-												+ "ThisOver$Over" + (j+1) + "$ChallengeOver$2_Line$txt_OverData1*GEOM*TEXT SET " + "50-50/PP" + "\0",print_writers);
+												+ "ThisOver$Over" + (j+1) + "$ChallengeOver$2_Line$txt_OverData1*GEOM*TEXT SET " + "DT/PP" + "\0",print_writers);
 										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Analytics$Side" + WhichSide + "$Overs_TimeLine$" 
 												+ "ThisOver$Over" + (j+1) + "$ChallengeOver$2_Line$txt_OverData2*GEOM*TEXT SET " + getOverbyOver(inn.getInningNumber(), 
 														matchAllData.getEventFile().getEvents(), matchAllData).get(j).split("-")[0] + "-" + getOverbyOver(inn.getInningNumber(), 
@@ -21713,7 +21713,7 @@ public class InfobarGfx
 										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Analytics$Side" + WhichSide + "$Overs_TimeLine$"
 												+ "ThisOver$Over" + (j+1) + "$ChallengeOver$RunsAll$select_LineNumber*FUNCTION*Omo*vis_con SET 2\0",print_writers);
 										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Analytics$Side" + WhichSide + "$Overs_TimeLine$" 
-												+ "ThisOver$Over" + (j+1) + "$ChallengeOver$2_Line$txt_OverData1*GEOM*TEXT SET " + "50-50/PP" + "\0",print_writers);
+												+ "ThisOver$Over" + (j+1) + "$ChallengeOver$2_Line$txt_OverData1*GEOM*TEXT SET " + "DT/PP" + "\0",print_writers);
 										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Analytics$Side" + WhichSide + "$Overs_TimeLine$" 
 												+ "ThisOver$Over" + (j+1) + "$ChallengeOver$2_Line$txt_OverData2*GEOM*TEXT SET " + getOverbyOver(inn.getInningNumber(), 
 														matchAllData.getEventFile().getEvents(), matchAllData).get(j).split("-")[0] + "-" + getOverbyOver(inn.getInningNumber(), 
@@ -21774,7 +21774,7 @@ public class InfobarGfx
 										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Analytics$Side" + WhichSide + "$Overs_TimeLine$"
 												+ "ThisOver$Over" + (j+1) + "$ChallengeOver$RunsAll$select_LineNumber*FUNCTION*Omo*vis_con SET 2\0",print_writers);
 										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Analytics$Side" + WhichSide + "$Overs_TimeLine$" 
-												+ "ThisOver$Over" + (j+1) + "$ChallengeOver$2_Line$txt_OverData1*GEOM*TEXT SET " + "50-50" + "\0",print_writers);
+												+ "ThisOver$Over" + (j+1) + "$ChallengeOver$2_Line$txt_OverData1*GEOM*TEXT SET " + "DT" + "\0",print_writers);
 										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Analytics$Side" + WhichSide + "$Overs_TimeLine$" 
 												+ "ThisOver$Over" + (j+1) + "$ChallengeOver$2_Line$txt_OverData2*GEOM*TEXT SET " + getOverbyOver(inn.getInningNumber(), 
 														matchAllData.getEventFile().getEvents(), matchAllData).get(j).split("-")[0] + "-" + getOverbyOver(inn.getInningNumber(), 
