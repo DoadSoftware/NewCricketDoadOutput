@@ -811,7 +811,7 @@ public class Animation
 				TimeUnit.MILLISECONDS.sleep(500);
 				
 				if(audioenabled.equalsIgnoreCase("TRUE")) {
-					processAnimation(Constants.FRONT, print_writers, "Audio$In", "START");
+					processAnimation(Constants.BACK, print_writers, "Audio$sfx_In", "START");
 				}
 				
 				processAnimation(Constants.BACK, print_writers, "Loop", "START");
@@ -3946,6 +3946,11 @@ public class Animation
 			case "Shift_T": case "F1": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11": case "F2": 
 			case "Alt_F11": case "Shift_F10": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1":  case "Control_Shift_F2": case "p":
 			case "Control_d": case "Control_e":
+				
+				if(audioenabled.equalsIgnoreCase("TRUE")) {
+					processAnimation(Constants.BACK, print_writers, "Audio$sfx_Out", "START");
+				}
+				
 				processAnimation(Constants.BACK, print_writers, "Start_End", "CONTINUE");
 				processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Essentials", "CONTINUE");
 				processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Header", "CONTINUE");
@@ -5898,6 +5903,10 @@ public class Animation
 			case "Shift_T": case "F1": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11": case "F2": case "Alt_F11":
 			case "Shift_F10": case "z": case "x": case "c": case "v": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1": case "Control_Shift_F2": case "p":
 			
+				if(audioenabled.equalsIgnoreCase("TRUE")) {
+					processAnimation(Constants.BACK, print_writers, "Audio$sfx_Change", "START");
+				}
+				
 				processAnimation(Constants.BACK, print_writers, "Change$Header", "START");
 				processAnimation(Constants.BACK, print_writers, "Change$SubHeader", "START");
 				processAnimation(Constants.BACK, print_writers, "Change$Footer", "START");
