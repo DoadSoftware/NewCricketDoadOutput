@@ -29,7 +29,7 @@ public class Infobar {
 	private boolean forced_powerplay_out = false;
 	private boolean superOverThisOverOnScreen = false;
 	
-	private int player_id,omo_value,omo_value_bat;
+	private int player_id,omo_value,omo_value_bat,infobar_photo_omo;
 	
 	private String infobar_status,infobar_photo,infobat_center_data,infobar_photo_bat;
 	private String BatsmanAndBowlOrSponsor;
@@ -432,6 +432,12 @@ public class Infobar {
 	}
 	public void setLast_special_section(String last_special_section) {
 		this.last_special_section = last_special_section;
+	}
+	public int getInfobar_photo_omo() {
+		return infobar_photo_omo;
+	}
+	public void setInfobar_photo_omo(int infobar_photo_omo) {
+		this.infobar_photo_omo = infobar_photo_omo;
 	}
 	
 }
