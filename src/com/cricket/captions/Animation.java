@@ -96,7 +96,7 @@ public class Animation
 			case "Control_F7": case "Control_F10": case "Shift_K": case "Shift_D": case "p": case "Alt_F10": case "Control_F1": case "Control_p": case "Shift_P": case "Shift_Q": 
 			case "Control_F11": case "Control_Shift_F7": case "z": case "x": case "c": case "v": case "Alt_F11": case "Alt_z": case "Control_z": case "Control_x": 
 			case "r": case "Control_c": case "Control_v": case "Shift_V": case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_F5": case "Alt_Shift_F11":
-			case "Alt_x": case "Control_Shift_F8": case "Control_Shift_F1": case "Control_Shift_F2": case "Control_Alt_k":
+			case "Shift_L": case "Control_Shift_F8": case "Control_Shift_F1": case "Control_Shift_F2": case "Control_Alt_k":
 				return Constants.FULL_FRAMER;
 				
 			case "F5": case "F6": case "F7": case "F8": case "F9": case "F10": case "F11": case "Alt_F8": case "Control_F5": case "Control_F9": 
@@ -375,6 +375,8 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials", "START");
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Ident", "START");
 				
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
+				
 				this.infobar.setInfobar_on_screen(true);
 				caption.this_infobarGfx.infobar.setInfobar_on_screen(true);
 				caption.this_infobarGfx.infobar.setInfobar_status("IDENT");
@@ -392,6 +394,8 @@ public class Animation
 					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Normal", "START");
 
 				}
+				
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
 				
 				this.infobar.setInfobar_on_screen(true);
 				caption.this_infobarGfx.infobar.setInfobar_on_screen(true);
@@ -553,6 +557,8 @@ public class Animation
 				
 			case "Control_Shift_U": case "Control_Shift_V":
 				processAnimation(Constants.FRONT, print_writers, "anim_PopUp$InOut", "START");
+				
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
 				whichGraphicOnScreen = whatToProcess;
 				break;
 				
@@ -582,6 +588,7 @@ public class Animation
 						equalsIgnoreCase(caption.this_bugsAndMiniGfx.this_data_str.get(caption.this_bugsAndMiniGfx.this_data_str.size()-1).split(",")[3])) {
 					processAnimation(Constants.FRONT, print_writers, "Change_Sixes$Units", "START");
 				}
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
 				whichGraphicOnScreen = whatToProcess;
 				break;
 				
@@ -623,6 +630,8 @@ public class Animation
 					break;
 				}
 				
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
+				
 				whichGraphicOnScreen = whatToProcess;
 				caption.this_infobarGfx.infobar.setLast_lof_section(caption.this_infobarGfx.infobar.getLof_section());
 				break;
@@ -630,19 +639,28 @@ public class Animation
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Toss_Bug$obj_Position_Y$"
 						+ "*TRANSFORMATION*POSITION*Y SET 0\0",print_writers);
 				processAnimation(Constants.FRONT, print_writers, "Anim_Toss_Bug", "START");
+				
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
+				
 				this.specialBugOnScreen = CricketUtil.TOSS;
 				break;
 			case "y": case "g": case "Shift_F": case "Shift_O": case "Control_k": case "Shift_F4": case "h": case "k": case "Control_Shift_F3":
 			case "Control_Shift_R":	case "/": case "Control_y":
 				processAnimation(Constants.FRONT, print_writers, "Anim_Bugs$In_Out", "START");
+				
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
 			case "Shift_C":	
 				processAnimation(Constants.FRONT, print_writers, "Anim_SixDistanceBug$In_Out", "START");
+				
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;	
 			case ".":
 				processAnimation(Constants.FRONT, print_writers, "Anim_ChallengeBug$In_Out", "START");
+				
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
 			case "Control_Shift_F11":
@@ -651,6 +669,8 @@ public class Animation
 				break;
 			case "Shift_F1": case "Shift_F2": case "Alt_F1": case "Alt_F2": case "Alt_F7":
 				processAnimation(Constants.FRONT, print_writers, "Anim_Mini$In_Out", "START");
+				
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
 			case "Control_Shift_O": case "Alt_Shift_!":
@@ -673,6 +693,8 @@ public class Animation
 				}
 				
 				processAnimation(Constants.FRONT, print_writers, "Anim_LT_LineUp$In_Out", "START");
+				
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
 			case "Control_Shift_M": case "Control_Shift_L":
@@ -687,6 +709,8 @@ public class Animation
 				}
 				
 				processAnimation(Constants.FRONT, print_writers, "anim_Ident", "START");
+				
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
 			case "F6": case "Control_F6":
@@ -710,19 +734,21 @@ public class Animation
 				}
 				
 				processAnimation(Constants.FRONT, print_writers, "Anim_LT_HowOut", "START");
+				
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
 			case "m": case "Control_m":
 				AnimateIn("ArrowDown,", print_writers, config); // Push infobar
 				TimeUnit.MILLISECONDS.sleep(500);
-				processAnimation(Constants.BACK, print_writers, "Start_End", "START");
+				processAnimation(Constants.BACK, print_writers, "Loop", "START");
 				processAnimation(Constants.BACK, print_writers, "anim_MatchId$In_Out", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
 			case "Control_Alt_k":	
 				AnimateIn("ArrowDown,", print_writers, config); // Push infobar
 				TimeUnit.MILLISECONDS.sleep(500);
-				processAnimation(Constants.BACK, print_writers, "Start_End", "START");
+				processAnimation(Constants.BACK, print_writers, "Loop", "START");
 				processAnimation(Constants.BACK, print_writers, "anim_MatchIdImage$In_Out", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
@@ -738,6 +764,8 @@ public class Animation
 				}
 				
 				processAnimation(Constants.FRONT, print_writers, "Anim_GooglySub$In_Out", "START");
+				
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
 				this.whichGraphicOnScreen = whatToProcess.split(",")[0];
 				break;
 			case "Alt_F8": case "F8": case "F10":
@@ -768,6 +796,8 @@ public class Animation
 				}
 				
 				processAnimation(Constants.FRONT, print_writers, "Anim_LT_NameSuper", "START");
+				
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
 			case "F5": case "F7": case "F9": case "F11": case "Control_F2":
@@ -779,15 +809,15 @@ public class Animation
 				if(this.infobar.isInfobar_on_screen() == true) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Position_With_Graphics*"
 						+ "TRANSFORMATION*POSITION*X SET 180.0 \0",print_writers);
+					
+					if(!infobar.getInfobar_status().equalsIgnoreCase(Constants.FORCED+Constants.SHRUNK_INFOBAR)) {
+						AnimateIn("ArrowLeft" + ",", print_writers, config); // Shrink infobar
+						TimeUnit.MILLISECONDS.sleep(1000);
+						infobar.setInfobar_status(Constants.SHRUNK_INFOBAR);
+					}
 				}else {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThirds$Position_With_Graphics*"
 							+ "TRANSFORMATION*POSITION*X SET 0.0 \0",print_writers);
-				}
-				
-				if(!infobar.getInfobar_status().equalsIgnoreCase(Constants.FORCED+Constants.SHRUNK_INFOBAR)) {
-					AnimateIn("ArrowLeft" + ",", print_writers, config); // Shrink infobar
-					TimeUnit.MILLISECONDS.sleep(1000);
-					infobar.setInfobar_status(Constants.SHRUNK_INFOBAR);
 				}
 				
 				if(audioenabled.equalsIgnoreCase("TRUE")) {
@@ -795,6 +825,8 @@ public class Animation
 				}
 				
 				processAnimation(Constants.FRONT, print_writers, "Anim_Lower_Third", "START");
+				
+				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
 			case "Shift_D":
@@ -803,10 +835,29 @@ public class Animation
 				processAnimation(Constants.BACK, print_writers, "anim_Target$In_Out", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
+			case "Shift_L":
+				AnimateIn("ArrowDown,", print_writers, config); // Push infobar
+				TimeUnit.MILLISECONDS.sleep(500);
+				processAnimation("", print_writers, "Loop", "START");
 				
+				TimeUnit.MILLISECONDS.sleep(500);
+				processAnimation("", print_writers, "anim_MVP$In_Out$Essentilas", "START");
+				switch (whatToProcess.split(",")[2]) {
+				case "PERFORMANCE":
+					processAnimation("", print_writers, "anim_MVP$In_Out$PerformanceSubTitle", "START");
+					processAnimation("", print_writers, "anim_MVP$In_Out$Performance", "START");
+					break;
+				default:
+					processAnimation("", print_writers, "anim_MVP$In_Out$LeaderBoard", "START");
+					break;
+				}
+				processAnimation("", print_writers, "Loop", "START");
+				this.whichGraphicOnScreen = whatToProcess;
+				break;	
 			case "Shift_T": case "F1": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11": 
 			case "F2": case "Alt_F11": case "Shift_F10": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1":  case "Control_Shift_F2": case "p":
-			case "Control_d": case "Control_e":	
+			case "Control_d": case "Control_e":	case "z": case "x": case "c": case "v":case "Control_z": case "Control_x": case "Control_Shift_Z": case "Control_Shift_Y":
+			case "Control_c": case "Control_v": case "Shift_V": case "Alt_Shift_F11":
 				AnimateIn("ArrowDown,", print_writers, config); // Push infobar
 				TimeUnit.MILLISECONDS.sleep(500);
 				
@@ -877,7 +928,14 @@ public class Animation
 					break;
 				case "Control_d": case "Control_e":
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Profile", "START");
-					break;	
+					break;
+				case "z": case "x": case "c": case "v":case "Control_z": case "Control_x": case "Control_Shift_Z": case "Control_Shift_Y":
+				case "Control_c": case "Control_v": case "Shift_V":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$LeaderBoard", "START");
+					break;
+				case "Alt_Shift_F11":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$GlobalStats", "START");
+					break;
 				}
 				processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Footer", "START");
 				this.whichGraphicOnScreen = whatToProcess;
@@ -3909,6 +3967,8 @@ public class Animation
 				}
 				
 				this.whichGraphicOnScreen = "";
+				TimeUnit.MILLISECONDS.sleep(1000);
+				processAnimation(Constants.FRONT, print_writers, "anim_Ident", "CONTINUE");
 				break;
 				
 			case "F6": case "Control_F6":
@@ -3945,10 +4005,28 @@ public class Animation
 				AnimateIn("ArrowUp,", print_writers, config); // Push infobar
 				this.whichGraphicOnScreen = "";
 				break;
+			case "Shift_L":
+				switch (whatToProcess.split(",")[2]) {
+				case "PERFORMANCE":
+					processAnimation("", print_writers, "anim_MVP$In_Out$PerformanceSubTitle", "CONTINUE");
+					processAnimation("", print_writers, "anim_MVP$In_Out$Performance", "CONTINUE");
+					break;
+				default:
+					processAnimation("", print_writers, "anim_MVP$In_Out$LeaderBoard", "CONTINUE");
+					break;
+				}
+				processAnimation("", print_writers, "anim_MVP$In_Out$Essentilas", "CONTINUE");
+				TimeUnit.MILLISECONDS.sleep(500);
+				Lof_ISPL_AnimateIn("ArrowUp,", print_writers, config); // Push infobar
+				this.whichGraphicOnScreen = "";
 				
+				TimeUnit.MILLISECONDS.sleep(2500);
+				processAnimation("", print_writers, "anim_MVP", "SHOW 0.0");
+				break;	
 			case "Shift_T": case "F1": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11": case "F2": 
 			case "Alt_F11": case "Shift_F10": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1":  case "Control_Shift_F2": case "p":
-			case "Control_d": case "Control_e":
+			case "Control_d": case "Control_e": case "z": case "x": case "c": case "v":case "Control_z": case "Control_x": case "Control_Shift_Z": case "Control_Shift_Y":
+			case "Control_c": case "Control_v": case "Shift_V": case "Alt_Shift_F11":
 				
 				if(audioenabled.equalsIgnoreCase("TRUE")) {
 					processAnimation(Constants.BACK, print_writers, "Audio$sfx_Out", "START");
@@ -4056,6 +4134,8 @@ public class Animation
 					infobar.setInfobar_status(Constants.TWO_LINER_INFOBAR);
 				}
 				
+				TimeUnit.MILLISECONDS.sleep(600);
+				processAnimation(Constants.FRONT, print_writers, "Anim_LT_LineUp", "SHOW 0.0");
 				this.whichGraphicOnScreen = "";
 				break;	
 			}
@@ -5729,6 +5809,9 @@ public class Animation
 				return CricketUtil.NO;
 			}
 			switch(whatToProcess.split(",")[0]) {
+			case "Shift_L":
+				processAnimation("", print_writers, "Change_MVP$Performance", "START");
+				break;
 			case "Shift_F12":
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Ident_Change", "START");
 				TimeUnit.MILLISECONDS.sleep(800);
@@ -5905,6 +5988,7 @@ public class Animation
 				break;
 			case "Shift_T": case "F1": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11": case "F2": case "Alt_F11":
 			case "Shift_F10": case "z": case "x": case "c": case "v": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1": case "Control_Shift_F2": case "p":
+			case "Control_c": case "Control_v": case "Shift_V": case "Control_Shift_Z": case "Control_Shift_Y":	 case "Alt_Shift_F11":
 			
 				if(audioenabled.equalsIgnoreCase("TRUE")) {
 					processAnimation(Constants.BACK, print_writers, "Audio$sfx_Change", "START");
@@ -5968,9 +6052,13 @@ public class Animation
 //				case "Shift_F10":
 //					processAnimation(Constants.BACK, print_writers, "Change$Worm$Change_Out", "START");
 //					break;
-//				case "z": case "x": case "c": case "v":
-//					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard_3Col$Change_Out", "START");
-//					break;
+				case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_c": case "Control_v": case "Shift_V":
+				case "Control_Shift_Z": case "Control_Shift_Y":
+					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard$Change_Out", "START");
+					break;
+				case "Alt_Shift_F11":	
+					processAnimation(Constants.BACK, print_writers, "Change$GlobalStats$Out", "START");
+					break;
 				}
 				TimeUnit.MILLISECONDS.sleep(500);
 				switch(whatToProcess.split(",")[0]) {
@@ -6027,9 +6115,13 @@ public class Animation
 //				case "Shift_F10":
 //					processAnimation(Constants.BACK, print_writers, "Change$Worm$Change_In", "START");
 //					break;
-//				case "z": case "x": case "c": case "v":
-//					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard_3Col$Change_In", "START");
-//					break;
+				case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_c": case "Control_v": case "Shift_V":
+				case "Control_Shift_Z": case "Control_Shift_Y":
+					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard$Change_In", "START");
+					break;
+				case "Alt_Shift_F11":	
+					processAnimation(Constants.BACK, print_writers, "Change$GlobalStats$In", "START");
+					break;	
 				}
 			break;	
 			}
@@ -8025,6 +8117,10 @@ public class Animation
 				return CricketUtil.NO;
 			}
 			switch(whatToProcess.split(",")[0]) {
+			case "Shift_L":
+				processAnimation("", print_writers, "Change_MVP$Performance", "SHOW 0.0");
+				this.whichGraphicOnScreen = whatToProcess;
+				break;
 			case "Shift_F12":
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Ident_Change", "SHOW 0.0");
 				break;
@@ -8176,7 +8272,8 @@ public class Animation
 					break;
 			case "F1": case "Shift_T": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11":
 			case "F2": case "Alt_F11": case "Shift_F10": case "z": case "x": case "c": case "v": case "Alt_F5": case "Control_Shift_F1":
-			case "Control_Shift_F2": case "p":
+			case "Control_Shift_F2": case "p": case "Control_z": case "Control_x": case "Control_c": case "Control_v": case "Shift_V":
+			case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_Shift_F11":
 				switch(whatToProcess.split(",")[0]) {
 				case "F1":
 					if(caption.this_fullFramesGfx.WhichScoreCard.equalsIgnoreCase("NORMAL")) {
@@ -8250,10 +8347,15 @@ public class Animation
 //					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Worm", "SHOW 2.500");
 //					processAnimation(Constants.BACK, print_writers, "Change$Worm", "SHOW 0.0");
 //					break;
-//				case "z": case "x": case "c": case "v":
-//					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$LeaderBoard_3Col", "SHOW 2.500");
-//					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard_3Col", "SHOW 0.0");
-//					break;
+				case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_c": case "Control_v": case "Shift_V":
+				case "Control_Shift_Z": case "Control_Shift_Y":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$LeaderBoard", "SHOW 2.500");
+					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard", "SHOW 0.0");
+					break;
+				case "Alt_Shift_F11":
+					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$GlobalStats", "SHOW 2.700");
+					processAnimation(Constants.BACK, print_writers, "Change$GlobalStats", "SHOW 0.0");
+					break;
 				}
 				switch(whichGraphicOnScreen.split(",")[0]) {
 				case "F1":
@@ -8310,9 +8412,13 @@ public class Animation
 //				case "Shift_F10":
 //					processAnimation(Constants.BACK, print_writers, "Change$Worm", "SHOW 0.0");
 //					break;
-//				case "z": case "x": case "c": case "v":
-//					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard_3Col", "SHOW 0.0");
-//					break;
+				case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_c": case "Control_v": case "Shift_V":
+				case "Control_Shift_Z": case "Control_Shift_Y":
+					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard", "SHOW 0.0");
+					break;
+				case "Alt_Shift_F11":
+					processAnimation(Constants.BACK, print_writers, "Change$GlobalStats", "SHOW 0.0");
+					break;	
 				}
 				processAnimation(Constants.BACK, print_writers, "Change$Header", "SHOW 0.0");
 				processAnimation(Constants.BACK, print_writers, "Change$SubHeader", "SHOW 0.0");
@@ -14289,6 +14395,9 @@ public class Animation
 			
 			processAnimation(Constants.BACK, print_writers, "anim_MatchIdImage", "SHOW 0.0");
 			
+			processAnimation("", print_writers, "anim_MVP", "SHOW 0.0");
+			processAnimation("", print_writers, "Change_MVP", "SHOW 0.0");
+			
 			if(whatToProcess.contains("CLEAR-ALL")) {
 				
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar", "SHOW 0.0");
@@ -19052,10 +19161,22 @@ public class Animation
 				if(whichside == 1) {
 					if(whatToProcess.contains(",")) {
 						switch(whatToProcess.split(",")[0]) {
+						case "Shift_L":
+							previewCommand = "anim_MVP$In_Out 2.000 anim_MVP$In_Out$Essentilas$In 1.980 ";
+							switch (whatToProcess.split(",")[2]) {
+							case "PERFORMANCE":
+								previewCommand = previewCommand + "anim_MVP$In_Out$PerformanceSubTitle$In 1.800 anim_MVP$In_Out$Performance$In 1.800";
+								break;
+							default:
+								previewCommand = previewCommand + "anim_MVP$In_Out$LeaderBoard$In 2.000";
+								break;
+							}
+							break;
 						case "F1":  case "Control_Shift_A": case "F2": case "F4": case "Control_F11": case "Control_F7": case "Shift_F8":
 						case "Shift_K":	case "Control_p": case "Shift_F11": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x":
 						case "Control_c": case "Control_v": case "Shift_V": case "Control_F10": case "Shift_T": case "Control_Shift_F1": case "Shift_F10":
 						case "Control_Shift_F7": case "Control_Shift_F2": case "p": case "Control_d": case "Control_e":
+						case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_Shift_F11":
 							previewCommand = "Anim_Infobar$Push 0.500 anim_Fullframes$In_Out$Essentials$In 2.700 anim_Fullframes$In_Out$Header$In 2.700 "
 									+ "anim_Fullframes$In_Out$SubHeader$In 2.700 anim_Fullframes$In_Out$Footer$In 2.700";
 							break;
@@ -19120,20 +19241,28 @@ public class Animation
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Standings$In 2.700";
 							break;
 						case "z": case "x": case "c": case "v":	case "Control_c": case "Control_v": case "Control_z": case "Control_x":
+						case "Control_Shift_Z": case "Control_Shift_Y":
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$LeaderBoard$In 2.700";
-							previewCommand = previewCommand + " LeaderBoardHighlight$Side1$Player" + whatToProcess.split(",")[2].split("_")[0] + " 1.574";
+//							previewCommand = previewCommand + " LeaderBoardHighlight$Side1$Player" + whatToProcess.split(",")[2].split("_")[0] + " 1.574";
 							break;
 						case "Shift_V":
-							previewCommand = previewCommand + " Anim_FullFrames$In_Out$Main$LeaderBoard$In 2.220";
+							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$LeaderBoard$In 2.000";
+							break;
+						case "Alt_Shift_F11":
+							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$GlobalStats$In 2.300";
 							break;
 						}
 					}
 				}else if(whichside == 2) {
 					if(whatToProcess.contains(",")) {
 						switch(whatToProcess.split(",")[0]) {
+						case "Shift_L":
+							previewCommand = "Change_MVP$Performance 1.620 Change_MVP$Performance$Change_Out 1.080 Change_MVP$Performance$Change_In 1.620";
+							break;
 						case "F1": case "Control_Shift_A": case "F2": case "F4": case "Control_F11": case "Shift_T": case "Shift_F8": case "Shift_K":
 						case "Control_p": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_F7": case "Control_Shift_F1":
-						case "Control_Shift_F7": case "Control_Shift_F2": case "p":
+						case "Control_Shift_F7": case "Control_Shift_F2": case "p": case "Control_c": case "Control_v": case "Shift_V":
+						case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_Shift_F11":
 							previewCommand = previewCommand + "Change$Header 1.300 Change$Header$Change_In 1.300 Change$Header$Change_Out 0.800 "
 									+ "Change$SubHeader 1.100 Change$SubHeader$Change_In 1.100 Change$SubHeader$Change_Out 0.500 "
 									+ "Change$Footer 1.300 Change$Footer$Change_In 1.300 Change$Footer$Change_Out 0.500";
@@ -19181,11 +19310,17 @@ public class Animation
 //									previewCommand = previewCommand + " Change$Standings 1.543 Change$Standings$Change_Out 0.760 "
 //											+ "Change$Standings$Change_In 1.543";
 //									break;
-//								case "z": case "x": case "c": case "v":	case "Control_z": case "Control_x":
-//									previewCommand = previewCommand + " Change$LeaderBoard 2.200 Change$LeaderBoard$Change_Out 0.760 "
-//											+ "Change$LeaderBoard$Change_In 2.200";
+								case "z": case "x": case "c": case "v":	case "Control_z": case "Control_x": 
+								case "Control_c": case "Control_v": case "Shift_V":
+								case "Control_Shift_Z": case "Control_Shift_Y":	
+									previewCommand = previewCommand + " Change$LeaderBoard 2.200 Change$LeaderBoard$Change_Out 0.540 "
+											+ "Change$LeaderBoard$Change_In 1.400";
 //									previewCommand = previewCommand + " LeaderBoardHighlight$Side2$Player" + whatToProcess.split(",")[2].split("_")[0] + " 1.574";
-//									break;	
+									break;
+								case "Alt_Shift_F11":
+									previewCommand = previewCommand + " Change$GlobalStats 1.700 Change$GlobalStats$Out 0.780 "
+											+ "Change$GlobalStats$In 1.700";
+									break;	
 								}
 							}
 							if(!whichGraphicOnScreen.split(",")[0].equalsIgnoreCase(whatToProcess.split(",")[0])) {
@@ -19232,11 +19367,15 @@ public class Animation
 //									previewCommand = previewCommand + " Change$Standings 1.543 Change$Standings$Change_Out 0.760 "
 //											+ "Change$Standings$Change_In 1.543";
 //									break;
-//								case "z": case "x": case "c": case "v":	case "Control_z": case "Control_x":
-//									previewCommand = previewCommand + " Change$LeaderBoard 2.200 Change$LeaderBoard$Change_Out 0.760 "
-//											+ "Change$LeaderBoard$Change_In 2.200";
+								case "z": case "x": case "c": case "v":	case "Control_z": case "Control_x":
+									previewCommand = previewCommand + " Change$LeaderBoard 1.400 Change$LeaderBoard$Change_Out 0.540 "
+											+ "Change$LeaderBoard$Change_In 1.400";
 //									previewCommand = previewCommand + " LeaderBoardHighlight$Side2$Player" + whatToProcess.split(",")[2].split("_")[0] + " 1.574";
-//									break;
+									break;
+								case "Alt_Shift_F11":
+									previewCommand = previewCommand + " Change$GlobalStats 1.700 Change$GlobalStats$Out 0.780 "
+											+ "Change$GlobalStats$In 1.700";
+									break;		
 								}
 							}
 //							previewCommand = previewCommand + " Change$Footer 1.700 Change$Footer$Change_In 1.700 Change$Footer$Chnage_Out 0.580";
@@ -19249,8 +19388,17 @@ public class Animation
 						}
 					}
 				}
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/gfx_FullFrames "
-				    	+ "C:/Temp/Preview.tga " + previewCommand + " \0", print_writer);
+				
+				switch(whatToProcess.split(",")[0]) {
+				case "Shift_L":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/MVP "
+					    	+ "C:/Temp/Preview.tga " + previewCommand + " \0", print_writer);
+					break;
+				default:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/gfx_FullFrames "
+					    	+ "C:/Temp/Preview.tga " + previewCommand + " \0", print_writer);
+					break;
+				}
 				break;
 			}
 		}

@@ -8266,22 +8266,58 @@ function addItemsToList(whatToProcess,dataToProcess)
 			cellCount++;
 			break;
 		case 'Shift_L':
-			header_text.innerHTML = 'MOST 10'; 
-		
-			select = document.createElement('select');
-			select.id = 'selectType';
-			select.name = select.id;
-			
-			['MOST RUNS', 'MOST WICKETS', 'MOST FOURS', 'MOST SIXES', 'HIGHEST SR', 'BEST ECONOMY']
-			    .forEach(text => {
+			switch($('#selected_broadcaster').val().toUpperCase()){
+			case 'ISPL_S4':
+				header_text.innerHTML = 'MVP LEADERBOARD'; 
+
+				select = document.createElement('select');
+				select.id = 'selectType';
+				select.name = select.id;
+				
+				['LEADERBOARD', 'PERFORMANCE'].forEach(text => {
 			        const option = new Option(text, text);
 			        select.add(option);
 			    });
+				
+				select.setAttribute('onchange', "setDropdownOptionToSelectOptionArray(this, 0)");
+				row.insertCell(cellCount).appendChild(select);
+				setDropdownOptionToSelectOptionArray($(select), 0);
+				cellCount++;
+				
+				select = document.createElement('select');
+				select.id = 'selectNumber';
+				select.name = select.id;
+				
+				['1 TO 3', '4 TO 6'].forEach(text => {
+			        const option = new Option(text, text);
+			        select.add(option);
+			    });
+				
+				select.setAttribute('onchange', "setDropdownOptionToSelectOptionArray(this, 1)");
+				row.insertCell(cellCount).appendChild(select);
+				setDropdownOptionToSelectOptionArray($(select), 1);
+				cellCount++;
+				break;
+			default:
+				header_text.innerHTML = 'MOST 10'; 
+
+				select = document.createElement('select');
+				select.id = 'selectType';
+				select.name = select.id;
+				
+				['MOST RUNS', 'MOST WICKETS', 'MOST FOURS', 'MOST SIXES', 'HIGHEST SR', 'BEST ECONOMY']
+				    .forEach(text => {
+				        const option = new Option(text, text);
+				        select.add(option);
+				    });
+				
+				select.setAttribute('onchange', "setDropdownOptionToSelectOptionArray(this, 0)");
+				row.insertCell(cellCount).appendChild(select);
+				setDropdownOptionToSelectOptionArray($(select), 0);
+				cellCount++;
+				break;
+			}	
 			
-			select.setAttribute('onchange', "setDropdownOptionToSelectOptionArray(this, 0)");
-			row.insertCell(cellCount).appendChild(select);
-			setDropdownOptionToSelectOptionArray($(select), 0);
-			cellCount++;
 			break;
 		case 'Alt_f':
 			header_text.innerHTML = 'Mini Options'; 
@@ -8789,7 +8825,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					switch($('#selected_broadcaster').val().toUpperCase()){
 					case 'ISPL': case 'ISPL_S4':
 						for(i=0;i<dataToProcess.length;i++){
-							if(dataToProcess[i].ballsBowled>=36){
+							if(dataToProcess[i].ballsBowled>=12){
 								if(num<5){
 									option = document.createElement('option');
 						            option.value = (num+1)+ "_" + dataToProcess[i].playerId;
@@ -8839,7 +8875,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					select.name = select.id;
 					num = 0;
 					for(i=0;i<dataToProcess.length;i++){
-						if(dataToProcess[i].ballsFaced>=50){
+						if(dataToProcess[i].ballsFaced>=12){
 							if(num<5){
 								option = document.createElement('option');
 					            option.value = (num+1)+ "_" + dataToProcess[i].playerId;

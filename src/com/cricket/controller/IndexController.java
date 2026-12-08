@@ -1609,6 +1609,7 @@ public class IndexController
 		            	top_ten_beststat.add(CricketFunctions.getProcessedBatsmanBestStats(bs));
 		            }
 					Collections.sort(top_ten_beststat,new CricketFunctions.BatsmanBestStatsComparator());
+					
 					break;
 				case "Control_x": case "Control_Alt_6":
 		            for(BestStats bs : tourn.getBowler_best_Stats()) {

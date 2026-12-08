@@ -814,8 +814,18 @@ public class Caption
 				status = this_fullFramesGfx.populateLofLeaderBoard(whichSide, whatToProcess, matchAllData);
 				break;
 			case "Shift_L":
-				this_fullFramesGfx.whichtype = whatToProcess.split(",")[2];
-				status = this_fullFramesGfx.populateLeaderBoard(whichSide, whatToProcess, matchAllData, 0);
+				if(config.getBroadcaster().toUpperCase().equalsIgnoreCase(Constants.ISPL_S4)) {
+					this_scene = new Scene();
+					this_scene.LoadScene("MVP", print_writers, config);
+					
+					this_fullFramesGfx.WhichStyle = whatToProcess.split(",")[2];
+					this_fullFramesGfx.WhichGroup = whatToProcess.split(",")[3];
+					
+					status = this_fullFramesGfx.populateFFMVP(whichSide,whatToProcess.split(",")[0], matchAllData, 0);
+				}else {
+					this_fullFramesGfx.whichtype = whatToProcess.split(",")[2];
+					status = this_fullFramesGfx.populateLeaderBoard(whichSide, whatToProcess, matchAllData, 0);
+				}
 				break;
 			case "Control_Alt_z":
 				this_fullFramesGfx.FirstPlayerId = Integer.valueOf((whatToProcess.split(",")[2]).split("_")[1]);

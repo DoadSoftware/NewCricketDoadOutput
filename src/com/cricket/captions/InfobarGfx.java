@@ -1219,9 +1219,9 @@ public class InfobarGfx
 		
 		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$BowlingCard$TapeBallOver*ACTIVE SET 0\0", print_writers);
 		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$BowlingCard$Header$txt_Header1*GEOM*TEXT SET " + 
-				inning.getBatting_team().getTeamName2() + "\0",print_writers);
+				inning.getBowling_team().getTeamName2() + "\0",print_writers);
 		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$BowlingCard$Header$txt_Header2*GEOM*TEXT SET " + 
-				inning.getBatting_team().getTeamName3() + "\0",print_writers);
+				inning.getBowling_team().getTeamName3() + "\0",print_writers);
 		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$BowlingCard$Header$img_Icons*TEXTURE*IMAGE SET " + 
 				Constants.ISPL_S4_ICONS + "Bowler" + "\0",print_writers);
 		
@@ -4838,6 +4838,8 @@ public class InfobarGfx
 			
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BatterGrp$Batter" + WhichBatsman + "$PlayerImage$Side"
 					+ WhichSide + "$select_Image*FUNCTION*Omo*vis_con SET " + infobar.getInfobar_photo_omo() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BatterGrp$Batter" + WhichBatsman + "$BatterData$Side"
+					+ WhichSide + "$select_Image*FUNCTION*Omo*vis_con SET " + infobar.getInfobar_photo_omo() + "\0", print_writers);
 			
 			if(!CricketFunctions.checkBatAndBallImpactInOutPlayer(matchAllData.getEventFile().getEvents(), battingCardList.get(WhichBatsman-1).getPlayer().getPlayerId()).isEmpty()) {
 				switch(CricketFunctions.checkBatAndBallImpactInOutPlayer(matchAllData.getEventFile().getEvents(), battingCardList.get(WhichBatsman-1).getPlayer().getPlayerId())) {
@@ -5531,6 +5533,8 @@ public class InfobarGfx
 			}
 			
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BatterGrp$SpecialBatter" + WhichBatsman + "$PlayerImage$Side"
+					+ WhichSide + "$select_Image*FUNCTION*Omo*vis_con SET " + infobar.getInfobar_photo_omo() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$BatterGrp$SpecialBatter" + WhichBatsman + "$BatterData$Side"
 					+ WhichSide + "$select_Image*FUNCTION*Omo*vis_con SET " + infobar.getInfobar_photo_omo() + "\0", print_writers);
 			
 			if(!CricketFunctions.checkBatAndBallImpactInOutPlayer(matchAllData.getEventFile().getEvents(), battingCardList.get(WhichBatsman-1).getPlayer().getPlayerId()).isEmpty()) {
