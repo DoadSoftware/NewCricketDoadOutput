@@ -3484,9 +3484,9 @@ public class InfobarGfx
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$TeamLogos$Team2$img_TeamLogoTrail2*TEXTURE*IMAGE SET " + 
 						Constants.ISPL_S4_LOGOS_PATH + inning.getBowling_team().getTeamBadge() + "\0", print_writers);
 				
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$Score$ShiftForPowerPlay$txt_TeamFirstName*GEOM*TEXT SET " + 
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$Score$ShiftForSpecialOver$txt_TeamFirstName*GEOM*TEXT SET " + 
 						inning.getBatting_team().getTeamName2() + "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$Score$ShiftForPowerPlay$txt_TeamLastName*GEOM*TEXT SET " + 
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$Score$ShiftForSpecialOver$txt_TeamLastName*GEOM*TEXT SET " + 
 						inning.getBatting_team().getTeamName3() + "\0", print_writers);
 			}
 			
@@ -3494,8 +3494,7 @@ public class InfobarGfx
 					CricketFunctions.getTeamScoreAddBonusRuns(matchAllData.getEventFile().getEvents(), inning, bowler_id, "-", false) + "\0", print_writers);
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$Score$Overs$txt_Overs*GEOM*TEXT SET " + 
 					CricketFunctions.OverBalls(inning.getTotalOvers(),inning.getTotalBalls()) + "\0", print_writers);
-			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$Score$Overs$txt_OversHead*GEOM*TEXT SET " + 
-					(inning.getTotalOvers() == 1 && inning.getTotalBalls() == 0 ? "OVR" : "OVR") + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$Score$Overs$txt_OversHead*GEOM*TEXT SET \0", print_writers);
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$Score$PwerPlay$txt_PowerPlay*GEOM*TEXT SET P\0", print_writers);
 			
 			if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.SUPER_OVER)) {

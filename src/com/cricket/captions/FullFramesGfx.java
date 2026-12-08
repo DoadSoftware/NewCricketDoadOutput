@@ -18395,21 +18395,8 @@ public class FullFramesGfx
 							}
 							
 							for(FallOfWicket fow : inning.getFallsOfWickets()) {
-								if(cr_over_nums < fow.getFowOvers()) {
-									if(inning.getSpecialRuns() != null && !inning.getSpecialRuns().isEmpty()) {
-										if(inning.getSpecialRuns().startsWith("+")) {
-											fow_runss = (fow.getFowRuns() + Integer.valueOf(inning.getSpecialRuns().replace("+", "")));
-										}else if(inning.getSpecialRuns().startsWith("-")) {
-											fow_runss = (fow.getFowRuns() - Integer.valueOf(inning.getSpecialRuns().replace("-", "")));
-										}
-									}else {
-										fow_runss = fow.getFowRuns();
-									}
-								}else {
-									fow_runss = fow.getFowRuns();
-								}
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + "$BowlingCard$"
-										+ "Row11$Runs$" + fow.getFowNumber() + "$txt_WicketRuns*GEOM*TEXT SET " + fow_runss + "\0", print_writers);
+										+ "Row11$Runs$" + fow.getFowNumber() + "$txt_WicketRuns*GEOM*TEXT SET " + fow.getFowRuns() + "\0", print_writers);
 							}
 						}
 					}
@@ -18701,21 +18688,8 @@ public class FullFramesGfx
 					}
 					
 					for(FallOfWicket fow : inning.getFallsOfWickets()) {
-						if(cr_over_nums < fow.getFowOvers()) {
-							if(inning.getSpecialRuns() != null && !inning.getSpecialRuns().isEmpty()) {
-								if(inning.getSpecialRuns().startsWith("+")) {
-									fow_runss = (fow.getFowRuns() + Integer.valueOf(inning.getSpecialRuns().replace("+", "")));
-								}else if(inning.getSpecialRuns().startsWith("-")) {
-									fow_runss = (fow.getFowRuns() - Integer.valueOf(inning.getSpecialRuns().replace("-", "")));
-								}
-							}else {
-								fow_runss = fow.getFowRuns();
-							}
-						}else {
-							fow_runss = fow.getFowRuns();
-						}
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + "$Bowling_Performer$DataAll$"
-								+ "Row11$Runs$" + fow.getFowNumber() + "$txt_WicketRuns*GEOM*TEXT SET " + fow_runss + "\0", print_writers);
+								+ "Row11$Runs$" + fow.getFowNumber() + "$txt_WicketRuns*GEOM*TEXT SET " + fow.getFowRuns() + "\0", print_writers);
 					}
 				}
 			}

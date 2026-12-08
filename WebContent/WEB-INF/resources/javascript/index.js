@@ -96,7 +96,7 @@ function initialiseForm(whatToProcess,dataToProcess)
 		dataToProcess.match.inning.forEach(function(inn){
 			if(inn.inningNumber<=2){
 				//ChallengeScore
-				if ($('#selected_broadcaster').val().toUpperCase() === 'ISPL') {
+				if ($('#selected_broadcaster').val().toUpperCase() === 'ISPL' || $('#selected_broadcaster').val().toUpperCase() === 'ISPL_S4') {
 				    document.getElementById('inning1_teamName').innerHTML = dataToProcess.match.inning[0].batting_team.teamName1;
 				    document.getElementById('inning1_teamScore_lbl').innerText = ChallengeScoreRUNS(dataToProcess, dataToProcess.match.inning[0]) + 
 				        (parseInt(dataToProcess.match.inning[0].totalWickets) < 10 ? "-" + dataToProcess.match.inning[0].totalWickets : "") + 

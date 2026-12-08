@@ -3891,6 +3891,9 @@ public class Animation
 				caption.this_infobarGfx.infobar.setLof_section("");
 				caption.this_infobarGfx.infobar.setLast_lof_section("");
 				whichGraphicOnScreen = "";
+				
+				TimeUnit.MILLISECONDS.sleep(1000);
+				processAnimation(Constants.FRONT, print_writers, "anim_LOF", "SHOW 0.0");
 				break;
 			case "Control_Shift_M": case "Control_Shift_L":
 				processAnimation(Constants.FRONT, print_writers, "anim_Ident", "CONTINUE");
