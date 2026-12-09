@@ -8246,6 +8246,8 @@ public class FullFramesGfx
 				case Constants.ISPL_S4:
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
 							+ "$Select_GraphicsStyle*FUNCTION*Omo*vis_con SET 10\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+							+ "$Manhattan$LegendGrp$Legend_2$txt_Legend*GEOM*TEXT SET " + "DOUBLE TROUBLE OVER" + "\0", print_writers);
 					break;	
 				case Constants.ICC_U19_2023: case Constants.NPL: case Constants.MPL: case Constants.APL:
 					System.out.println("1");

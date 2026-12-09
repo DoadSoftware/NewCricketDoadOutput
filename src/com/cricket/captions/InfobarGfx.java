@@ -207,12 +207,25 @@ public class InfobarGfx
 								TimeUnit.MILLISECONDS.sleep(200);
 							}
 							
+							if(infobar.getSpecial_section() != null && !infobar.getSpecial_section().isEmpty()){
+								this_animation.processAnimation(Constants.FRONT, print_writers, "ChangeForSpecialOver$In_Out", "CONTINUE");
+								this_animation.processAnimation(Constants.FRONT, print_writers, "Special_Overs$In_Out", "CONTINUE");
+								TimeUnit.MILLISECONDS.sleep(200);
+							}
+							
 							this_animation.processAnimation(Constants.FRONT, print_writers, "anim_Infobar$NormalToResult", "CONTINUE");
 							
 							infobar.setFull_section("");
 							infobar.setLast_full_section("");
 							infobar.setRight_full_section("");
 							infobar.setLast_right_full_section("");
+							
+							TimeUnit.MILLISECONDS.sleep(1000);
+							this_animation.processAnimation(Constants.FRONT, print_writers, "ChangeForSpecialOver", "SHOW 0.0");
+							this_animation.processAnimation(Constants.FRONT, print_writers, "Special_Overs", "SHOW 0.0");
+							this_animation.processAnimation(Constants.FRONT, print_writers, "Chnage_SpecialOver", "SHOW 0.0");
+							infobar.setSpecial_section("");
+							infobar.setLast_special_section("");
 							
 							this.infobar.setResult_on_screen(true);
 						}else {

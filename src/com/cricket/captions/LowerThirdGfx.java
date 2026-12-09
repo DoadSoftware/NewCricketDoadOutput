@@ -3452,16 +3452,7 @@ public class LowerThirdGfx
 			
 			switch (config.getBroadcaster().toUpperCase()) {
 			case Constants.ISPL: case Constants.ISPL_S4:
-				for(int j= matchAllData.getEventFile().getEvents().size()-1;j >= 0 ; j--) {
-					if(matchAllData.getEventFile().getEvents().get(j).getEventInningNumber() == inning.getInningNumber()) {
-						if(matchAllData.getEventFile().getEvents().get(j).getEventExtra() != null) {
-							if(matchAllData.getEventFile().getEvents().get(j).getEventExtra().equalsIgnoreCase("challenge")) {
-								cr_over_num = matchAllData.getEventFile().getEvents().get(j).getEventOverNo();
-							}
-						}
-					}
-				}
-				
+
 				if(inning.getFallsOfWickets() == null || inning.getFallsOfWickets().size() <= 0) {
 					lowerThird = new LowerThird("", inning.getBatting_team().getTeamName3(), "","FALL OF WICKET", String.valueOf(inning.getTotalRuns() + "-" 
 							+ inning.getTotalWickets()), "", 2,"",inning.getBatting_team().getTeamBadge(),new String[]{" "},new String[]{" "},new String[]{"WKTS","SCORE"},
@@ -3470,19 +3461,7 @@ public class LowerThirdGfx
 				else if(inning.getFallsOfWickets() != null || inning.getFallsOfWickets().size() > 0) {
 					for(int fow_id=0;fow_id<inning.getFallsOfWickets().size();fow_id++) {
 						fowNumber[fow_id] = String.valueOf(fow_id+1);
-						if(cr_over_num < inning.getFallsOfWickets().get(fow_id).getFowOvers()) {
-							if(inning.getSpecialRuns() != null && !inning.getSpecialRuns().isEmpty()) {
-								if(inning.getSpecialRuns().startsWith("+")) {
-									fowData[fow_id] = String.valueOf((inning.getFallsOfWickets().get(fow_id).getFowRuns() + Integer.valueOf(inning.getSpecialRuns().replace("+", ""))));
-								}else if(inning.getSpecialRuns().startsWith("-")) {
-									fowData[fow_id] = String.valueOf((inning.getFallsOfWickets().get(fow_id).getFowRuns() - Integer.valueOf(inning.getSpecialRuns().replace("-", ""))));
-								}
-							}else {
-								fowData[fow_id] = String.valueOf(inning.getFallsOfWickets().get(fow_id).getFowRuns());
-							}
-						}else {
-							fowData[fow_id] = String.valueOf(inning.getFallsOfWickets().get(fow_id).getFowRuns());
-						}
+						fowData[fow_id] = String.valueOf(inning.getFallsOfWickets().get(fow_id).getFowRuns());
 					}
 				}
 				break;
