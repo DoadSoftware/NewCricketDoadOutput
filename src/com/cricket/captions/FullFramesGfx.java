@@ -36378,7 +36378,7 @@ public class FullFramesGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + "$LineUp_Single$"
 							+ "Playing_XI$Row" + k1 + "$Base$img_Base1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + team.getTeamBadge() +"\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + "$LineUp_Single$"
-							+ "Playing_XI$Row" + k1 + "$Name_Grp$img_Text1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT1 + team.getTeamBadge() +"\0", print_writers);
+							+ "Playing_XI$Row" + k1 + "$Name_Grp$img_Text1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT1 + "ISPL" +"\0", print_writers);
 					
 					String role = "";
 					//ROLE
@@ -36536,7 +36536,7 @@ public class FullFramesGfx
 //							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + "$LineUp_Single$"
 //									+ "Substitutes$Row" + k1 + "$Name_Grp$img_Base1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + team.getTeamBadge() +"\0", print_writers);
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + "$LineUp_Single$"
-									+ "Substitutes$Row" + k1 + "$Name_Grp$img_Text1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT1 + team.getTeamBadge() +"\0", print_writers);
+									+ "Substitutes$Row" + k1 + "$Name_Grp$img_Text1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT1 + "ISPL" +"\0", print_writers);
 							
 							
 //							if(hsub.getCaptainWicketKeeper() != null && (hsub.getCaptainWicketKeeper().equalsIgnoreCase(CricketUtil.CAPTAIN) || 
