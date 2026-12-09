@@ -819,7 +819,7 @@ public class Caption
 					this_scene.LoadScene("MVP", print_writers, config);
 					
 					this_fullFramesGfx.WhichStyle = whatToProcess.split(",")[2];
-					this_fullFramesGfx.WhichGroup = whatToProcess.split(",")[3];
+					//this_fullFramesGfx.WhichGroup = whatToProcess.split(",")[3];
 					
 					status = this_fullFramesGfx.populateFFMVP(whichSide,whatToProcess.split(",")[0], matchAllData, 0);
 				}else {

@@ -8274,17 +8274,22 @@ function addItemsToList(whatToProcess,dataToProcess)
 				select.id = 'selectType';
 				select.name = select.id;
 				
-				['LEADERBOARD', 'PERFORMANCE'].forEach(text => {
+				/*['LEADERBOARD', 'PERFORMANCE'].forEach(text => {
 			        const option = new Option(text, text);
 			        select.add(option);
-			    });
+			    });*/
+				
+				['LEADERBOARD'].forEach(text => {
+				    const option = new Option(text, text);
+				    select.add(option);
+				});
 				
 				select.setAttribute('onchange', "setDropdownOptionToSelectOptionArray(this, 0)");
 				row.insertCell(cellCount).appendChild(select);
 				setDropdownOptionToSelectOptionArray($(select), 0);
 				cellCount++;
 				
-				select = document.createElement('select');
+				/*select = document.createElement('select');
 				select.id = 'selectNumber';
 				select.name = select.id;
 				
@@ -8295,8 +8300,8 @@ function addItemsToList(whatToProcess,dataToProcess)
 				
 				select.setAttribute('onchange', "setDropdownOptionToSelectOptionArray(this, 1)");
 				row.insertCell(cellCount).appendChild(select);
-				setDropdownOptionToSelectOptionArray($(select), 1);
-				cellCount++;
+				setDropdownOptionToSelectOptionArray($(select), 1);*/
+				//cellCount++;
 				break;
 			default:
 				header_text.innerHTML = 'MOST 10'; 

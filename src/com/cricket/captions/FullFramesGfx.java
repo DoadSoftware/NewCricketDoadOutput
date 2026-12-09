@@ -27833,7 +27833,7 @@ public class FullFramesGfx
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
 					+ "$GlobalStats$Row1$Dehighlight$txt_Name*GEOM*TEXT SET OVERS\0", print_writers);
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-					+ "$GlobalStats$Row2$Dehighlight$txt_Name*GEOM*TEXT SET CHALLENGE OVER\0", print_writers);
+					+ "$GlobalStats$Row2$Dehighlight$txt_Name*GEOM*TEXT SET DOUBLE TROUBLE OVER\0", print_writers);
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
 					+ "$GlobalStats$Row3$Dehighlight$txt_Name*GEOM*TEXT SET SWING BALL OVERS\0", print_writers);
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
@@ -27903,6 +27903,11 @@ public class FullFramesGfx
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + "$GlobalStats$Row3$Dehighlight$Team" 
 						+ i + "$txt_StatValue*GEOM*TEXT SET " + tapeData.split(",")[1] + " (" + CricketFunctions.OverBalls(0, Integer.valueOf(tapeData.split(",")[3])) 
 						+ ")\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+						+ "$GlobalStats$Row3$Dehighlight$txt_Name*GEOM*TEXT SET SWING BALL OVER" + 
+						CricketFunctions.Plural(Integer.valueOf(CricketFunctions.OverBalls(0, Integer.valueOf(tapeData.split(",")[3])))).toUpperCase() + "\0", print_writers);
+				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + "$GlobalStats$Row4$Dehighlight$Team" 
 						+ i + "$txt_StatValue*GEOM*TEXT SET " + Count[0] + "\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + "$GlobalStats$Row5$Dehighlight$Team" 
@@ -44245,6 +44250,9 @@ public class FullFramesGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*TREE*$Main$Main$Side" + WhichSide + "$LeaderBoard$" + (j+1) + "$MVP_Data$img_TeamLogo*TEXTURE*IMAGE SET " 
 							+ Constants.ISPL_S4_LOGOS_PATH + team.getTeamBadge() + "\0", print_writers);
 					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*TREE*$Main$Main$Side" + WhichSide + "$LeaderBoard$" + (j+1) + "$MVP_Data$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1 + team.getTeamBadge() + "\0", print_writers);
+					
 					if(config.getPrimaryIpAddress().equalsIgnoreCase("LOCALHOST")) {
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*TREE*$Main$Main$Side" + WhichSide + "$LeaderBoard$" + (j+1) + "$MVP_Data$ImageGrp$img_ImageShadow*TEXTURE*IMAGE SET "
 								+Constants.ISPL_S4_LOCAL_PHOTO_PATH + team.getTeamName4()+ Constants.LEFT_1024+player.getPhoto()+ CricketUtil.PNG_EXTENSION+"\0", print_writers);
@@ -46977,9 +46985,9 @@ public class FullFramesGfx
 					"$HeaderType1$img_TeamLogo*TEXTURE*IMAGE SET " + Constants.ISPL_S4_LOGOS_PATH + "ISPL" + "\0", print_writers);
 			
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Header$Side"+ WhichSide + 
-					"$HeaderType1$txt_Header1*GEOM*TEXT SET STANDINGS\0", print_writers);
+					"$HeaderType1$txt_Header1*GEOM*TEXT SET POINTS\0", print_writers);
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Header$Side"+ WhichSide + 
-					"$HeaderType1$txt_Header2*GEOM*TEXT SET\0", print_writers);
+					"$HeaderType1$txt_Header2*GEOM*TEXT SET TABLE\0", print_writers);
 			
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$Header$Side" + WhichSide + 
 					"$HeaderType1$TextAll$Icon$select_Icon*FUNCTION*Omo*vis_con SET 0 \0", print_writers);
