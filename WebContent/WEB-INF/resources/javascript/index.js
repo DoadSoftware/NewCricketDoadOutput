@@ -3330,11 +3330,6 @@ function addItemsToList(whatToProcess,dataToProcess)
 					option.text = 'Super Over';
 					select.appendChild(option);
 					
-					option = document.createElement('option');
-					option.value = 'CRR';
-					option.text = 'Current Run Rate';
-					select.appendChild(option);
-					
 					session_match.match.inning.forEach(function(inn){
 						if(inn.isCurrentInning == 'YES' && session_match.setup.matchType != 'TEST' && session_match.setup.matchType != 'FC'){
 							if(inn.inningNumber == 1){
@@ -3397,59 +3392,68 @@ function addItemsToList(whatToProcess,dataToProcess)
 					select = document.createElement('select');
 					select.id = 'selectRightBottom';
 					select.name = select.id;
-
-					option = document.createElement('option');
-					option.value = 'OVER';
-					option.text = 'This Over';
-					select.appendChild(option);
-
-					option = document.createElement('option');
-					option.value = 'BOWLING_END';
-					option.text = 'Bowling End';
-					select.appendChild(option);
-
-					option = document.createElement('option');
-					option.value = 'ECONOMY';
-					option.text = 'Economy';
-					select.appendChild(option);
-
-					option = document.createElement('option');
-					option.value = 'BOWLING_STYLE';
-					option.text = 'Bowling Style';
-					select.appendChild(option);
-
-					session_match.match.inning.forEach(function(inn){
-						if(inn.isCurrentInning == 'YES' && session_match.setup.matchType != 'TEST' && session_match.setup.matchType != 'FC'){
-							if(inn.inningNumber == 1){
-								option = document.createElement('option');
-								option.value = 'CRR';
-								option.text = 'Current Run Rate';
-								select.appendChild(option);
-							}
-							else{
-								option = document.createElement('option');
-								option.value = 'CRR';
-								option.text = 'Current Run Rate';
-								select.appendChild(option);
-								
-								option = document.createElement('option');
-								option.value = 'RRR';
-								option.text = 'Required Run Rate';
-								select.appendChild(option);
-								
-								option = document.createElement('option');
-								option.value = 'TARGET';
-								option.text = 'Target';
-								select.appendChild(option);
-								
-								option = document.createElement('option');
-								option.value = 'EQUATION';
-								option.text = 'Equation';
-								select.appendChild(option);
-							}
-						}
-					});
 					
+					if(session_match.setup.matchType == 'SUPER_OVER'){
+						
+						option = document.createElement('option');
+						option.value = 'OVER';
+						option.text = 'This Over';
+						select.appendChild(option);
+						
+					}else{
+						option = document.createElement('option');
+						option.value = 'OVER';
+						option.text = 'This Over';
+						select.appendChild(option);
+
+						option = document.createElement('option');
+						option.value = 'BOWLING_END';
+						option.text = 'Bowling End';
+						select.appendChild(option);
+
+						option = document.createElement('option');
+						option.value = 'ECONOMY';
+						option.text = 'Economy';
+						select.appendChild(option);
+
+						option = document.createElement('option');
+						option.value = 'BOWLING_STYLE';
+						option.text = 'Bowling Style';
+						select.appendChild(option);
+
+						session_match.match.inning.forEach(function(inn){
+							if(inn.isCurrentInning == 'YES' && session_match.setup.matchType != 'TEST' && session_match.setup.matchType != 'FC'){
+								if(inn.inningNumber == 1){
+									option = document.createElement('option');
+									option.value = 'CRR';
+									option.text = 'Current Run Rate';
+									select.appendChild(option);
+								}
+								else{
+									option = document.createElement('option');
+									option.value = 'CRR';
+									option.text = 'Current Run Rate';
+									select.appendChild(option);
+									
+									option = document.createElement('option');
+									option.value = 'RRR';
+									option.text = 'Required Run Rate';
+									select.appendChild(option);
+									
+									option = document.createElement('option');
+									option.value = 'TARGET';
+									option.text = 'Target';
+									select.appendChild(option);
+									
+									option = document.createElement('option');
+									option.value = 'EQUATION';
+									option.text = 'Equation';
+									select.appendChild(option);
+								}
+							}
+						});
+					}
+
 					select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 1)");
 					row.insertCell(cellCount).appendChild(select);
 					setDropdownOptionToSelectOptionArray($(select),1);

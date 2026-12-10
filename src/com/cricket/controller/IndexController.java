@@ -1820,7 +1820,11 @@ public class IndexController
 	    		if (session_configuration.getPrimaryVariousOptions().contains(Constants.FULL_FRAMER)) {
 	                this_scene.LoadScene("FULL-FRAMERS",print_writers,session_configuration);
 	            }
-	    		this_scene.LoadScene("OVERLAYS", print_writers, session_configuration);
+	    		if(session_match.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.SUPER_OVER)) {
+	    			this_scene.LoadScene("OVERLAYS_SUPER_OVER", print_writers, session_configuration);
+	    		}else {
+	    			this_scene.LoadScene("OVERLAYS", print_writers, session_configuration);
+	    		}
                 this_animation.ResetAnimation("CLEAR-ALL",print_writers,session_configuration);
                 this_caption.this_infobarGfx.TournamentColor(print_writers, session_configuration, session_match);
                 //this_caption.this_fullFramesGfx.FFTournamentColor(print_writers, session_configuration);
