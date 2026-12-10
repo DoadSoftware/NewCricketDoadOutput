@@ -19272,10 +19272,10 @@ public class Animation
 									previewCommand = previewCommand + " Change$BattingCard 2.100 Change$BattingCard$Out 0.720 Change$BattingCard$Change_In 2.100";
 									break;
 								case "Control_Shift_F1":
-									previewCommand = previewCommand + " Change$BattingPerformer 2.120 Change$BattingPerformer$Out 0.720 Change$BattingPerformer$Change_In 2.120";
+									previewCommand = previewCommand + " Change$BattingPerformer 2.120 Change$BattingPerformer$Change_Out 0.720 Change$BattingPerformer$Change_In 2.120";
 									break;
 								case "Control_Shift_F2":
-									previewCommand = previewCommand + " Change$BowlingPerformer 2.020 Change$BowlingPerformer$Out 0.700 Change$BowlingPerformer$Change_In 2.020";
+									previewCommand = previewCommand + " Change$BowlingPerformer 2.020 Change$BowlingPerformer$Change_Out 0.700 Change$BowlingPerformer$Change_In 2.020";
 									break;
 								case "p":
 									previewCommand = previewCommand + " Change$BattingPerformer 1.680 Change$BattingPerformer$Out 0.680 Change$BattingPerformer$Change_In 1.680";
@@ -19306,10 +19306,9 @@ public class Animation
 									previewCommand = previewCommand + " Change$Partnership 1.420 Change$Partnership$Change_Out 0.600 "
 											+ "Change$Partnership$Change_In 1.420";
 									break;
-//								case "Control_p":
-//									previewCommand = previewCommand + " Change$Standings 1.543 Change$Standings$Change_Out 0.760 "
-//											+ "Change$Standings$Change_In 1.543";
-//									break;
+								case "Control_p":
+									previewCommand = previewCommand + " Change$Standings 1.680 Change$Standings$Change_Out 0.680 Change$Standings$Change_In 1.680";
+									break;
 								case "z": case "x": case "c": case "v":	case "Control_z": case "Control_x": 
 								case "Control_c": case "Control_v": case "Shift_V":
 								case "Control_Shift_Z": case "Control_Shift_Y":	
@@ -19335,7 +19334,10 @@ public class Animation
 									previewCommand = previewCommand + " Change$BattingCard 2.100 Change$BattingCard$Out 0.720 Change$BattingCard$Change_In 2.100";
 									break;
 								case "Control_Shift_F1":
-									previewCommand = previewCommand + " Change$BattingPerformer 2.120 Change$BattingPerformer$Out 0.720 Change$BattingPerformer$Change_In 2.120";
+									previewCommand = previewCommand + " Change$BattingPerformer 2.120 Change$BattingPerformer$Change_Out 0.720 Change$BattingPerformer$Change_In 2.120";
+									break;
+								case "Control_Shift_F2":
+									previewCommand = previewCommand + " Change$BowlingPerformer 2.020 Change$BowlingPerformer$Change_Out 0.700 Change$BowlingPerformer$Change_In 2.020";
 									break;
 								case "F2":  
 									previewCommand = previewCommand + " Change$BowlingCard 2.020 Change$BowlingCard$Change_Out 0.700 Change$BowlingCard$Change_In 2.020";
@@ -19363,10 +19365,9 @@ public class Animation
 									previewCommand = previewCommand + " Change$Partnership 1.420 Change$Partnership$Change_Out 0.600 "
 											+ "Change$Partnership$Change_In 1.420";
 									break;
-//								case "Control_p":
-//									previewCommand = previewCommand + " Change$Standings 1.543 Change$Standings$Change_Out 0.760 "
-//											+ "Change$Standings$Change_In 1.543";
-//									break;
+								case "Control_p":
+									previewCommand = previewCommand + " Change$Standings 1.680 Change$Standings$Change_Out 0.680 Change$Standings$Change_In 1.680";
+									break;
 								case "z": case "x": case "c": case "v":	case "Control_z": case "Control_x":
 									previewCommand = previewCommand + " Change$LeaderBoard 1.400 Change$LeaderBoard$Change_Out 0.540 "
 											+ "Change$LeaderBoard$Change_In 1.400";

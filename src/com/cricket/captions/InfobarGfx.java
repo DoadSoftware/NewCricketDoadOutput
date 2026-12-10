@@ -1008,11 +1008,11 @@ public class InfobarGfx
 						+ CricketFunctions.GetTargetData(matchAllData).getRemaningRuns() + "\0", print_writers);
 				
 				if(matchAllData.getSetup().getTargetType() != null && !matchAllData.getSetup().getTargetType().isEmpty()) {
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + whichSide + "$BigTarget$Data$img_Text1$txt_Head*GEOM*TEXT SET FROM " 
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + whichSide + "$BigTarget$Info$Line1$Data$txt_Head*GEOM*TEXT SET FROM " 
 							+ CricketFunctions.GetTargetData(matchAllData).getRemaningBall() + " BALL" + CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).
 									getRemaningBall()).toUpperCase() + " (" + matchAllData.getSetup().getTargetType().isEmpty() + ")\0", print_writers);
 				}else {
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + whichSide + "$BigTarget$Data$img_Text1$txt_Head*GEOM*TEXT SET FROM " 
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + whichSide + "$BigTarget$Info$Line1$Data$txt_Head*GEOM*TEXT SET FROM " 
 							+ CricketFunctions.GetTargetData(matchAllData).getRemaningBall() + " BALL" + CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).
 									getRemaningBall()).toUpperCase() + "\0", print_writers);
 				}
@@ -1471,13 +1471,8 @@ public class InfobarGfx
 		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$BigTarget$Text$Need$txt_NeedRuns*GEOM*TEXT SET " 
 				+ CricketFunctions.GetTargetData(matchAllData).getTargetRuns() + "\0", print_writers);
 		
-		if(matchAllData.getSetup().getTargetType() != null && !matchAllData.getSetup().getTargetType().isEmpty()) {
-			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$BigTarget$Data$img_Text1$txt_Head*GEOM*TEXT SET FROM " 
-					+ CricketFunctions.GetTargetData(matchAllData).getTargetOvers() + " OVERS (" + matchAllData.getSetup().getTargetType().isEmpty() + ")\0", print_writers);
-		}else {
-			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$BigTarget$Data$img_Text1$txt_Head*GEOM*TEXT SET FROM " 
-					+ CricketFunctions.GetTargetData(matchAllData).getTargetOvers() + " OVERS" + "\0", print_writers);
-		}
+		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$BigTarget$Info$Line1$Data$txt_Head"
+				+ "*GEOM*TEXT SET TARGET\0", print_writers);
 		return Constants.OK;
 	}
 	public String MatchPromo(List<PrintWriter> print_writers, MatchAllData matchAllData, int whichSide) throws JsonMappingException, JsonProcessingException, InterruptedException {
@@ -2410,11 +2405,6 @@ public class InfobarGfx
 			if(is_this_updating == false) {
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$OutForAnalytics$SpecialOver$Data_Group$select_DataType"
 						+ "*FUNCTION*Omo*vis_con SET 0\0",print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$OutForAnalytics$SpecialOver$Header$txt_Head1"
-						+ "*GEOM*TEXT SET " + "DOUBLE" + "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$OutForAnalytics$SpecialOver$Header$txt_Head2"
-						+ "*GEOM*TEXT SET " + "TROUBLE" + "\0", print_writers);
-				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$OutForAnalytics$SpecialOver$ChallengeRunsHead$CahallengeHead"
 						+ "*GEOM*TEXT SET " + "CHALLENGE RUNS" + "\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$OutForAnalytics$SpecialOver$ChallengeRunsHead$ChangeRun"
@@ -2425,6 +2415,11 @@ public class InfobarGfx
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$OutForAnalytics$SpecialOver$Data_Group$Challenge_Over$"
 						+ "ChallengeRuns$ChangeRun*GEOM*TEXT SET " + challengedRuns + "\0", print_writers);
 			}
+			
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$OutForAnalytics$SpecialOver$Header$txt_Head1"
+					+ "*GEOM*TEXT SET " + "NEED " + CricketFunctions.GetTargetData(matchAllData).getRemaningRuns() + "\0", print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$OutForAnalytics$SpecialOver$Header$txt_Head2"
+					+ "*GEOM*TEXT SET " + "OFF " + CricketFunctions.GetTargetData(matchAllData).getRemaningBall() + "\0", print_writers);
 			
 			BonusRuns = 0;
 			total_balls=6;
@@ -2451,6 +2446,8 @@ public class InfobarGfx
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$OutForAnalytics$SpecialOver$Data_Group$Challenge_Over$"
 					+ "RunsScored$txt_TotalScore*GEOM*TEXT SET " + BonusRuns + "\0", print_writers);
 			
+			System.out.println(inning.getInningNumber() + " - " + inning.getSpecialRuns());
+			
 			if(inning.getSpecialRuns() != null && !inning.getSpecialRuns().isEmpty()) {
 				if(inning.getSpecialRuns().startsWith("+")) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$OutForAnalytics$SpecialOver$Data_Group$Challenge_Over$"
@@ -2463,6 +2460,11 @@ public class InfobarGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$OutForAnalytics$SpecialOver$Data_Group$Challenge_Over$"
 							+ "RunsScored$txt_ChallengeRuns*GEOM*TEXT SET " + inning.getSpecialRuns() + "\0", print_writers);
 				}
+			}else {
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$OutForAnalytics$SpecialOver$Data_Group$Challenge_Over$"
+						+ "RunsScored$select_Base*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$OutForAnalytics$SpecialOver$Data_Group$Challenge_Over$"
+						+ "RunsScored$txt_ChallengeRuns*GEOM*TEXT SET 0\0", print_writers);
 			}
 			
 			if(this_data_str.get(this_data_str.size()-1).split(",").length <= 12) {

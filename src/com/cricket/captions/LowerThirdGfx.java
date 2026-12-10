@@ -16137,6 +16137,9 @@ public class LowerThirdGfx
 								+ row_id + "$Data$DeHighlight$Data$txt_Info*GEOM*TEXT SET " + bc.getBattingStyle() + "\0", print_writers);
 						
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
+								+ row_id + "$Base$img_Text1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + team.getTeamBadge() + "\0", print_writers);
+						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
 								+ row_id + "$Data$DeHighlight$Name$img_Base1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + team.getTeamBadge() + "\0", print_writers);
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LT_LneUp$PlayerGrpAll$" 
 								+ row_id + "$Data$DeHighlight$Name$img_Text1*TEXTURE*IMAGE SET " + Constants.ISPL_S4_TEXT1 + team.getTeamBadge() + "\0", print_writers);
