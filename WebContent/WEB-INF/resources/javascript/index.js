@@ -3060,6 +3060,30 @@ function addItemsToList(whatToProcess,dataToProcess)
 				row.insertCell(cellCount).appendChild(select);
 				setDropdownOptionToSelectOptionArray($(select),1);
 				cellCount = cellCount + 1;
+				
+				select = document.createElement('select');
+				select.id = 'selectHeaderType';
+				select.name = select.id;
+				
+				option = document.createElement('option');
+				option.value = 'DT';
+				option.text = 'Double Trouble';
+				select.appendChild(option);
+
+				option = document.createElement('option');
+				option.value = 'TARGET';
+				option.text = 'Target';
+				select.appendChild(option);
+
+				option = document.createElement('option');
+				option.value = 'EQUATION';
+				option.text = 'Equation';
+				select.appendChild(option);
+
+				select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 2)");
+				row.insertCell(cellCount).appendChild(select);
+				setDropdownOptionToSelectOptionArray($(select),2);
+				cellCount = cellCount + 1;
 				break;
 			case 'ISPL':
 				select = document.createElement('input');
@@ -3836,6 +3860,11 @@ function addItemsToList(whatToProcess,dataToProcess)
 					option = document.createElement('option');
 					option.value = 'CURR_PARTNERSHIP';
 					option.text = 'Current Partnership';
+					select.appendChild(option);
+					
+					option = document.createElement('option');
+					option.value = 'POINTS_TABLE';
+					option.text = 'Points Table';
 					select.appendChild(option);
 					
 					session_match.match.inning.forEach(function(inn){
@@ -7121,7 +7150,33 @@ function addItemsToList(whatToProcess,dataToProcess)
 						});	
 					}
 					break;
+				case 'ISPL_S4':
+					header_text.innerHTML = 'DT Header Change On';	
+				
+					select = document.createElement('select');
+					select.id = 'selectHeaderType';
+					select.name = select.id;
 					
+					option = document.createElement('option');
+					option.value = 'DT';
+					option.text = 'Double Trouble';
+					select.appendChild(option);
+
+					option = document.createElement('option');
+					option.value = 'TARGET';
+					option.text = 'Target';
+					select.appendChild(option);
+
+					option = document.createElement('option');
+					option.value = 'EQUATION';
+					option.text = 'Equation';
+					select.appendChild(option);
+
+					select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 1)");
+					row.insertCell(cellCount).appendChild(select);
+					setDropdownOptionToSelectOptionArray($(select),1);
+					cellCount = cellCount + 1;
+					break;
 				case 'ICC-U19-2023': case 'NPL': case 'ISPL': case 'LEGENDS-90': case 'ASSAM-T20': case 'MPL': case 'APL':
 					header_text.innerHTML = 'RIGHT INFOBAR SECTION';
 		

@@ -6728,8 +6728,8 @@ public class LowerThirdGfx
 		case Constants.ISPL_S4:
 			lowerThird = new LowerThird("", inning.getBatting_team().getTeamName2(), inning.getBatting_team().getTeamName3(),"", score, 
 					CricketFunctions.OverBalls(inning.getTotalOvers(), inning.getTotalBalls()), 2, "", inning.getBatting_team().getTeamName4(),
-					new String[] {"0s", "1s", "2s", "3s", "4s", "6s"},new String[]{Count[0],Count[1],Count[2],Count[3],String.valueOf(inning.getTotalFours()),
-					String.valueOf(inning.getTotalSixes())},null,null,new String[] {"-530.0","-307","-73","161","382","579","575"});
+					new String[] {"0s", "1s", "2s", "3s", "4s", "6s", "9s"},new String[]{Count[0],Count[1],Count[2],Count[3],String.valueOf(inning.getTotalFours()),
+					String.valueOf(inning.getTotalSixes()), String.valueOf(inning.getTotalNines())},null,null,new String[] {"-530.0","-350","-170","25","230","408","575"});
 			break;	
 		case Constants.LEGENDS: case Constants.ASSAM:
 			lowerThird = new LowerThird("", inning.getBatting_team().getTeamName2(), "","",CricketFunctions.getTeamScore(inning, "-", false), 

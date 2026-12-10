@@ -81,7 +81,7 @@ public class Animation
 		case Constants.ISPL_S4:
 			switch (whatToProcess.split(",")[0]) {
 			case "Control_F12": case "Shift_F12":
-			case "Alt_2": case "Alt_5": case "Alt_6": case "Alt_7": case "Alt_c": case "Alt_e":
+			case "Alt_2": case "Alt_5": case "Alt_6": case "Alt_7": case "Alt_c": case "Alt_e": case "Alt_8":
 				return Constants.INFO_BAR;
 
 			case "Shift_O": case "Control_k": case "k": case "g": case "y": case "Alt_p": case "o": case "t": case "Control_Shift_R": case "Control_Shift_F3":
@@ -617,6 +617,9 @@ public class Animation
 					break;
 				case "TARGET": case "EQUATION":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BigTarget", "START");
+					break;
+				case "POINTS_TABLE":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Standings", "START");
 					break;
 				case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
 					switch(whatToProcess.split(",")[3].toUpperCase()) {
@@ -3880,6 +3883,9 @@ public class Animation
 				caption.this_infobarGfx.infobar.setSpecial_section("");
 				caption.this_infobarGfx.infobar.setLast_special_section("");
 				
+				caption.this_infobarGfx.infobar.setLast_special_header_section("");
+				caption.this_infobarGfx.infobar.setSpecial_header_section("");
+				
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar", "SHOW 0.0");
 				break;
 				
@@ -3893,6 +3899,8 @@ public class Animation
 					processAnimation(Constants.FRONT, print_writers, "Chnage_SpecialOver", "SHOW 0.0");
 					caption.this_infobarGfx.infobar.setSpecial_section("");
 					caption.this_infobarGfx.infobar.setLast_special_section("");
+					caption.this_infobarGfx.infobar.setLast_special_header_section("");
+					caption.this_infobarGfx.infobar.setSpecial_header_section("");
 				}
 				break;
 				
@@ -3936,6 +3944,9 @@ public class Animation
 					break;
 				case "TARGET": case "EQUATION":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$BigTarget", "CONTINUE");
+					break;
+				case "POINTS_TABLE":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Standings", "CONTINUE");
 					break;
 				case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
 					switch(whichGraphicOnScreen.split(",")[3].toUpperCase()) {
@@ -5850,6 +5861,13 @@ public class Animation
 			case "Alt_7":
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section2", "START");
 				break;
+				
+			case "Alt_8":
+				if(caption.this_infobarGfx.infobar.getLast_special_header_section() != null && !caption.this_infobarGfx.infobar.getLast_special_header_section().isEmpty()) {
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_SpecialHeader", "START");
+				}
+				caption.this_infobarGfx.infobar.setLast_special_header_section(caption.this_infobarGfx.infobar.getSpecial_header_section());
+				break;
 			
 			case "Alt_c":
 				if(caption.this_infobarGfx.infobar.getLast_special_section() != null && !caption.this_infobarGfx.infobar.getLast_special_section().isEmpty()) {
@@ -5873,6 +5891,7 @@ public class Animation
 					}
 				}
 				caption.this_infobarGfx.infobar.setLast_special_section(caption.this_infobarGfx.infobar.getSpecial_section());
+				caption.this_infobarGfx.infobar.setLast_special_header_section(caption.this_infobarGfx.infobar.getSpecial_header_section());
 				break;
 				
 			case "Control_Shift_U": case "Control_Shift_V":
@@ -5904,6 +5923,9 @@ public class Animation
 						break;
 					case "TARGET": case "EQUATION":
 						processAnimation(Constants.FRONT, print_writers, "Change_LOF$BigTarget", "START");
+						break;
+					case "POINTS_TABLE":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$Standings", "START");
 						break;
 					case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
 						switch(whichGraphicOnScreen.split(",")[3].toUpperCase()) {
@@ -5939,6 +5961,9 @@ public class Animation
 							break;
 						case "CURR_PARTNERSHIP":
 							processAnimation(Constants.FRONT, print_writers, "Change_LOF$CurrentPartnership", "START");
+							break;
+						case "POINTS_TABLE":
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$Standings", "START");
 							break;
 						case "TARGET": case "EQUATION":
 							if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("TARGET") && 
@@ -8145,6 +8170,12 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_Section2", "SHOW 0.0");
 				break;
 				
+			case "Alt_8":
+				if(caption.this_infobarGfx.infobar.getLast_special_header_section() != null && !caption.this_infobarGfx.infobar.getLast_special_header_section().isEmpty()) {
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Change_SpecialHeader", "SHOW 0.0");
+				}
+				break;
+
 			case "Control_Shift_U": case "Control_Shift_V":
 				processAnimation(Constants.FRONT, print_writers, "Change", "SHOW 0.0");
 				break;
@@ -8169,6 +8200,9 @@ public class Animation
 						break;
 					case "CURR_PARTNERSHIP":
 						processAnimation(Constants.FRONT, print_writers, "Change_LOF$CurrentPartnership", "SHOW 0.0");
+						break;
+					case "POINTS_TABLE":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$Standings", "SHOW 0.0");
 						break;
 					case "TARGET": case "EQUATION":
 						processAnimation(Constants.FRONT, print_writers, "Change_LOF$BigTarget", "SHOW 0.0");
@@ -8213,6 +8247,10 @@ public class Animation
 						case "CURR_PARTNERSHIP":
 							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$CurrentPartnership", "SHOW 0.800");
 							processAnimation(Constants.FRONT, print_writers, "Change_LOF$CurrentPartnership", "SHOW 0.0");
+							break;
+						case "POINTS_TABLE":
+							processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Standings", "SHOW 0.800");
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$Standings", "SHOW 0.0");
 							break;
 						case "TARGET": case "EQUATION":
 							if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("TARGET") && 
@@ -17255,6 +17293,9 @@ public class Animation
 		    				case "TARGET": case "EQUATION":
 		    					previewCommands = previewCommands + " anim_LOF$In_Out$BigTarget 0.800 anim_LOF$In_Out$BigTarget$In 0.800";
 		    					break;
+		    				case "POINTS_TABLE":
+		    					previewCommands = previewCommands + " anim_LOF$In_Out$Standings 0.800 anim_LOF$In_Out$Standings$In 0.800";
+		    					break;
 		    				case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
 		    					switch(whatToProcess.split(",")[3].toUpperCase()) {
 		    					case "SINGLE_DATA":
@@ -17299,6 +17340,9 @@ public class Animation
 	        					case "TARGET": case "EQUATION":
 	        						previewCommands = previewCommands + " Change_LOF$BigTarget 0.800 Change_LOF$BigTarget$Change_Out 0.500 Change_LOF$BigTarget$Change_In 0.800";
 	        						break;
+	        					case "POINTS_TABLE":
+			    					previewCommands = previewCommands + " Change_LOF$Standings 0.800 Change_LOF$Standings$Change_Out 0.485 Change_LOF$Standings$Change_In 0.800";
+			    					break;
 	        					case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
 	        						switch(whichGraphicOnScreen.split(",")[3].toUpperCase()) {
 	        						case "SINGLE_DATA":
@@ -17334,6 +17378,9 @@ public class Animation
 		        					case "CURR_PARTNERSHIP":
 		        						previewCommands = previewCommands + " Change_LOF$CurrentPartnership 0.800 Change_LOF$CurrentPartnership$Change_Out 0.500 Change_LOF$CurrentPartnership$Change_In 0.800";
 		        						break;
+		        					case "POINTS_TABLE":
+				    					previewCommands = previewCommands + " Change_LOF$Standings 0.800 Change_LOF$Standings$Change_Out 0.485 Change_LOF$Standings$Change_In 0.800";
+				    					break;
 		        					case "TARGET": case "EQUATION":
 		        						if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("TARGET") && 
 	        									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("EQUATION")) {

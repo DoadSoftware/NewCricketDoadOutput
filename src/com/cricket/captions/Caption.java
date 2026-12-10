@@ -1092,6 +1092,7 @@ public class Caption
 //					this_infobarGfx.populateCurrentBatsmenSpecial(print_writers, matchAllData, 1);
 //					status = this_infobarGfx.populateSwingBallOverSection(false,print_writers, matchAllData, whichSide);
 					System.out.println(whatToProcess);
+					
 					this_infobarGfx.whichInning = Integer.valueOf(whatToProcess.split(",")[1]);
 					this_infobarGfx.infobar.setLof_section(whatToProcess.split(",")[2]);
 					status = this_infobarGfx.populatelofSection(print_writers, matchAllData, whichSide);
@@ -1771,6 +1772,8 @@ public class Caption
 					whichSide = (this_infobarGfx.infobar.getSpecial_section() != null && !this_infobarGfx.infobar.getSpecial_section().isEmpty()) ? 2 : 1;
 					
 					this_infobarGfx.infobar.setSpecial_section(whatToProcess.split(",")[3]);
+					this_infobarGfx.infobar.setSpecial_header_section(whatToProcess.split(",")[4]);
+					
 					this_infobarGfx.challengedRuns = Integer.valueOf(whatToProcess.split(",")[2]);
 					this_infobarGfx.populateCurrentBatsmenSpecial(print_writers, matchAllData, 1);
 					status = this_infobarGfx.populateChallengedSection(false,print_writers, matchAllData, whichSide);
@@ -1986,6 +1989,10 @@ public class Caption
 				break;
 			case "Alt_8":
 				switch (config.getBroadcaster().toUpperCase()) {
+				case Constants.ISPL_S4:
+					this_infobarGfx.infobar.setSpecial_header_section(whatToProcess.split(",")[2]);
+					status = this_infobarGfx.populateChallengedHeaderSection(false,print_writers, matchAllData, whichSide);
+					break;
 				case Constants.VIDARBHA: case Constants.ODISHA:
 					whichSide = 1;
 					this_infobarGfx.infobar.setRight_section(whatToProcess.split(",")[2]);
@@ -2114,7 +2121,7 @@ public class Caption
 						status = "IN Alt+2 Section BASTMAN/BOWLER NOT SELECTED";
 					}
 					break;	
-				case Constants.ISPL: case Constants.ISPL_S4:
+				case Constants.ISPL:
 //					whichSide = 1;
 //					this_infobarGfx.infobar.setRight_section(whatToProcess.split(",")[2]);
 //					status = this_infobarGfx.populateVizInfobarRightSection(false,print_writers, matchAllData, whichSide, 0);

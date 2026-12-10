@@ -64,6 +64,9 @@ public class Infobar {
 	private String special_section;
 	private String last_special_section;
 	
+	private String special_header_section;
+	private String last_special_header_section;
+	
 	private String infobar_ident_section;
 	
 	private List<BattingCard> last_batsmen;
@@ -438,6 +441,18 @@ public class Infobar {
 	}
 	public void setInfobar_photo_omo(int infobar_photo_omo) {
 		this.infobar_photo_omo = infobar_photo_omo;
+	}
+	public String getSpecial_header_section() {
+		return special_header_section;
+	}
+	public void setSpecial_header_section(String special_header_section) {
+		this.special_header_section = special_header_section;
+	}
+	public String getLast_special_header_section() {
+		return last_special_header_section;
+	}
+	public void setLast_special_header_section(String last_special_header_section) {
+		this.last_special_header_section = last_special_header_section;
 	}
 	
 }
