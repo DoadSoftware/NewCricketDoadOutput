@@ -3861,10 +3861,13 @@ public class Animation
 				break;
 			case "F12": //Infobar
 				if(infobar.isInfobar_on_screen() == true) {
-					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials$Out", "CONTINUE");
+					
 					if(caption.this_infobarGfx.infobar.isResult_on_screen()) {
+						processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials$Out", "CONTINUE");
 						processAnimation(Constants.FRONT, print_writers, "anim_Infobar$NormalToResult", "CONTINUE");
 					}else {
+						processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials", "CONTINUE");
+						TimeUnit.MILLISECONDS.sleep(1000);
 						processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Normal", "CONTINUE");
 					}					
 					infobar.setInfobar_on_screen(false);

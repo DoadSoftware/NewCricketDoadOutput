@@ -5863,7 +5863,7 @@ public class BugsAndMiniGfx
 						+  "(" + battingCard.getBalls() + ")" + "\0", print_writers);
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Bugs$Right_Section$Side"+WhichSide+"$txt_Sub*GEOM*TEXT SET "+
-				"FOURS : "+battingCard.getFours()+"  | "+" SIXES : "+battingCard.getSixes()+"  | "+" NINE : "+battingCard.getNines()+"\0", print_writers);
+				"FOURS : "+battingCard.getFours()+"  | "+" SIXES : "+battingCard.getSixes()+"  | "+" NINE" + CricketFunctions.Plural(battingCard.getNines()).toUpperCase() + " : "+battingCard.getNines()+"\0", print_writers);
 				
 				break;
 			case ".":

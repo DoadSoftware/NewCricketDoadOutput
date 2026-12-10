@@ -10186,7 +10186,7 @@ public class FullFramesGfx
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
 						+ "$Select_GraphicsStyle*FUNCTION*Omo*vis_con SET 4\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-						+ "$PlayingXI$SubstituteGrp$Row0$txt_Title*GEOM*TEXT SET GOOGLY IMPACT OPTIONS\0", print_writers);
+						+ "$PlayingXI$SubstituteGrp$Row0$txt_Title*GEOM*TEXT SET GOOGLY IMPACT & SUBSTITUTE OPTIONS\0", print_writers);
 				
 				int i= 0;
 				
@@ -10375,7 +10375,7 @@ public class FullFramesGfx
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
 									+ "$PlayingXI$SubstituteGrp$Row" + i + "*ACTIVE SET 1\0", print_writers);
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-									+ "$PlayingXI$SubstituteGrp$Row0$txt_Title*GEOM*TEXT SET GOOGLY IMPACT OPTION\0", print_writers);
+									+ "$PlayingXI$SubstituteGrp$Row0$txt_Title*GEOM*TEXT SET GOOGLY IMPACT & SUBSTITUTE OPTIONS\0", print_writers);
 							
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
 									+ "$PlayingXI$SubstituteGrp$Row" + i + "$Name_Grp$txt_Name*GEOM*TEXT SET "+hsub.getTicker_name()+"\0", print_writers);
@@ -10476,7 +10476,7 @@ public class FullFramesGfx
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
 						+ "$Select_GraphicsStyle*FUNCTION*Omo*vis_con SET 4\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-						+ "$PlayingXI$SubstituteGrp$Row0$txt_Title*GEOM*TEXT SET GOOGLY IMPACT OPTIONS\0", print_writers);
+						+ "$PlayingXI$SubstituteGrp$Row0$txt_Title*GEOM*TEXT SET GOOGLY IMPACT & SUBSTITUTE OPTIONS\0", print_writers);
 				
 				int rowId= 0;
 				
@@ -15798,9 +15798,10 @@ public class FullFramesGfx
 					+ "$All_Stats$Row2$select_Highlight$Dehighlight$Data$txt_StatValue*GEOM*TEXT SET " + stat.getRuns() + "\0", print_writers);
 			
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + "$Profile$All"
-					+ "$All_Stats$Row3$select_Highlight$Dehighlight$Data$txt_StatHead*GEOM*TEXT SET " + "FIFTIES" + "\0", print_writers);
+					+ "$All_Stats$Row3$select_Highlight$Dehighlight$Data$txt_StatHead*GEOM*TEXT SET " + "4s/6s" + "\0", print_writers);
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + "$Profile$All"
-					+ "$All_Stats$Row3$select_Highlight$Dehighlight$Data$txt_StatValue*GEOM*TEXT SET " + (stat.getFifties() > 0 ? stat.getFifties() :"-") + "\0", print_writers);
+					+ "$All_Stats$Row3$select_Highlight$Dehighlight$Data$txt_StatValue*GEOM*TEXT SET " + 
+					(stat.getFours() > 0 ? stat.getFours() :"-") + "/" + (stat.getSixes() > 0 ? stat.getSixes() :"-") + "\0", print_writers);
 			
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + "$Profile$All"
 					+ "$All_Stats$Row4$select_Highlight$Dehighlight$Data$txt_StatHead*GEOM*TEXT SET " + "STRIKE RATE" + "\0", print_writers);
@@ -36515,7 +36516,7 @@ public class FullFramesGfx
 							
 							
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-									+ "$LineUp_Single$Substitutes$Row0$txt_Title*GEOM*TEXT SET GOOGLY IMPACT OPTIONS\0", print_writers);
+									+ "$LineUp_Single$Substitutes$Row0$txt_Title*GEOM*TEXT SET GOOGLY IMPACT & SUBSTITUTE OPTIONS\0", print_writers);
 							
 							if(hsub.getSurname() != null) {
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
@@ -47291,7 +47292,7 @@ public class FullFramesGfx
 			break;
 		case "Shift_F8":
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_BigImageLineUp$All_Graphics$PlayingXI$Side" + WhichSide + 
-					"$SubstituteGrp$Row0$txt_Title*GEOM*TEXT SET GOOGLY IMPACT OPTIONS\0", print_writers);
+					"$SubstituteGrp$Row0$txt_Title*GEOM*TEXT SET GOOGLY IMPACT & SUBSTITUTE OPTIONS\0", print_writers);
 			if(WhichSide == 1) {
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_BigImageLineUp$LogoWipeAll$Logo_WipeStart$Team1$img_TeamLogo"
 						+ "*TEXTURE*IMAGE SET "+Constants.ISPL_LOGOS_PATH+matchAllData.getSetup().getHomeTeam().getTeamBadge()+"\0", print_writers);
