@@ -89,7 +89,7 @@ public class Animation
 			case "Control_4": case "Control_Alt_3": case "Control_Shift_U": case "Control_Shift_V": case "Control_Shift_U_change_on": case "Control_Shift_V_change_on":
 				return Constants.BUGS;
 				
-			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
+			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4": case "Alt_F1": case "Alt_F2":
 				return Constants.MINIS;
 			
 			case "F1": case "F2": case "F4": case "Shift_F10": case "Shift_F11": case "m": case "Control_m": case "Shift_T": case "Shift_F8": case "Control_d": case "Control_e": 
@@ -592,7 +592,7 @@ public class Animation
 				whichGraphicOnScreen = whatToProcess;
 				break;
 				
-			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
+			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4": case "Alt_F1": case "Alt_F2":
 				caption.this_infobarGfx.setPositionOfScoreBug(caption.this_infobarGfx.infobar.getLof_section()+",", 1, config, 0);
 				
 				processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Essentials", "START");
@@ -630,6 +630,9 @@ public class Animation
 						processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Profile", "START");
 						break;
 					}
+					break;
+				case "BAT_GRIFF": case "BALL_GRIFF":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Griff", "START");
 					break;
 				}
 				
@@ -670,7 +673,7 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "Anim_DRS_Bug$In_Out", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;
-			case "Shift_F1": case "Shift_F2": case "Alt_F1": case "Alt_F2": case "Alt_F7":
+			case "Shift_F1": case "Shift_F2": case "Alt_F7":
 				processAnimation(Constants.FRONT, print_writers, "Anim_Mini$In_Out", "START");
 				
 				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
@@ -3921,7 +3924,7 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "Change_Sixes", "SHOW 0.0");
 				break;
 				
-			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
+			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4": case "Alt_F1": case "Alt_F2":
 				processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Essentials", "CONTINUE");
 				switch(caption.this_infobarGfx.infobar.getLast_lof_section()) {
 				case "TAPE_BALL_FULL":
@@ -3957,6 +3960,9 @@ public class Animation
 						processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Profile", "CONTINUE");
 						break;
 					}
+					break;
+				case "BAT_GRIFF": case "BALL_GRIFF":
+					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Griff", "CONTINUE");
 					break;
 				}
 				
@@ -5898,7 +5904,7 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "Change", "START");
 				break;
 				
-			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
+			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4": case "Alt_F1": case "Alt_F2":
 				caption.this_infobarGfx.setPositionOfScoreBug(caption.this_infobarGfx.infobar.getLof_section()+",", 2, config, 0);
 				
 				if(caption.this_infobarGfx.infobar.getLast_lof_section() != null && !caption.this_infobarGfx.infobar.getLast_lof_section().isEmpty()) {
@@ -5937,6 +5943,10 @@ public class Animation
 							break;
 						}
 						break;
+					case "BAT_GRIFF": case "BALL_GRIFF":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$Griff", "START");
+						break;
+						
 					}
 					
 					if(!caption.this_infobarGfx.infobar.getLast_lof_section().equalsIgnoreCase(caption.this_infobarGfx.infobar.getLof_section())) {
@@ -5984,6 +5994,9 @@ public class Animation
 									break;
 								}
 							}
+							break;
+						case "BAT_GRIFF": case "BALL_GRIFF":
+							processAnimation(Constants.FRONT, print_writers, "Change_LOF$Griff", "START");
 							break;
 						}
 					}
@@ -8180,7 +8193,7 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "Change", "SHOW 0.0");
 				break;
 				
-			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
+			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4": case "Alt_F1": case "Alt_F2": 
 				if(caption.this_infobarGfx.infobar.getLast_lof_section() != null && !caption.this_infobarGfx.infobar.getLast_lof_section().isEmpty()) {
 					switch(caption.this_infobarGfx.infobar.getLast_lof_section()) {
 					case "TAPE_BALL_FULL":
@@ -8216,6 +8229,9 @@ public class Animation
 							processAnimation(Constants.FRONT, print_writers, "Change_LOF$Profile", "SHOW 0.0");
 							break;
 						}
+						break;
+					case "BAT_GRIFF": case "BALL_GRIFF":
+						processAnimation(Constants.FRONT, print_writers, "Change_LOF$Griff", "SHOW 0.0");
 						break;
 					}
 					
@@ -8275,6 +8291,13 @@ public class Animation
 								}
 							}
 							break;
+						case "BAT_GRIFF": case "BALL_GRIFF":
+							if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BAT_GRIFF") && 
+									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_GRIFF")) {
+								processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Griff", "SHOW 0.800");
+								processAnimation(Constants.FRONT, print_writers, "Change_LOF$Griff", "SHOW 0.0");
+							}
+							break;
 						}
 					}
 				}
@@ -8293,9 +8316,8 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "Change_GooglySub$Data", "SHOW 0.0");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;	
-			case "F5": case "F6": case "F9": case "Control_g": case "Control_h": case "Alt_F1": case "Alt_F2":
-			case "Control_F5": case "Control_F9": case "Control_a":  case "Control_F3": case "Alt_o": case "Control_F2":
-			case "Control_F6": case "Shift_F6": case "l": case "a": //case "n":
+			case "F5": case "F6": case "F9": case "Control_g": case "Control_h": case "Control_F5": case "Control_F9": case "Control_a":  
+			case "Control_F3": case "Alt_o": case "Control_F2": case "Control_F6": case "Shift_F6": case "l": case "a": //case "n":
 			case "Alt_F6": case "Shift_A":  case "Shift_R": case "Shift_U": case "Alt_w": case "Control_j": case "Alt_i": case "b":
 			case "Alt_j":	
 				processAnimation(Constants.FRONT, print_writers, "Anim_LtChange", "SHOW 0.0");
@@ -17266,7 +17288,7 @@ public class Animation
 				if(whatToProcess.contains(",")) {
 	                if(whichside == 1) {
 	                	switch (whatToProcess.split(",")[0]) {
-	                	case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
+	                	case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4": case "Alt_F1": case "Alt_F2":
 	                		caption.this_infobarGfx.setPositionOfScoreBug(caption.this_infobarGfx.infobar.getLof_section()+",", 1, config, 0);
 		                	
 		                	previewCommands = "anim_LOF$In_Out 0.800 anim_LOF$In_Out$Essentials 0.800 anim_LOF$In_Out$Essentials$In 0.600";
@@ -17296,6 +17318,9 @@ public class Animation
 		    				case "POINTS_TABLE":
 		    					previewCommands = previewCommands + " anim_LOF$In_Out$Standings 0.800 anim_LOF$In_Out$Standings$In 0.800";
 		    					break;
+		    				case "BAT_GRIFF": case "BALL_GRIFF":
+		    					previewCommands = previewCommands + " anim_LOF$In_Out$Griff 0.800 anim_LOF$In_Out$Griff$In 0.800";
+		    					break;
 		    				case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
 		    					switch(whatToProcess.split(",")[3].toUpperCase()) {
 		    					case "SINGLE_DATA":
@@ -17312,7 +17337,7 @@ public class Animation
 	                	
 	                }else if(whichside == 2) {
 	                	switch(whatToProcess.split(",")[0]) {
-	        			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4":
+	        			case "Alt_1": case "Control_9": case "Alt_3": case "Alt_4": case "Alt_F1": case "Alt_F2":
 	        				caption.this_infobarGfx.setPositionOfScoreBug(caption.this_infobarGfx.infobar.getLof_section()+",", 2, config, 0);
 	        				
 	        				previewCommands = "Change_LOF 0.800";
@@ -17342,6 +17367,9 @@ public class Animation
 	        						break;
 	        					case "POINTS_TABLE":
 			    					previewCommands = previewCommands + " Change_LOF$Standings 0.800 Change_LOF$Standings$Change_Out 0.485 Change_LOF$Standings$Change_In 0.800";
+			    					break;
+	        					case "BAT_GRIFF": case "BALL_GRIFF":
+	        						previewCommands = previewCommands + " Change_LOF$Griff 0.800 Change_LOF$Griff$Change_Out 0.500 Change_LOF$Griff$Change_In 0.800";
 			    					break;
 	        					case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
 	        						switch(whichGraphicOnScreen.split(",")[3].toUpperCase()) {
@@ -17381,6 +17409,12 @@ public class Animation
 		        					case "POINTS_TABLE":
 				    					previewCommands = previewCommands + " Change_LOF$Standings 0.800 Change_LOF$Standings$Change_Out 0.485 Change_LOF$Standings$Change_In 0.800";
 				    					break;
+		        					case "BAT_GRIFF": case "BALL_GRIFF":
+		        						if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BAT_GRIFF") && 
+	        									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_GRIFF")) {
+		        							previewCommands = previewCommands + " Change_LOF$Griff 0.800 Change_LOF$Griff$Change_Out 0.500 Change_LOF$Griff$Change_In 0.800";
+	        							}
+		        						break;
 		        					case "TARGET": case "EQUATION":
 		        						if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("TARGET") && 
 	        									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("EQUATION")) {

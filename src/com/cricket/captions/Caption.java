@@ -468,9 +468,16 @@ public class Caption
 				case Constants.ICC_U19_2023:
 					status = this_lowerThirdGfx.PopulateBatBallGriff(whatToProcess,whichSide, matchAllData);
 					break;
-				case Constants.ISPL: case Constants.ISPL_S4:
+				case Constants.ISPL: 
 					this_lofInfobarGfx.infobar.setMiddle_section("BAT_GRIFF");
 					status = this_lofInfobarGfx.populateGriff(whatToProcess, whichSide, matchAllData);
+					break;
+				case Constants.ISPL_S4:
+					this_infobarGfx.whichInning = Integer.valueOf(whatToProcess.split(",")[1]);
+					this_infobarGfx.FirstPlayerId = Integer.valueOf(whatToProcess.split(",")[2]);
+					this_infobarGfx.infobar.setLof_section("BAT_GRIFF");
+					
+					status = this_infobarGfx.populatelofSection(print_writers, matchAllData, whichSide);
 					break;
 				}
 				break;
@@ -486,9 +493,16 @@ public class Caption
 				case Constants.ICC_U19_2023:  
 					status = this_lowerThirdGfx.PopulateBatBallGriff(whatToProcess,whichSide, matchAllData);
 					break;
-				case Constants.ISPL: case Constants.ISPL_S4:
+				case Constants.ISPL:
 					this_lofInfobarGfx.infobar.setMiddle_section("BALL_GRIFF");
 					status = this_lofInfobarGfx.populateGriff(whatToProcess, whichSide, matchAllData);
+					break;
+				case Constants.ISPL_S4:
+					this_infobarGfx.whichInning = Integer.valueOf(whatToProcess.split(",")[1]);
+					this_infobarGfx.FirstPlayerId = Integer.valueOf(whatToProcess.split(",")[2]);
+					this_infobarGfx.infobar.setLof_section("BALL_GRIFF");
+					
+					status = this_infobarGfx.populatelofSection(print_writers, matchAllData, whichSide);
 					break;
 				}
 				break;	
