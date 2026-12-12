@@ -4843,7 +4843,115 @@ function addItemsToList(whatToProcess,dataToProcess)
 					});
 				}
 				break;
-				case 'T20_MUMBAI': case 'ISPL_S4':
+			case 'ISPL_S4':
+				header_text.innerHTML = 'MIDDLE INFOBAR SECTION';
+				
+				select = document.createElement('select');
+				select.id = 'selectMiddleStat';
+				select.name = select.id;
+				
+				if(session_match.setup.matchType == 'SUPER_OVER'){
+					option = document.createElement('option');
+					option.value = 'SUPER_OVER';
+					option.text = 'Super Over';
+					select.appendChild(option);
+					
+					session_match.match.inning.forEach(function(inn){
+						if(inn.isCurrentInning == 'YES' && session_match.setup.matchType != 'TEST' && session_match.setup.matchType != 'FC'){
+							if(inn.inningNumber == 1){
+								
+							}
+							else{
+								option = document.createElement('option');
+								option.value = 'TARGET';
+								option.text = 'Target';
+								select.appendChild(option);
+							}
+						}
+					});
+				}else{
+					
+					option = document.createElement('option');
+					option.value = 'CRR';
+					option.text = 'Current Run Rate';
+					select.appendChild(option);
+
+					option = document.createElement('option');
+					option.value = 'VENUE';
+					option.text = 'Venue';
+					select.appendChild(option);
+
+					option = document.createElement('option');
+					option.value = 'IDENT';
+					option.text = 'IDENT';
+					select.appendChild(option);
+
+					option = document.createElement('option');
+					option.value = 'EXTRAS';
+					option.text = 'Extras';
+					select.appendChild(option);
+
+					option = document.createElement('option');
+					option.value = 'BOUNDARY';
+					option.text = 'Boundary';
+					select.appendChild(option);
+
+					option = document.createElement('option');
+					option.value = 'CURR_PARTNERSHIP';
+					option.text = 'Current Partnership';
+					select.appendChild(option);
+						
+					session_match.match.inning.forEach(function(inn){
+						if(inn.isCurrentInning == 'YES' && session_match.setup.matchType != 'TEST'&& session_match.setup.matchType != 'FC'){
+							if(inn.inningNumber == 1){
+								option = document.createElement('option');
+								option.value = 'TOSS';
+								option.text = 'Toss';
+								select.appendChild(option);
+							}
+							else{
+								option = document.createElement('option');
+								option.value = 'TARGET';
+								option.text = 'Target';
+								select.appendChild(option);
+								
+								option = document.createElement('option');
+								option.value = 'EQUATION';
+								option.text = 'Equation';
+								select.appendChild(option);
+								
+								option = document.createElement('option');
+								option.value = 'RRR';
+								option.text = 'Required Run Rate';
+								select.appendChild(option);
+								
+								option = document.createElement('option');
+								option.value = 'FIRST_INNING_SCORE';
+								option.text = 'First Inning Score';
+								select.appendChild(option);
+								
+								option = document.createElement('option');
+								option.value = 'DLS_PAR_SCORE';
+								option.text = 'D/L Par Score';
+								select.appendChild(option);
+							
+							}
+						}
+					});
+
+					option = document.createElement('option');
+					option.value = 'SUPER_OVER';
+					option.text = 'Super Over';
+					select.appendChild(option);
+
+					option = document.createElement('option');
+					option.value = 'TAPE_BALL';
+					option.text = 'ISPL SWING BALL OVER';
+					select.appendChild(option);
+				}	
+			
+				break;
+			case 'T20_MUMBAI':
 					header_text.innerHTML = 'MIDDLE INFOBAR SECTION';
 			
 					select = document.createElement('select');

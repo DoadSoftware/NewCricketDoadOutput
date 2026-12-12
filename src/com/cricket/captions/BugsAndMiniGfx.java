@@ -334,6 +334,8 @@ public class BugsAndMiniGfx
 		System.out.println("today_sixes = " + today_sixes);
 		System.out.println("previous_sixes = " + previous_sixes);
 		
+		//System.out.println(CricketFunctions.extracttournamentFoursAndSixesData("PAST_MATCHES_DATA",headToHead,matchAllData,null).getTournament_sixes());
+		
 		if(Integer.valueOf(today_sixes) > 0 && matchAllData.getEventFile().getEvents().get(matchAllData.getEventFile().getEvents().size()-1).getEventType().equalsIgnoreCase(CricketUtil.SIX)) {
 			if(matchAllData.getEventFile().getEvents().get(matchAllData.getEventFile().getEvents().size()-1).getEventWasABoundary() != null && 
 					matchAllData.getEventFile().getEvents().get(matchAllData.getEventFile().getEvents().size()-1).getEventWasABoundary().equalsIgnoreCase(CricketUtil.YES)) {

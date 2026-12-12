@@ -6035,7 +6035,7 @@ public class LowerThirdGfx
 		}
 		
 		switch (config.getBroadcaster()) {
-		case Constants.BENGAL_T20:  case Constants.AFG_T20: //case Constants.NPL: case Constants.APL:
+		case Constants.BENGAL_T20:  case Constants.AFG_T20: case Constants.ISPL_S4: //case Constants.NPL: case Constants.APL:
 			addPastDataToCurr = CricketFunctions.extractTournamentData("CURRENT_MATCH_DATA", false, headToHead,cricketService, matchAllData, past_tournament_stats);
 			break;
 
@@ -6136,11 +6136,17 @@ public class LowerThirdGfx
 						String.format("%,d\n", tournament.getRuns()), fifties,hundred,bat_sr,best},null,null,
 						new String[] {"-503.0","-315.0","-116.0","115.0","350.0","560.0"});
 				break;
-			case Constants.ISPL: case Constants.ISPL_S4:
+			case Constants.ISPL:
 				lowerThird = new LowerThird("", tournament.getPlayer().getFirstname(), surName,"ISPL SEASON 4", "", "", 2,"",teamName,
 						new String[]{"MATCHES", "RUNS", "THIRTIES", "FIFTIES", "S/R", "BEST"},new String[]{String.valueOf(tournament.getMatches()), 
 						String.format("%,d\n", tournament.getRuns()), thirty,fifties,bat_sr,best},null,null,
 						new String[] {"-500","-290","-75","160","370","550"});
+				break;
+			case Constants.ISPL_S4:
+				lowerThird = new LowerThird(CricketFunctions.getbattingstyle(player.getBattingStyle(), CricketUtil.FULL, true, false).toUpperCase(), 
+						player.getFirstname(), surName,"ISPL SEASON 4", "", "", 2,"",team.getTeamName4(), new String[]{"MATCHES", "RUNS", "BEST", "STRIKE RATE"},
+						new String[]{String.valueOf(tournament.getMatches()), String.format("%,d\n", tournament.getRuns()) , best,bat_sr},null,null,
+						new String[] {"-500","-183","169","543"});
 				break;
 			case Constants.VIDARBHA: case Constants.ODISHA:
 				String thirtyFifty;
@@ -6232,10 +6238,15 @@ public class LowerThirdGfx
 						new String[]{"MATCHES", "WICKETS", "AVERAGE", "ECONOMY", "BEST"},new String[]{String.valueOf(tournament.getMatches()),
 						String.valueOf(tournament.getWickets()),Data,economy,best},null,null,new String[] {"-503.0","-231.0","56.0","319.0","563.0"});
 				break;
-			case Constants.ISPL: case Constants.ISPL_S4:
+			case Constants.ISPL:
 				lowerThird = new LowerThird("", tournament.getPlayer().getFirstname(), surName,"ISPL SEASON 4", "", "", 2,"",teamName,
 						new String[]{"MATCHES", "WICKETS", "ECONOMY", "BEST"},new String[]{String.valueOf(tournament.getMatches()),
 						String.valueOf(tournament.getWickets()),economy,best},null,null,new String[] {"-500","-160","210","550"});
+				break;
+			case Constants.ISPL_S4:
+				lowerThird = new LowerThird(CricketFunctions.getbowlingstyle(player.getBowlingStyle()).toUpperCase(), player.getFirstname(), surName,"ISPL SEASON 4", 
+						"", "", 2,"",team.getTeamBadge(),new String[]{"MATCHES", "WICKETS", "BEST", "ECONOMY"},new String[]{String.valueOf(tournament.getMatches()),
+								String.valueOf(tournament.getWickets()), best, economy},null,null, new String[] {"-500","-160","210","550"});
 				break;
 			case Constants.LEGENDS: case Constants.ASSAM: case Constants.T20_MUMBAI:
 				lowerThird = new LowerThird(CricketFunctions.getbattingstyle(player.getBattingStyle(),CricketUtil.FULL, true, false).toUpperCase(), 
@@ -6975,7 +6986,7 @@ public class LowerThirdGfx
 				case Constants.ISPL: case Constants.ISPL_S4:
 					lowerThird = new LowerThird("",player.getFirstname(), (player.getSurname() != null ? player.getSurname() : ""), "THIS MATCH", "","", 2, "" ,
 							team.getTeamName4(),new String[]{"RUNS","STRIKE RATE","WICKETS","ECONOMY"},new String[]{String.valueOf(battingCard.getRuns()), this_data_str.get(0), 
-							String.valueOf(bowlingCard.getWickets()), this_data_str.get(2)},null,null,new String[] {"-500","-180","210","550"});
+							this_data_str.get(1), this_data_str.get(2)},null,null,new String[] {"-500","-180","210","550"});
 					break;
 				case Constants.T20_MUMBAI:
 					lowerThird = new LowerThird("",player.getFirstname(), (player.getSurname() != null ? player.getSurname() : ""), "THIS MATCH", "","", 2, "" ,
