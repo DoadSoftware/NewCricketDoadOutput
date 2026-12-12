@@ -394,11 +394,9 @@ public class IndexController
 	        headToHead.setH2hTeam(new ArrayList<>());
 	    }
 
-	    if (headToHead.getH2hPlayer().isEmpty()) {
-	        HeadToHead extractedH2H = CricketFunctions.extractHeadToHead(session_match,cricketService, session_MasterCricketDirectory);
-	        headToHead.setH2hPlayer(extractedH2H.getH2hPlayer());
-	        headToHead.setH2hTeam(extractedH2H.getH2hTeam());
-	    }
+	    HeadToHead extractedH2H = CricketFunctions.extractHeadToHead(session_match,cricketService, session_MasterCricketDirectory);
+	    headToHead.setH2hPlayer(extractedH2H.getH2hPlayer());
+	    headToHead.setH2hTeam(extractedH2H.getH2hTeam());
 
 	    if (session_match.getMatch() != null) {
 	        session_match.getMatch().setMatchStats(MatchStats);
@@ -655,10 +653,14 @@ public class IndexController
 	    return objectMapper.writeValueAsString(session_match);
 	}
 	private String handleReReadData(String session_MasterCricketDirectory) throws Exception {
-		String basePath = switchDbAndDirectory("DIRECTORY_DATABASE", session_configuration.getCategory());
+	    String basePath = switchDbAndDirectory("DIRECTORY_DATABASE", session_configuration.getCategory());
 	    HeadToHead extractedH2H = CricketFunctions.extractHeadToHead(session_match,cricketService, basePath);
-	    headToHead.setH2hPlayer(extractedH2H.getH2hPlayer());
-	    headToHead.setH2hTeam(extractedH2H.getH2hTeam());
+
+	    // update the same list, so Caption and InfobarGfx see the new data
+	    headToHead.getH2hPlayer().clear();
+	    headToHead.getH2hPlayer().addAll(extractedH2H.getH2hPlayer());
+	    headToHead.getH2hTeam().clear();
+	    headToHead.getH2hTeam().addAll(extractedH2H.getH2hTeam());
 
 	    GetVariousDBData("UPDATE", session_configuration, headToHead, basePath);
 	    return objectMapper.writeValueAsString(session_match);
@@ -732,21 +734,37 @@ public class IndexController
 	    if (!plotterFile.exists()) {
 	        return;
 	    }
-	    List<String> lines = Files.readAllLines(plotterFile.toPath());
-	    if (lines.size() < 2) {
-	        return;
-	    }
-	    if (!lines.get(1).trim().equalsIgnoreCase("true")) {
-	        return;
-	    }
-	    String formationFile = lines.get(0).trim();
-	    fielderFormation = CricketFunctions.getFielderFormation(CricketUtil.CRICKET_DIRECTORY + "Fielder/" + formationFile);
 
-	    if (!fielderFormation.isCheckbox()) {
+	    List<String> lines = Files.readAllLines(plotterFile.toPath());
+	    if (lines.size() < 2 || !lines.get(1).trim().equalsIgnoreCase("true")) {
 	        return;
 	    }
+
+	    String formationFile = lines.get(0).trim();
+	    if (formationFile.isEmpty()) {
+	        return;
+	    }
+
+	    // Accept either a full path or just a file name
+	    File formation = new File(formationFile);
+	    if (!formation.isAbsolute()) {
+	        formation = new File(CricketUtil.CRICKET_DIRECTORY + "Fielder/" + formationFile);
+	    }
+
+	    // Bypass if the formation file is not found
+	    if (!formation.isFile()) {
+	        System.out.println("Formation file not found, skipping - " + formation.getAbsolutePath());
+	        return;
+	    }
+
+	    fielderFormation = CricketFunctions.getFielderFormation(formation.getAbsolutePath());
+
+	    if (fielderFormation == null || !fielderFormation.isCheckbox()) {
+	        return;
+	    }
+
 	    if (this_caption.this_infobarGfx != null) {
-	        this_caption.this_infobarGfx.updateFieldPlotter(print_writers,session_match);
+	        this_caption.this_infobarGfx.updateFieldPlotter(print_writers, session_match);
 	    }
 	}
 	private String handlePopulateGraphics(String valueToProcess, String session_MasterCricketDirectory)throws Exception {

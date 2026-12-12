@@ -2059,6 +2059,10 @@ public class InfobarGfx
 		if(team == null) {
 			return "Can't find team of the player";
 		}
+		
+		for(int i=1;i<=10;i++) {
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + i + "*ACTIVE SET 0\0",print_writers);
+		}
 
 		boolean playerFound = false,h2h_playerFound = false;
 		HeadToHeadPlayer lastH2H = null;
@@ -2132,6 +2136,7 @@ public class InfobarGfx
 				processedMatches.add(matchName);
 				row_id++;
 				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "*ACTIVE SET 1\0",print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data*FUNCTION*Grid*num_row SET " + row_id + "\0",print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Griff_Data$Select_Highlight"
 						+ "*FUNCTION*Omo*vis_con SET 0 \0", print_writers);
@@ -2184,6 +2189,7 @@ public class InfobarGfx
 					row_id++;
 					playerFound = true;
 					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "*ACTIVE SET 1\0",print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data*FUNCTION*Grid*num_row SET " + row_id + "\0",print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Griff_Data$Select_Highlight"
 							+ "*FUNCTION*Omo*vis_con SET 1 \0", print_writers);
@@ -2197,11 +2203,11 @@ public class InfobarGfx
 					
 					switch(bc.getStatus().toUpperCase()) {
 					case CricketUtil.STILL_TO_BAT:
-						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Hiighlight$ScoreGrp$"
 								+ "txt_Runs*GEOM*TEXT SET " + "DNB" + "\0", print_writers);
-						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Hiighlight$ScoreGrp$"
 								+ "txtBalls*GEOM*TEXT SET \0", print_writers);
-						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Hiighlight$ScoreGrp$"
 								+ "txt_NotOutStar*GEOM*TEXT SET \0", print_writers);
 						break;
 					default:
@@ -2224,6 +2230,7 @@ public class InfobarGfx
 			if(!playerFound) {
 				row_id++;
 				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "*ACTIVE SET 1\0",print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data*FUNCTION*Grid*num_row SET " + row_id + "\0",print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Griff_Data$Select_Highlight"
 						+ "*FUNCTION*Omo*vis_con SET 1 \0", print_writers);
@@ -2235,16 +2242,16 @@ public class InfobarGfx
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Hiighlight$Base$img_Base1"
 						+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + inning.getBatting_team().getTeamBadge() + "\0", print_writers);
 				
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Hiighlight$ScoreGrp$"
 						+ "txt_Runs*GEOM*TEXT SET " + "DNP" + "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Hiighlight$ScoreGrp$"
 						+ "txtBalls*GEOM*TEXT SET \0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Hiighlight$ScoreGrp$"
 						+ "txt_NotOutStar*GEOM*TEXT SET \0", print_writers);
 			}
 			boc_size = row_id;
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$PositionY*TRANSFORMATION*POSITION*Y SET " 
-					+ String.valueOf((-460 + (45*(boc_size-1)))) + "\0",print_writers);
+					+ String.valueOf((-460 + (46*(boc_size-1)))) + "\0",print_writers);
 			break;
 		case "BALL_GRIFF":
 			Map<String, java.util.List<HeadToHeadPlayer>> matchWiseH2H = new LinkedHashMap<>();
@@ -2287,6 +2294,7 @@ public class InfobarGfx
 		        	for (HeadToHeadPlayer h2h : selectedRecords) {
 		        		row_id++;
 		                
+		        		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "*ACTIVE SET 1\0",print_writers);
 			            CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data*FUNCTION*Grid*num_row SET " + row_id + "\0",print_writers);
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Griff_Data$Select_Highlight"
 								+ "*FUNCTION*Omo*vis_con SET 0 \0", print_writers);
@@ -2328,6 +2336,7 @@ public class InfobarGfx
 
 		        	row_id++;
 	                
+		        	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "*ACTIVE SET 1\0",print_writers);
 		            CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data*FUNCTION*Grid*num_row SET " + row_id + "\0",print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Griff_Data$Select_Highlight"
 							+ "*FUNCTION*Omo*vis_con SET 0 \0", print_writers);
@@ -2361,6 +2370,7 @@ public class InfobarGfx
 						playerIsInBoc = true;
 						row_id++;
 						
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "*ACTIVE SET 1\0",print_writers);
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data*FUNCTION*Grid*num_row SET " + row_id + "\0",print_writers);
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Griff_Data$Select_Highlight"
 								+ "*FUNCTION*Omo*vis_con SET 1 \0", print_writers);
@@ -2388,6 +2398,7 @@ public class InfobarGfx
 			if(!playerIsInBoc) {
 				row_id++;
 				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "*ACTIVE SET 1\0",print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data*FUNCTION*Grid*num_row SET " + row_id + "\0",print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Griff_Data$Select_Highlight"
 						+ "*FUNCTION*Omo*vis_con SET 1 \0", print_writers);
@@ -2399,11 +2410,11 @@ public class InfobarGfx
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Hiighlight$Base$img_Base1"
 						+ "*TEXTURE*IMAGE SET " + Constants.ISPL_S4_BASE1 + inning.getBowling_team().getTeamBadge() + "\0", print_writers);
 				
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Hiighlight$ScoreGrp$"
 						+ "txt_Runs*GEOM*TEXT SET " + "DNP" + "\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Hiighlight$ScoreGrp$"
 						+ "txtBalls*GEOM*TEXT SET \0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Hiighlight$ScoreGrp$"
 						+ "txt_NotOutStar*GEOM*TEXT SET \0", print_writers);
 				
 				List<Player> plyrs = (matchAllData.getSetup().getHomeTeamId() == team.getTeamId() ? matchAllData.getSetup().getHomeSquad() : 
@@ -2420,7 +2431,7 @@ public class InfobarGfx
 			
 			boc_size = row_id;
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$PositionY*TRANSFORMATION*POSITION*Y SET " 
-					+ String.valueOf((-460 + (45*(boc_size-1)))) + "\0",print_writers);
+					+ String.valueOf((-460 + (46*(boc_size-1)))) + "\0",print_writers);
 			break;
 		}
 		return Constants.OK;
@@ -26257,7 +26268,7 @@ public class InfobarGfx
 				break;
 			case "BAT_GRIFF": case "BALL_GRIFF":
 				SB_Position_W = "285.0";
-				SB_Position_H = String.valueOf((325 + (45*(boc_size-1))));
+				SB_Position_H = String.valueOf((325 + (46*(boc_size-1))));
 				break;
 			case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
 				switch (WhichProfile) {
