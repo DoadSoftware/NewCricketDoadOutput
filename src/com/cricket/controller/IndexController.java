@@ -146,6 +146,8 @@ public class IndexController
 	            new CricketFunctions.BatsmanFoursComparator();
 	    Comparator<Tournament> sixes =
 	            new CricketFunctions.BatsmanSixesComparator();
+	    Comparator<Tournament> nines =
+	            new CricketFunctions.BatsmanNinesComparator();
 	    Comparator<Tournament> strikeRate =
 	            new CricketFunctions.BestBatsmanStrikeRateComparator();
 	    Comparator<Tournament> economy =
@@ -168,7 +170,9 @@ public class IndexController
 	    map.put("v", sixes);
 	    map.put("Control_Alt_5", sixes);
 	    map.put("Alt_Shift_V", sixes);
-
+	    
+	    map.put("Control_Alt_c", nines);
+	    
 	    map.put("Control_Shift_Z", strikeRate);
 	    map.put("Control_Alt_9", strikeRate);
 	    map.put("Control_Alt_z", strikeRate);
@@ -1503,6 +1507,7 @@ public class IndexController
 			
 		case "z": case "x": case "c": case "v": case "Control_Shift_Z": case "Control_Shift_Y": case "Shift_@": case "Shift_$": case "Control_Shift_@": case "Control_Alt_5":
 		case "Control_Alt_9": case "Control_Alt_0":	case "Alt_Shift_K": case "Alt_Shift_X": case "Alt_Shift_T": case "Alt_Shift_V":  case "Alt_Shift_U": case "Alt_Shift_I":
+		case "Control_Alt_c":	
 		
 			List<Tournament> tournamentStats = new ArrayList<Tournament>();
 			switch (whatToProcess) {

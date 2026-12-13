@@ -4039,6 +4039,11 @@ public class InfobarGfx
 				
 				switch(matchAllData.getSetup().getMatchType().toUpperCase()) {
 				case CricketUtil.SUPER_OVER:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Batter$Base$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1 + inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Bowler$Out$Base$img_Base1*TEXTURE*IMAGE SET " 
+							+ Constants.ISPL_S4_BASE1 + inning.getBowling_team().getTeamBadge() + "\0", print_writers);
+					
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$Score$MoveForShrink$txt_TeamFirstName*GEOM*TEXT SET " + 
 							inning.getBatting_team().getTeamName2() + "\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Main$Score$MoveForShrink$txt_TeamLastName*GEOM*TEXT SET " + 
@@ -25959,7 +25964,7 @@ public class InfobarGfx
 					if(evnt.getEventType().equalsIgnoreCase(CricketUtil.END_OVER)) {
 						if(to.equalsIgnoreCase("-CR")) {
 							if(cr_target <= runs) {
-								runs += (runs/2);
+								runs += (runs);
 							}else {
 								runs -= (runs/2);
 							}

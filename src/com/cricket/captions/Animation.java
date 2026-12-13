@@ -96,7 +96,7 @@ public class Animation
 			case "Control_F7": case "Control_F10": case "Shift_K": case "Shift_D": case "p": case "Alt_F10": case "Control_F1": case "Control_p": case "Shift_P": case "Shift_Q": 
 			case "Control_F11": case "Control_Shift_F7": case "z": case "x": case "c": case "v": case "Alt_F11": case "Alt_z": case "Control_z": case "Control_x": 
 			case "r": case "Control_c": case "Control_v": case "Shift_V": case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_F5": case "Alt_Shift_F11":
-			case "Shift_L": case "Control_Shift_F8": case "Control_Shift_F1": case "Control_Shift_F2": case "Control_Alt_k": 
+			case "Shift_L": case "Control_Shift_F8": case "Control_Shift_F1": case "Control_Shift_F2": case "Control_Alt_k": case "Control_Alt_c":
 				return Constants.FULL_FRAMER;
 				
 			case "F5": case "F6": case "F7": case "F8": case "F9": case "F10": case "F11": case "Alt_F8": case "Control_F5": case "Control_F9": 
@@ -858,10 +858,10 @@ public class Animation
 				processAnimation("", print_writers, "Loop", "START");
 				this.whichGraphicOnScreen = whatToProcess;
 				break;	
-			case "Shift_T": case "F1": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11": 
-			case "F2": case "Alt_F11": case "Shift_F10": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1":  case "Control_Shift_F2": case "p":
-			case "Control_d": case "Control_e":	case "z": case "x": case "c": case "v":case "Control_z": case "Control_x": case "Control_Shift_Z": case "Control_Shift_Y":
-			case "Control_c": case "Control_v": case "Shift_V": case "Alt_Shift_F11": case "Shift_P": case "Shift_Q":
+			case "Shift_T": case "F1": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11": case "F2": case "Alt_F11": 
+			case "Shift_F10": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1":  case "Control_Shift_F2": case "p": case "Control_d": case "Control_e":
+			case "z": case "x": case "c": case "v":case "Control_z": case "Control_x": case "Control_Shift_Z": case "Control_Shift_Y": case "Control_c": case "Control_v": 
+			case "Shift_V": case "Alt_Shift_F11": case "Shift_P": case "Shift_Q": case "Control_Alt_c": case "Control_Shift_F8":
 				AnimateIn("ArrowDown,", print_writers, config); // Push infobar
 				TimeUnit.MILLISECONDS.sleep(500);
 				
@@ -934,7 +934,7 @@ public class Animation
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$Profile", "START");
 					break;
 				case "z": case "x": case "c": case "v":case "Control_z": case "Control_x": case "Control_Shift_Z": case "Control_Shift_Y":
-				case "Control_c": case "Control_v": case "Shift_V":
+				case "Control_c": case "Control_v": case "Shift_V": case "Control_Alt_c": case "Control_Shift_F8":
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$LeaderBoard", "START");
 					break;
 				case "Alt_Shift_F11":
@@ -4043,8 +4043,9 @@ public class Animation
 				break;	
 			case "Shift_T": case "F1": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11": case "F2": 
 			case "Alt_F11": case "Shift_F10": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1":  case "Control_Shift_F2": case "p":
-			case "Control_d": case "Control_e": case "z": case "x": case "c": case "v":case "Control_z": case "Control_x": case "Control_Shift_Z": case "Control_Shift_Y":
-			case "Control_c": case "Control_v": case "Shift_V": case "Alt_Shift_F11": case "Shift_P": case "Shift_Q":
+			case "Control_d": case "Control_e": case "z": case "x": case "c": case "v":case "Control_z": case "Control_x": case "Control_Shift_Z": 
+			case "Control_Shift_Y": case "Control_c": case "Control_v": case "Shift_V": case "Alt_Shift_F11": case "Shift_P": case "Shift_Q": 
+			case "Control_Alt_c": case "Control_Shift_F8":
 				
 				if(audioenabled.equalsIgnoreCase("TRUE")) {
 					processAnimation(Constants.BACK, print_writers, "Audio$sfx_Out", "START");
@@ -6027,7 +6028,7 @@ public class Animation
 				break;
 			case "Shift_T": case "F1": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11": case "F2": case "Alt_F11":
 			case "Shift_F10": case "z": case "x": case "c": case "v": case "Alt_F5": case "Control_Shift_F7": case "Control_Shift_F1": case "Control_Shift_F2": case "p":
-			case "Control_c": case "Control_v": case "Shift_V": case "Control_Shift_Z": case "Control_Shift_Y":	 case "Alt_Shift_F11":
+			case "Control_c": case "Control_v": case "Shift_V": case "Control_Shift_Z": case "Control_Shift_Y":	 case "Alt_Shift_F11": case "Control_Alt_c":
 			
 				if(audioenabled.equalsIgnoreCase("TRUE")) {
 					processAnimation(Constants.BACK, print_writers, "Audio$sfx_Change", "START");
@@ -6092,7 +6093,7 @@ public class Animation
 //					processAnimation(Constants.BACK, print_writers, "Change$Worm$Change_Out", "START");
 //					break;
 				case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_c": case "Control_v": case "Shift_V":
-				case "Control_Shift_Z": case "Control_Shift_Y":
+				case "Control_Shift_Z": case "Control_Shift_Y": case "Control_Alt_c":
 					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard$Change_Out", "START");
 					break;
 				case "Alt_Shift_F11":	
@@ -6155,7 +6156,7 @@ public class Animation
 //					processAnimation(Constants.BACK, print_writers, "Change$Worm$Change_In", "START");
 //					break;
 				case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_c": case "Control_v": case "Shift_V":
-				case "Control_Shift_Z": case "Control_Shift_Y":
+				case "Control_Shift_Z": case "Control_Shift_Y": case "Control_Alt_c":
 					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard$Change_In", "START");
 					break;
 				case "Alt_Shift_F11":	
@@ -8334,7 +8335,7 @@ public class Animation
 			case "F1": case "Shift_T": case "Control_F10": case "F4": case "Shift_K": case "Control_F7": case "Control_F11": case "Shift_F11":
 			case "F2": case "Alt_F11": case "Shift_F10": case "z": case "x": case "c": case "v": case "Alt_F5": case "Control_Shift_F1":
 			case "Control_Shift_F2": case "p": case "Control_z": case "Control_x": case "Control_c": case "Control_v": case "Shift_V":
-			case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_Shift_F11":
+			case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_Shift_F11": case "Control_Alt_c":
 				switch(whatToProcess.split(",")[0]) {
 				case "F1":
 					if(caption.this_fullFramesGfx.WhichScoreCard.equalsIgnoreCase("NORMAL")) {
@@ -8409,7 +8410,7 @@ public class Animation
 //					processAnimation(Constants.BACK, print_writers, "Change$Worm", "SHOW 0.0");
 //					break;
 				case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_c": case "Control_v": case "Shift_V":
-				case "Control_Shift_Z": case "Control_Shift_Y":
+				case "Control_Shift_Z": case "Control_Shift_Y": case "Control_Alt_c":
 					processAnimation(Constants.BACK, print_writers, "anim_Fullframes$In_Out$Main$LeaderBoard", "SHOW 2.500");
 					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard", "SHOW 0.0");
 					break;
@@ -8474,7 +8475,7 @@ public class Animation
 //					processAnimation(Constants.BACK, print_writers, "Change$Worm", "SHOW 0.0");
 //					break;
 				case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_c": case "Control_v": case "Shift_V":
-				case "Control_Shift_Z": case "Control_Shift_Y":
+				case "Control_Shift_Z": case "Control_Shift_Y": case "Control_Alt_c":
 					processAnimation(Constants.BACK, print_writers, "Change$LeaderBoard", "SHOW 0.0");
 					break;
 				case "Alt_Shift_F11":
@@ -19258,7 +19259,7 @@ public class Animation
 						case "Shift_K":	case "Control_p": case "Shift_F11": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x":
 						case "Control_c": case "Control_v": case "Shift_V": case "Control_F10": case "Shift_T": case "Control_Shift_F1": case "Shift_F10":
 						case "Control_Shift_F7": case "Control_Shift_F2": case "p": case "Control_d": case "Control_e": case "Shift_P": case "Shift_Q":
-						case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_Shift_F11":
+						case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_Shift_F11": case "Control_Alt_c": case "Control_Shift_F8":
 							previewCommand = "Anim_Infobar$Push 0.500 anim_Fullframes$In_Out$Essentials$In 2.700 anim_Fullframes$In_Out$Header$In 2.700 "
 									+ "anim_Fullframes$In_Out$SubHeader$In 2.700 anim_Fullframes$In_Out$Footer$In 2.700";
 							break;
@@ -19324,12 +19325,9 @@ public class Animation
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$Standings$In 2.700";
 							break;
 						case "z": case "x": case "c": case "v":	case "Control_c": case "Control_v": case "Control_z": case "Control_x":
-						case "Control_Shift_Z": case "Control_Shift_Y":
+						case "Control_Shift_Z": case "Control_Shift_Y": case "Shift_V": case "Control_Alt_c": case "Control_Shift_F8":
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$LeaderBoard$In 2.700";
 //							previewCommand = previewCommand + " LeaderBoardHighlight$Side1$Player" + whatToProcess.split(",")[2].split("_")[0] + " 1.574";
-							break;
-						case "Shift_V":
-							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$LeaderBoard$In 2.000";
 							break;
 						case "Alt_Shift_F11":
 							previewCommand = previewCommand + " anim_Fullframes$In_Out$Main$GlobalStats$In 2.300";
@@ -19345,7 +19343,7 @@ public class Animation
 						case "F1": case "Control_Shift_A": case "F2": case "F4": case "Control_F11": case "Shift_T": case "Shift_F8": case "Shift_K":
 						case "Control_p": case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_F7": case "Control_Shift_F1":
 						case "Control_Shift_F7": case "Control_Shift_F2": case "p": case "Control_c": case "Control_v": case "Shift_V":
-						case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_Shift_F11":
+						case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_Shift_F11": case "Control_Alt_c":
 							previewCommand = previewCommand + "Change$Header 1.300 Change$Header$Change_In 1.300 Change$Header$Change_Out 0.800 "
 									+ "Change$SubHeader 1.100 Change$SubHeader$Change_In 1.100 Change$SubHeader$Change_Out 0.500 "
 									+ "Change$Footer 1.300 Change$Footer$Change_In 1.300 Change$Footer$Change_Out 0.500";
@@ -19392,9 +19390,8 @@ public class Animation
 								case "Control_p":
 									previewCommand = previewCommand + " Change$Standings 1.680 Change$Standings$Change_Out 0.680 Change$Standings$Change_In 1.680";
 									break;
-								case "z": case "x": case "c": case "v":	case "Control_z": case "Control_x": 
-								case "Control_c": case "Control_v": case "Shift_V":
-								case "Control_Shift_Z": case "Control_Shift_Y":	
+								case "z": case "x": case "c": case "v":	case "Control_z": case "Control_x": case "Control_c": case "Control_v": case "Shift_V":
+								case "Control_Shift_Z": case "Control_Shift_Y":	case "Control_Alt_c":
 									previewCommand = previewCommand + " Change$LeaderBoard 2.200 Change$LeaderBoard$Change_Out 0.540 "
 											+ "Change$LeaderBoard$Change_In 1.400";
 //									previewCommand = previewCommand + " LeaderBoardHighlight$Side2$Player" + whatToProcess.split(",")[2].split("_")[0] + " 1.574";
@@ -19451,7 +19448,8 @@ public class Animation
 								case "Control_p":
 									previewCommand = previewCommand + " Change$Standings 1.680 Change$Standings$Change_Out 0.680 Change$Standings$Change_In 1.680";
 									break;
-								case "z": case "x": case "c": case "v":	case "Control_z": case "Control_x":
+								case "z": case "x": case "c": case "v":	case "Control_z": case "Control_x": case "Control_c": case "Control_v": case "Shift_V":
+								case "Control_Shift_Z": case "Control_Shift_Y":	case "Control_Alt_c":
 									previewCommand = previewCommand + " Change$LeaderBoard 1.400 Change$LeaderBoard$Change_Out 0.540 "
 											+ "Change$LeaderBoard$Change_In 1.400";
 //									previewCommand = previewCommand + " LeaderBoardHighlight$Side2$Player" + whatToProcess.split(",")[2].split("_")[0] + " 1.574";

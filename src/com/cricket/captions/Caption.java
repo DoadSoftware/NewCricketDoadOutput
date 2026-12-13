@@ -848,7 +848,7 @@ public class Caption
 				
 			case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_c": case "Control_v": case "Shift_V":
 			case "Shift_Z": case "Shift_X": case "Control_Shift_Z": case "Control_Shift_Y": case "Alt_Shift_W": case "Control_Shift_F8":
-			case "Alt_Shift_U":	case "Alt_Shift_I": case "Alt_Shift_<":
+			case "Alt_Shift_U":	case "Alt_Shift_I": case "Alt_Shift_<": case "Control_Alt_c":
 				
 				System.out.println("wtp = " + whatToProcess);
 				if(whatToProcess.split(",")[0].equalsIgnoreCase("Shift_Z") || whatToProcess.split(",")[0].equalsIgnoreCase("Shift_X")) {
@@ -1560,7 +1560,7 @@ public class Caption
 				}
 				break;
 			case "Control_6": case "Control_7": case "Control_8": case "Control_9": case "Control_0": case "Shift_@": case "Shift_$": case "Control_Shift_@": 
-			case "Control_Alt_5": case "Alt_Shift_@": case "Control_Alt_6": case "Control_Alt_9": case "Control_Alt_0": case "Control_Alt_7":
+			case "Control_Alt_5": case "Alt_Shift_@": case "Control_Alt_6": case "Control_Alt_9": case "Control_Alt_0": case "Control_Alt_7": 
 				switch (config.getBroadcaster().toUpperCase()) {
 				case Constants.NPL: case Constants.APL:
 					switch (whatToProcess.split(",")[0]) {
