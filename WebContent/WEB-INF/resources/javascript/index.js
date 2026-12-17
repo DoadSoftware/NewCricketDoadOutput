@@ -11330,6 +11330,11 @@ function addItemsToList(whatToProcess,dataToProcess)
 			option.text = 'BEST ECONOMY';
 			select.appendChild(option);
 			
+			option = document.createElement('option');
+			option.value = 'MAN OF THE MATCH';
+			option.text = 'MAN OF THE MATCH';
+			select.appendChild(option);
+			
 			select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 1)");
 			row.insertCell(cellCount).appendChild(select);
 			setDropdownOptionToSelectOptionArray($(select),1);

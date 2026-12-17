@@ -17589,8 +17589,8 @@ public class FullFramesGfx
 					}else {
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide + "$Batting_Performer$ImageDataGrp$Performer$NameBand$img_Text1$txt_PlayerFirstName"
 								+ "*GEOM*TEXT SET "+player.getFull_name()+"\0", print_writers);
-						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrameMain$All_Graphics$Side_" + WhichSide + "$Batting_Performer$ImageDataGrp$Performer$NameBand$img_Text1$txt_PlayerLastName"
-								+ "*GEOM*TEXT SET \0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide + "$Batting_Performer$ImageDataGrp$Performer$NameBand$img_Text1$txt_PlayerLastName"
+								+ "*GEOM*TEXT SET "+ ""+"\0", print_writers);
 					}
 					
 					//bottom info
@@ -18763,8 +18763,8 @@ public class FullFramesGfx
 				}else {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide + "$Bowling_Performer$ImageDataGrp$Performer$NameBand$img_Text1$txt_PlayerFirstName"
 							+ "*GEOM*TEXT SET "+player.getFull_name()+"\0", print_writers);
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrameMain$All_Graphics$Side_" + WhichSide + "$Bowling_Performer$ImageDataGrp$Performer$NameBand$img_Text1$txt_PlayerLastName"
-							+ "*GEOM*TEXT SET \0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide + "$Bowling_Performer$ImageDataGrp$Performer$NameBand$img_Text1$txt_PlayerLastName"
+							+ "*GEOM*TEXT SET "+""+"\0", print_writers);
 				}
 				
 				//bottom info
