@@ -1587,7 +1587,7 @@ public class InfobarGfx
 			}
 			stat.setStats_type(statsType);
 			
-			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Profile$NameRoleGrp$Barlow-Condensed-Medium*GEOM*TEXT SET " 
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Profile$NameRoleGrp$txt_Career*GEOM*TEXT SET " 
 					+ (WhichProfile.equalsIgnoreCase("ISPL S1") ? "ISPL SEASON 1" : WhichProfile.equalsIgnoreCase("ISPL S2") ? "ISPL SEASON 2" : "ISPL SEASON 3") + "\0", print_writers);
 		}
 		else if(WhichProfile.equalsIgnoreCase("ISPL_CAREER")) {
@@ -1605,7 +1605,7 @@ public class InfobarGfx
 		    if (statS1 != null) {
 		        BeanUtils.copyProperties(statS1, stat);
 		    }
-
+		    
 		    if (statS2 != null) {
 		        stat = CricketFunctions.mergeIsplCareerStats(stat, statS2);
 		    }
@@ -1621,7 +1621,7 @@ public class InfobarGfx
 			stat = CricketFunctions.updateStatisticsWithMatchData(stat, matchAllData, CricketUtil.FULL);
 			
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Profile$NameRoleGrp$"
-					+ "Barlow-Condensed-Medium*GEOM*TEXT SET " + "ISPL CAREER" + "\0", print_writers);
+					+ "txt_Career*GEOM*TEXT SET " + "ISPL CAREER" + "\0", print_writers);
 			
 		}
 		else if(WhichProfile.equalsIgnoreCase("THIS_SERIES") || WhichProfile.equalsIgnoreCase("THIS_SERIES_TAPE_BALL")){
@@ -1730,15 +1730,15 @@ public class InfobarGfx
 			
 			if(WhichProfile.equalsIgnoreCase("THIS_SERIES")) {
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Profile$NameRoleGrp$"
-						+ "Barlow-Condensed-Medium*GEOM*TEXT SET " + "ISPL SEASON 4" + "\0", print_writers);
+						+ "txt_Career*GEOM*TEXT SET " + "ISPL SEASON 4" + "\0", print_writers);
 			}else if(WhichProfile.equalsIgnoreCase("THIS_SERIES_TAPE_BALL")) {
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Profile$NameRoleGrp$"
-						+ "Barlow-Condensed-Medium*GEOM*TEXT SET " + "IN ISPL SWING BALL OVERS" + "\0", print_writers);
+						+ "txt_Career*GEOM*TEXT SET " + "IN ISPL SWING BALL OVERS" + "\0", print_writers);
 			}
 		}
 		else if(WhichProfile.equalsIgnoreCase("SINGLE_DATA")) {
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$ProfileDebut$NameRoleGrp$"
-					+ "Barlow-Condensed-Medium*GEOM*TEXT SET " + "ISPL SEASON 4" + "\0", print_writers);
+					+ "txt_Career*GEOM*TEXT SET " + "ISPL SEASON 4" + "\0", print_writers);
 		}
 		
 		switch (WhichProfile) {
@@ -2251,7 +2251,7 @@ public class InfobarGfx
 			}
 			boc_size = row_id;
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$PositionY*TRANSFORMATION*POSITION*Y SET " 
-					+ String.valueOf((-460 + (46*(boc_size-1)))) + "\0",print_writers);
+					+ String.valueOf((-460 + (49*(boc_size-1)))) + "\0",print_writers);
 			break;
 		case "BALL_GRIFF":
 			Map<String, java.util.List<HeadToHeadPlayer>> matchWiseH2H = new LinkedHashMap<>();
@@ -2431,7 +2431,7 @@ public class InfobarGfx
 			
 			boc_size = row_id;
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$PositionY*TRANSFORMATION*POSITION*Y SET " 
-					+ String.valueOf((-460 + (46*(boc_size-1)))) + "\0",print_writers);
+					+ String.valueOf((-460 + (49*(boc_size-1)))) + "\0",print_writers);
 			break;
 		}
 		return Constants.OK;
@@ -26273,7 +26273,7 @@ public class InfobarGfx
 				break;
 			case "BAT_GRIFF": case "BALL_GRIFF":
 				SB_Position_W = "285.0";
-				SB_Position_H = String.valueOf((325 + (46*(boc_size-1))));
+				SB_Position_H = String.valueOf((325 + (49*(boc_size-1))));
 				break;
 			case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
 				switch (WhichProfile) {
