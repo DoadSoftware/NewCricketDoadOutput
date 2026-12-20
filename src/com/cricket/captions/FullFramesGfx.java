@@ -17036,15 +17036,6 @@ public class FullFramesGfx
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide 
 						+ "$BattingCard$BattingData$select_RowNumber*FUNCTION*Grid*num_row SET " + inning.getBattingCard().size() + "\0", print_writers);
 				
-				
-				if(inning.getBattingCard().size() == 11) {
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide 
-							+ "$BattingCard$select_RowNumber*FUNCTION*Grid*row_offset SET 57.5\0", print_writers);
-				}else if(inning.getBattingCard().size() == 12) {
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide 
-							+ "$BattingCard$select_RowNumber*FUNCTION*Grid*row_offset SET 55.5\0", print_writers);
-				}
-				
 				for(BattingCard bc: inning.getBattingCard()) {
 					rowId++;
 					switch (bc.getStatus().toUpperCase()) {
@@ -17208,12 +17199,12 @@ public class FullFramesGfx
 				}
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide 
 						+ "$BattingCard$BattingData$select_RowNumber*FUNCTION*Grid*num_row SET " + this.numberOfRows + "\0", print_writers);
-				if(inning.getBattingCard().size() == 11) {
+				if(rowId == 11) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide 
-							+ "$BattingCard$select_RowNumber*FUNCTION*Grid*row_offset SET 57.5\0", print_writers);
-				}else if(inning.getBattingCard().size() == 12) {
+							+ "$BattingCard$select_RowNumber*FUNCTION*Grid*row_offset SET 55.3\0", print_writers);
+				}else if(rowId == 12) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide 
-							+ "$BattingCard$select_RowNumber*FUNCTION*Grid*row_offset SET 55.5\0", print_writers);
+							+ "$BattingCard$select_RowNumber*FUNCTION*Grid*row_offset SET 52.5\0", print_writers);
 				}
 				break;
 			}
@@ -17238,15 +17229,7 @@ public class FullFramesGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
 							+ "$Batting_Performer$DataAll$BattingData$Row" + i + "$select_BatStatus*FUNCTION*Omo*vis_con SET 0\0", print_writers);
 				}
-				
-				if(inning.getBattingCard().size() == 11) {
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide 
-							+ "$Batting_Performer$DataAll$select_RowNumber*FUNCTION*Grid*row_offset SET 57.5\0", print_writers);
-				}else if(inning.getBattingCard().size() == 12) {
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide 
-							+ "$Batting_Performer$DataAll$select_RowNumber*FUNCTION*Grid*row_offset SET 55.5\0", print_writers);
-				}
-				
+					
 				for(BattingCard bc: inning.getBattingCard()) {
 					rowId++;
 					switch (bc.getStatus().toUpperCase()) {
@@ -17544,12 +17527,13 @@ public class FullFramesGfx
 					}
 					this.numberOfRows = rowId;
 				}
+				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide 
 						+ "$Batting_Performer$DataAll$BattingData$select_RowNumber*FUNCTION*Grid*num_row SET " + this.numberOfRows + "\0", print_writers);
-				if(inning.getBattingCard().size() == 11) {
+				if(rowId == 11) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide 
 							+ "$Batting_Performer$DataAll$select_RowNumber*FUNCTION*Grid*row_offset SET 55.3\0", print_writers);
-				}else if(inning.getBattingCard().size() == 12) {
+				}else if(rowId == 12) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Main$All_Graphics$Side_" + WhichSide 
 							+ "$Batting_Performer$DataAll$select_RowNumber*FUNCTION*Grid*row_offset SET 52.5\0", print_writers);
 				}
@@ -28818,11 +28802,11 @@ public class FullFramesGfx
 				
 				for(int i = 1; i <= WhichInning ; i++) {
 					if(i == 1) {
-						if(matchAllData.getSetup().getTargetOvers() != null && !matchAllData.getSetup().getTargetOvers().trim().isEmpty()) {
+						if(matchAllData.getSetup().getReducedOvers() != null && !matchAllData.getSetup().getReducedOvers().trim().isEmpty()) {
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
 									+ "$Summary$Without_Image$Team1$Title$Overs$txt_DLS_Value*ACTIVE SET 1\0", print_writers);
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-									+ "$Summary$Without_Image$Team1$Title$Overs$txt_DLS_Value*GEOM*TEXT SET "+"(" + matchAllData.getSetup().getTargetOvers() 
+									+ "$Summary$Without_Image$Team1$Title$Overs$txt_DLS_Value*GEOM*TEXT SET "+"(" + matchAllData.getSetup().getReducedOvers() 
 									+ ")"+"\0", print_writers);
 						}
 						if(matchAllData.getMatch().getInning().get(i-1).getBattingTeamId() == matchAllData.getSetup().getTossWinningTeam()) {
@@ -28836,22 +28820,11 @@ public class FullFramesGfx
 								+ "$Summary$Without_Image$Team2*ACTIVE SET 0\0", print_writers);
 					}else {
 						if(matchAllData.getSetup().getTargetOvers() != null && !matchAllData.getSetup().getTargetOvers().trim().isEmpty()) {
-							if((Integer.valueOf(matchAllData.getSetup().getTargetOvers())*6) != 
-									((matchAllData.getMatch().getInning().get(0).getTotalOvers()*6)+matchAllData.getMatch().getInning().get(0).getTotalBalls())) {
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-										+ "$Summary$Without_Image$Team2$Title$Overs$txt_DLS_Value*ACTIVE SET 1\0", print_writers);
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-										+ "$Summary$Without_Image$Team2$Title$Overs$txt_DLS_Value*GEOM*TEXT SET "+"(" + matchAllData.getSetup().getTargetOvers() + ")"+"\0", print_writers);
-							}else {
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-										+ "$Summary$Without_Image$Team1$Title$Overs$txt_DLS_Value*ACTIVE SET 1\0", print_writers);
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-										+ "$Summary$Without_Image$Team1$Title$Overs$txt_DLS_Value*GEOM*TEXT SET "+"(" + matchAllData.getSetup().getTargetOvers() + ")"+"\0", print_writers);
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-										+ "$Summary$Without_Image$Team2$Title$Overs$txt_DLS_Value*ACTIVE SET 1\0", print_writers);
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
-										+ "$Summary$Without_Image$Team2$Title$Overs$txt_DLS_Value*GEOM*TEXT SET "+"(" + matchAllData.getSetup().getTargetOvers() + ")"+"\0", print_writers);
-							}
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+									+ "$Summary$Without_Image$Team2$Title$Overs$txt_DLS_Value*ACTIVE SET 1\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
+									+ "$Summary$Without_Image$Team2$Title$Overs$txt_DLS_Value*GEOM*TEXT SET "+"(" + matchAllData.getSetup().getTargetOvers() 
+									+ ")"+"\0", print_writers);
 						}
 						if(matchAllData.getMatch().getInning().get(i-1).getBattingTeamId() == matchAllData.getSetup().getTossWinningTeam()) {
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide 
@@ -37916,7 +37889,7 @@ public class FullFramesGfx
 				if(matchAllData.getSetup().getTargetType() != null && !matchAllData.getSetup().getTargetType().isEmpty()) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Target$Footer$txt_Footer*GEOM*TEXT SET " + "AT " + CricketFunctions.
 							generateRunRate(CricketFunctions.GetTargetData(matchAllData).getTargetRuns(), Integer.valueOf(CricketFunctions.GetTargetData(matchAllData).getTargetOvers()), 0, 2, 
-								matchAllData) + " RUNS PER OVER" + "(" + matchAllData.getSetup().getTargetType().toUpperCase() + ")" + " \0", print_writers);
+								matchAllData) + " RUNS PER OVER" + " (" + matchAllData.getSetup().getTargetType().toUpperCase() + ")" + " \0", print_writers);
 				}else {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Target$Footer$txt_Footer*GEOM*TEXT SET " + "AT " + CricketFunctions.
 							generateRunRate(CricketFunctions.GetTargetData(matchAllData).getTargetRuns(), Integer.valueOf(CricketFunctions.GetTargetData(matchAllData).getTargetOvers()), 0, 2, 
