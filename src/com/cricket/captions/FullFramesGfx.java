@@ -15894,6 +15894,9 @@ public class FullFramesGfx
 				break;
 			case "Shift_Q":
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + "$Profile$All"
+						+ "$Title$txt_Zone*GEOM*TEXT SET "+ "ISPL SEASON 4" +"\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + "$Profile$All"
 						+ "$All_Stats$Row1$select_Highlight$Dehighlight$Data$txt_StatValue*GEOM*TEXT SET " + tournament.getMatches() + "\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$All_Graphics$Side_" + WhichSide + "$Profile$All"
 						+ "$All_Stats$Row2$select_Highlight$Dehighlight$Data$txt_StatValue*GEOM*TEXT SET " + tournament.getWickets() + "\0", print_writers);
@@ -47229,7 +47232,7 @@ public class FullFramesGfx
 						"$SubHeader4$txt_SubHeader*GEOM*TEXT SET " + "ISPL SWING BALL OVERS" + "\0", print_writers);
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Header$Side"+ WhichSide + 
-						"$HeaderType4$txt_Header1*GEOM*TEXT SET MOST WICKETS\0", print_writers);
+						"$HeaderType4$txt_Header1*GEOM*TEXT SET MOST WICKETS - \0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_FullFrame$Header$Side"+ WhichSide + 
 						"$HeaderType4$txt_Header2*GEOM*TEXT SET SEASON 4\0", print_writers);
 				

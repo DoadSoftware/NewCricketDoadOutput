@@ -3867,8 +3867,8 @@ public class Animation
 				if(infobar.isInfobar_on_screen() == true) {
 					
 					if(caption.this_infobarGfx.infobar.isResult_on_screen()) {
-						processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials$Out", "CONTINUE");
 						processAnimation(Constants.FRONT, print_writers, "anim_Infobar$NormalToResult", "CONTINUE");
+						processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials$Out", "CONTINUE");
 					}else {
 						processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials", "CONTINUE");
 						TimeUnit.MILLISECONDS.sleep(1000);
@@ -3887,6 +3887,7 @@ public class Animation
 				caption.this_infobarGfx.infobar.setLast_special_header_section("");
 				caption.this_infobarGfx.infobar.setSpecial_header_section("");
 				
+				TimeUnit.MILLISECONDS.sleep(1000);
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar", "SHOW 0.0");
 				break;
 				
