@@ -4036,7 +4036,7 @@ public class Animation
 				}
 				processAnimation("", print_writers, "anim_MVP$In_Out$Essentilas", "CONTINUE");
 				TimeUnit.MILLISECONDS.sleep(500);
-				Lof_ISPL_AnimateIn("ArrowUp,", print_writers, config); // Push infobar
+				AnimateIn("ArrowUp,", print_writers, config); // Push infobar
 				this.whichGraphicOnScreen = "";
 				
 				TimeUnit.MILLISECONDS.sleep(2500);

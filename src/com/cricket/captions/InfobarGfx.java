@@ -2268,6 +2268,8 @@ public class InfobarGfx
 			boc_size = row_id;
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$PositionY*TRANSFORMATION*POSITION*Y SET " 
 					+ String.valueOf((-460 + (49*(boc_size-1)))) + "\0",print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$PositionY$select_Image*ACTIVE SET " 
+					+ (boc_size<=10 ?"1":"0") + "\0", print_writers);
 			break;
 		case "BALL_GRIFF":
 			Map<String, java.util.List<HeadToHeadPlayer>> matchWiseH2H = new LinkedHashMap<>();
@@ -2443,6 +2445,8 @@ public class InfobarGfx
 			boc_size = row_id;
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$PositionY*TRANSFORMATION*POSITION*Y SET " 
 					+ String.valueOf((-460 + (49*(boc_size-1)))) + "\0",print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$PositionY$select_Image*ACTIVE SET " 
+					+ (boc_size<=10 ?"1":"0") + "\0", print_writers);
 			break;
 		}
 		return Constants.OK;
@@ -26323,7 +26327,11 @@ public class InfobarGfx
 				break;
 			case "BAT_GRIFF": case "BALL_GRIFF":
 				SB_Position_W = "285.0";
-				SB_Position_H = String.valueOf((325 + (49*(boc_size-1))));
+				if(boc_size > 10) {
+					SB_Position_H = String.valueOf((650 + (49*(boc_size-11))));
+				}else {
+					SB_Position_H = String.valueOf((325 + (49*(boc_size-1))));
+				}
 				break;
 			case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
 				switch (WhichProfile) {
