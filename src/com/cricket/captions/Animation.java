@@ -631,7 +631,7 @@ public class Animation
 						break;
 					}
 					break;
-				case "BAT_GRIFF": case "BALL_GRIFF":
+				case "BAT_GRIFF": case "BALL_GRIFF": case "BAT_LAST_FIVE_MATCHES": case "BALL_LAST_FIVE_MATCHES":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Griff", "START");
 					break;
 				}
@@ -3960,7 +3960,7 @@ public class Animation
 						break;
 					}
 					break;
-				case "BAT_GRIFF": case "BALL_GRIFF":
+				case "BAT_GRIFF": case "BALL_GRIFF": case "BAT_LAST_FIVE_MATCHES": case "BALL_LAST_FIVE_MATCHES":
 					processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Griff", "CONTINUE");
 					break;
 				}
@@ -5943,7 +5943,7 @@ public class Animation
 							break;
 						}
 						break;
-					case "BAT_GRIFF": case "BALL_GRIFF":
+					case "BAT_GRIFF": case "BALL_GRIFF": case "BAT_LAST_FIVE_MATCHES": case "BALL_LAST_FIVE_MATCHES":
 						processAnimation(Constants.FRONT, print_writers, "Change_LOF$Griff", "START");
 						break;
 						
@@ -5995,8 +5995,13 @@ public class Animation
 								}
 							}
 							break;
-						case "BAT_GRIFF": case "BALL_GRIFF":
-							processAnimation(Constants.FRONT, print_writers, "Change_LOF$Griff", "START");
+						case "BAT_GRIFF": case "BALL_GRIFF": case "BAT_LAST_FIVE_MATCHES": case "BALL_LAST_FIVE_MATCHES":
+							if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BAT_GRIFF") && 
+									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_GRIFF") &&
+									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BAT_LAST_FIVE_MATCHES") &&
+									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_LAST_FIVE_MATCHES")) {
+								processAnimation(Constants.FRONT, print_writers, "Change_LOF$Griff", "START");
+							}
 							break;
 						}
 					}
@@ -8230,7 +8235,7 @@ public class Animation
 							break;
 						}
 						break;
-					case "BAT_GRIFF": case "BALL_GRIFF":
+					case "BAT_GRIFF": case "BALL_GRIFF": case "BAT_LAST_FIVE_MATCHES": case "BALL_LAST_FIVE_MATCHES":
 						processAnimation(Constants.FRONT, print_writers, "Change_LOF$Griff", "SHOW 0.0");
 						break;
 					}
@@ -8291,9 +8296,11 @@ public class Animation
 								}
 							}
 							break;
-						case "BAT_GRIFF": case "BALL_GRIFF":
+						case "BAT_GRIFF": case "BALL_GRIFF": case "BAT_LAST_FIVE_MATCHES": case "BALL_LAST_FIVE_MATCHES":
 							if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BAT_GRIFF") && 
-									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_GRIFF")) {
+									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_GRIFF") &&
+									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BAT_LAST_FIVE_MATCHES") &&
+									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_LAST_FIVE_MATCHES")) {
 								processAnimation(Constants.FRONT, print_writers, "anim_LOF$In_Out$Griff", "SHOW 0.800");
 								processAnimation(Constants.FRONT, print_writers, "Change_LOF$Griff", "SHOW 0.0");
 							}
@@ -17318,7 +17325,7 @@ public class Animation
 		    				case "POINTS_TABLE":
 		    					previewCommands = previewCommands + " anim_LOF$In_Out$Standings 0.800 anim_LOF$In_Out$Standings$In 0.800";
 		    					break;
-		    				case "BAT_GRIFF": case "BALL_GRIFF":
+		    				case "BAT_GRIFF": case "BALL_GRIFF": case "BAT_LAST_FIVE_MATCHES": case "BALL_LAST_FIVE_MATCHES":
 		    					previewCommands = previewCommands + " anim_LOF$In_Out$Griff 0.800 anim_LOF$In_Out$Griff$In 0.800";
 		    					break;
 		    				case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
@@ -17368,7 +17375,7 @@ public class Animation
 	        					case "POINTS_TABLE":
 			    					previewCommands = previewCommands + " Change_LOF$Standings 0.800 Change_LOF$Standings$Change_Out 0.485 Change_LOF$Standings$Change_In 0.800";
 			    					break;
-	        					case "BAT_GRIFF": case "BALL_GRIFF":
+	        					case "BAT_GRIFF": case "BALL_GRIFF": case "BAT_LAST_FIVE_MATCHES": case "BALL_LAST_FIVE_MATCHES":
 	        						previewCommands = previewCommands + " Change_LOF$Griff 0.800 Change_LOF$Griff$Change_Out 0.500 Change_LOF$Griff$Change_In 0.800";
 			    					break;
 	        					case "BALL_PROFILE_CAREER": case "BAT_PROFILE_CAREER":
@@ -17409,9 +17416,11 @@ public class Animation
 		        					case "POINTS_TABLE":
 				    					previewCommands = previewCommands + " Change_LOF$Standings 0.800 Change_LOF$Standings$Change_Out 0.485 Change_LOF$Standings$Change_In 0.800";
 				    					break;
-		        					case "BAT_GRIFF": case "BALL_GRIFF":
+		        					case "BAT_GRIFF": case "BALL_GRIFF": case "BAT_LAST_FIVE_MATCHES": case "BALL_LAST_FIVE_MATCHES":
 		        						if(!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BAT_GRIFF") && 
-	        									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_GRIFF")) {
+	        									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_GRIFF") &&
+	        									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BAT_LAST_FIVE_MATCHES") &&
+	        									!caption.this_infobarGfx.infobar.getLof_section().equalsIgnoreCase("BALL_LAST_FIVE_MATCHES")) {
 		        							previewCommands = previewCommands + " Change_LOF$Griff 0.800 Change_LOF$Griff$Change_Out 0.500 Change_LOF$Griff$Change_In 0.800";
 	        							}
 		        						break;

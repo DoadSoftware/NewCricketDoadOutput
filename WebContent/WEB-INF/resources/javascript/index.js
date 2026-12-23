@@ -9789,6 +9789,29 @@ function addItemsToList(whatToProcess,dataToProcess)
 			setDropdownOptionToSelectOptionArray($(select),0);
 			removeSelectDuplicates(select.id);
 			cellCount = cellCount + 1;
+			
+			switch($('#selected_broadcaster').val().toUpperCase()){
+			case 'ISPL_S4':
+				select = document.createElement('select');
+				select.id = 'whichData';
+				select.name = select.id;
+
+				option = document.createElement('option');
+				option.value = 'BAT_GRIFF';
+				option.text = 'Griff';
+				select.appendChild(option);
+
+				option = document.createElement('option');
+				option.value = 'BAT_LAST_FIVE_MATCHES';
+				option.text = 'Last Five Matches';
+				select.appendChild(option);
+
+				select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 1)");
+				row.insertCell(cellCount).appendChild(select);
+				setDropdownOptionToSelectOptionArray($(select),1);
+				cellCount = cellCount + 1
+				break;	
+			}
 			break;
 			
 		case 'Alt_F2':
@@ -9850,6 +9873,29 @@ function addItemsToList(whatToProcess,dataToProcess)
 			setDropdownOptionToSelectOptionArray($(select),0);
 			removeSelectDuplicates(select.id);
 			cellCount = cellCount + 1;
+			
+			switch($('#selected_broadcaster').val().toUpperCase()){
+			case 'ISPL_S4':
+				select = document.createElement('select');
+				select.id = 'whichData';
+				select.name = select.id;
+
+				option = document.createElement('option');
+				option.value = 'BALL_GRIFF';
+				option.text = 'Griff';
+				select.appendChild(option);
+
+				option = document.createElement('option');
+				option.value = 'BALL_LAST_FIVE_MATCHES';
+				option.text = 'Last Five Matches';
+				select.appendChild(option);
+
+				select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 1)");
+				row.insertCell(cellCount).appendChild(select);
+				setDropdownOptionToSelectOptionArray($(select),1);
+				cellCount = cellCount + 1
+				break;	
+			}
 			break;	
 		case 'F5': case 'Shift_A': case 'Control_7':
 			switch(whatToProcess) {

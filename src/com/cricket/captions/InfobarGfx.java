@@ -1049,7 +1049,7 @@ public class InfobarGfx
 			case "POINTS_TABLE":
 				Points_Table(print_writers, matchAllData, whichSide);
 				break;
-			case "BAT_GRIFF": case "BALL_GRIFF":
+			case "BAT_GRIFF": case "BALL_GRIFF": case "BAT_LAST_FIVE_MATCHES": case "BALL_LAST_FIVE_MATCHES":
 				populateGriff(whichSide, matchAllData);
 				break;
 			}
@@ -2086,7 +2086,7 @@ public class InfobarGfx
 		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$select_GraphicsType*FUNCTION*Omo*vis_con SET 9 \0",print_writers);
 		
 		switch (infobar.getLof_section()) {
-		case "BAT_GRIFF": case "BALL_GRIFF":
+		case "BAT_GRIFF": case "BALL_GRIFF": case "BAT_LAST_FIVE_MATCHES": case "BALL_LAST_FIVE_MATCHES":
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Colour$img_Base1*TEXTURE*IMAGE SET " 
 					+ Constants.ISPL_S4_BASE1 + team.getTeamBadge() + "\0", print_writers);
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$NameRoleGrp$img_Base1*TEXTURE*IMAGE SET " 
@@ -2271,6 +2271,91 @@ public class InfobarGfx
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$PositionY$select_Image*ACTIVE SET " 
 					+ (boc_size<=10 ?"1":"0") + "\0", print_writers);
 			break;
+		case "BAT_LAST_FIVE_MATCHES":
+			playerMatchData = new HashMap<>();
+			Map<String, HeadToHeadPlayer> teamMatches = new LinkedHashMap<>();
+
+			// FIRST PASS
+			for(HeadToHeadPlayer h2h : headToHead) {
+				if(h2h.getTeam() == null || h2h.getOpponentTeam() == null)
+					continue;
+				if(!h2h.getTeam().getTeamName4().equalsIgnoreCase(team.getTeamName4()))
+					continue;
+				String matchName = h2h.getMatchFileName();
+
+				// STORE UNIQUE TEAM MATCHES
+				teamMatches.putIfAbsent(matchName, h2h);
+
+				// STORE PLAYER DATA
+				if(h2h.getPlayerId() == player.getPlayerId()) {
+					playerMatchData.put(matchName, h2h);
+				}
+			}
+
+			// KEEP ONLY THE LAST 5 MATCHES
+			List<HeadToHeadPlayer> matchList = new ArrayList<>(teamMatches.values());
+			List<HeadToHeadPlayer> lastFive = matchList.subList(Math.max(0, matchList.size() - 5), matchList.size());
+
+			// SECOND PASS
+			for(HeadToHeadPlayer h2h : lastFive) {
+				String matchName = h2h.getMatchFileName();
+				row_id++;
+
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "*ACTIVE SET 1\0",print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data*FUNCTION*Grid*num_row SET " + row_id + "\0",print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Griff_Data$Select_Highlight"
+						+ "*FUNCTION*Omo*vis_con SET 0 \0", print_writers);
+
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$txt_MatchNumber"
+						+ "*GEOM*TEXT SET " + h2h.getMatchFileName().replace(".json", "").replaceAll("MATCH 0+(\\d+)", "MATCH $1") + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$VersusTeam$"
+						+ "txt_TeamName*GEOM*TEXT SET " + h2h.getOpponentTeam().getTeamName4().substring(0, 3) + "\0", print_writers);
+
+				// PLAYER PLAYED
+				if(playerMatchData.containsKey(matchName)) {
+					HeadToHeadPlayer ply = playerMatchData.get(matchName);
+
+					if(ply.getInningStarted().contains("Y")) {
+						// NOT OUT
+						if(ply.getDismissed().contains("N")) {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+									+ "txt_NotOutStar*GEOM*TEXT SET *\0", print_writers);
+						}else if(ply.getDismissed().contains("Y")) {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+									+ "txt_NotOutStar*GEOM*TEXT SET \0", print_writers);
+						}
+
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+								+ "txt_Runs*GEOM*TEXT SET " + String.valueOf(ply.getRuns()) + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+								+ "txtBalls*GEOM*TEXT SET " + String.valueOf(ply.getBallsFaced()) + "\0", print_writers);
+					}else {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+								+ "txt_Runs*GEOM*TEXT SET " + "DNB" + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+								+ "txtBalls*GEOM*TEXT SET \0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+								+ "txt_NotOutStar*GEOM*TEXT SET \0", print_writers);
+					}
+				}
+				// PLAYER DID NOT PLAY
+				else {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+							+ "txt_Runs*GEOM*TEXT SET " + "DNP" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+							+ "txtBalls*GEOM*TEXT SET \0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+							+ "txt_NotOutStar*GEOM*TEXT SET \0", print_writers);
+				}
+			}
+			
+			boc_size = row_id;
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$PositionY*TRANSFORMATION*POSITION*Y SET " 
+					+ String.valueOf((-460 + (49*(boc_size-1)))) + "\0",print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$PositionY$select_Image*ACTIVE SET " 
+					+ (boc_size<=10 ?"1":"0") + "\0", print_writers);
+			break;
+			
 		case "BALL_GRIFF":
 			Map<String, java.util.List<HeadToHeadPlayer>> matchWiseH2H = new LinkedHashMap<>();
 		    Map<String, List<HeadToHeadPlayer>> selectedPlayerH2H = new LinkedHashMap<>();
@@ -2441,6 +2526,102 @@ public class InfobarGfx
 				}
 			}
 			
+			
+			boc_size = row_id;
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$PositionY*TRANSFORMATION*POSITION*Y SET " 
+					+ String.valueOf((-460 + (49*(boc_size-1)))) + "\0",print_writers);
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$PositionY$select_Image*ACTIVE SET " 
+					+ (boc_size<=10 ?"1":"0") + "\0", print_writers);
+			break;
+			
+		case "BALL_LAST_FIVE_MATCHES":
+			Map<String, List<HeadToHeadPlayer>> matchWiseH2H_Last = new LinkedHashMap<>();
+			Map<String, List<HeadToHeadPlayer>> selectedPlayerH2H_Last = new LinkedHashMap<>();
+
+			for (HeadToHeadPlayer h2h : headToHead) {
+
+				if (h2h.getTeam() == null || h2h.getTeam().getTeamName4() == null || h2h.getOpponentTeam() == null) {
+					continue;
+				}
+
+				if (!h2h.getTeam().getTeamName4().equalsIgnoreCase(team.getTeamName4())) {
+					continue;
+				}
+
+				String matchFileName = h2h.getMatchFileName();
+
+				if (matchFileName == null || matchFileName.trim().isEmpty()) {
+					continue;
+				}
+
+				String matchKey = matchFileName.toUpperCase();
+
+				matchWiseH2H_Last.computeIfAbsent(matchKey, k -> new ArrayList<>()).add(h2h);
+
+				if (h2h.getPlayerId() == player.getPlayerId()) {
+					selectedPlayerH2H_Last.computeIfAbsent(matchKey, k -> new ArrayList<>()).add(h2h);
+				}
+			}
+
+			// KEEP ONLY THE LAST 5 MATCHES
+			List<String> matchKeys = new ArrayList<>(matchWiseH2H_Last.keySet());
+			List<String> lastFiveKeys = matchKeys.subList(Math.max(0, matchKeys.size() - 5), matchKeys.size());
+
+			for (String matchKey : lastFiveKeys) {
+				List<HeadToHeadPlayer> selectedRecords = selectedPlayerH2H_Last.get(matchKey);
+
+				if (selectedRecords != null && !selectedRecords.isEmpty()) {
+					for (HeadToHeadPlayer h2h : selectedRecords) {
+						row_id++;
+
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "*ACTIVE SET 1\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data*FUNCTION*Grid*num_row SET " + row_id + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Griff_Data$Select_Highlight"
+								+ "*FUNCTION*Omo*vis_con SET 0 \0", print_writers);
+
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$txt_MatchNumber"
+								+ "*GEOM*TEXT SET " + h2h.getMatchFileName().replace(".json", "").replaceAll("MATCH 0+(\\d+)", "MATCH $1") + "\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$VersusTeam$"
+								+ "txt_TeamName*GEOM*TEXT SET " + h2h.getOpponentTeam().getTeamName4().substring(0, 3) + "\0", print_writers);
+
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+								+ "txt_NotOutStar*GEOM*TEXT SET \0", print_writers);
+
+						if (h2h.getBallsBowled() == 0) {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+									+ "txt_Runs*GEOM*TEXT SET " + "DNB" + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+									+ "txtBalls*GEOM*TEXT SET \0", print_writers);
+						} else {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+									+ "txt_Runs*GEOM*TEXT SET " + h2h.getWickets() + "-" + h2h.getRunsConceded() + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+									+ "txtBalls*GEOM*TEXT SET " + CricketFunctions.OverBalls(0, h2h.getBallsBowled()) + "\0", print_writers);
+						}
+					}
+				} else {
+					// PLAYER DID NOT PLAY
+					HeadToHeadPlayer matchReference = matchWiseH2H_Last.get(matchKey).get(0);
+					row_id++;
+
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "*ACTIVE SET 1\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data*FUNCTION*Grid*num_row SET " + row_id + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Griff_Data$Select_Highlight"
+							+ "*FUNCTION*Omo*vis_con SET 0 \0", print_writers);
+
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$txt_MatchNumber"
+							+ "*GEOM*TEXT SET " + matchReference.getMatchFileName().replace(".json", "").replaceAll("MATCH 0+(\\d+)", "MATCH $1") + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$VersusTeam$"
+							+ "txt_TeamName*GEOM*TEXT SET " + matchReference.getOpponentTeam().getTeamName4().substring(0, 3) + "\0", print_writers);
+
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+							+ "txt_NotOutStar*GEOM*TEXT SET \0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+							+ "txt_Runs*GEOM*TEXT SET " + "DNP" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$Data$Line" + row_id + "$Dehighlight$ScoreGrp$"
+							+ "txtBalls*GEOM*TEXT SET \0", print_writers);
+				}
+			}
 			
 			boc_size = row_id;
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LOF$All$All$Side" + WhichSide + "$Griff$PositionY*TRANSFORMATION*POSITION*Y SET " 
@@ -26325,7 +26506,7 @@ public class InfobarGfx
 				SB_Position_H = "525";
 				SB_Position_W = "285.0";
 				break;
-			case "BAT_GRIFF": case "BALL_GRIFF":
+			case "BAT_GRIFF": case "BALL_GRIFF": case "BAT_LAST_FIVE_MATCHES": case "BALL_LAST_FIVE_MATCHES":
 				SB_Position_W = "285.0";
 				if(boc_size > 10) {
 					SB_Position_H = String.valueOf((650 + (49*(boc_size-11))));

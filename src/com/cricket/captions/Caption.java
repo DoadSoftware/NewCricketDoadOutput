@@ -460,6 +460,7 @@ public class Caption
 					Integer.valueOf(whatToProcess.split(",")[1]));
 				break;
 			case "Alt_F1": // BatGriff
+				
 				switch (config.getBroadcaster().toUpperCase()) {
 				case Constants.BENGAL_T20: case Constants.NPL: case Constants.MPL:case Constants.LEGENDS: case Constants.ASSAM:
 				case Constants.APL: case Constants.T20_MUMBAI: case Constants.AFG_T20: case Constants.ODISHA:
@@ -475,7 +476,7 @@ public class Caption
 				case Constants.ISPL_S4:
 					this_infobarGfx.whichInning = Integer.valueOf(whatToProcess.split(",")[1]);
 					this_infobarGfx.FirstPlayerId = Integer.valueOf(whatToProcess.split(",")[2]);
-					this_infobarGfx.infobar.setLof_section("BAT_GRIFF");
+					this_infobarGfx.infobar.setLof_section(whatToProcess.split(",")[3]);
 					
 					status = this_infobarGfx.populatelofSection(print_writers, matchAllData, whichSide);
 					break;
@@ -500,7 +501,7 @@ public class Caption
 				case Constants.ISPL_S4:
 					this_infobarGfx.whichInning = Integer.valueOf(whatToProcess.split(",")[1]);
 					this_infobarGfx.FirstPlayerId = Integer.valueOf(whatToProcess.split(",")[2]);
-					this_infobarGfx.infobar.setLof_section("BALL_GRIFF");
+					this_infobarGfx.infobar.setLof_section(whatToProcess.split(",")[3]);
 					
 					status = this_infobarGfx.populatelofSection(print_writers, matchAllData, whichSide);
 					break;
