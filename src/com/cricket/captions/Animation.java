@@ -374,7 +374,6 @@ public class Animation
 				
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Essentials", "START");
 				processAnimation(Constants.FRONT, print_writers, "anim_Infobar$In_Out$Ident", "START");
-				
 				processAnimation(Constants.FRONT, print_writers, "Loop", "START");
 				
 				this.infobar.setInfobar_on_screen(true);
@@ -415,7 +414,18 @@ public class Animation
 					infobar.setRight_bottom_play(false);
 				}
 				break;
-				
+			case "Alt_s":
+				if(infobar.isStars_on_screen() == false) {
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Stars", "START");
+					infobar.setStars_on_screen(true);
+					
+				}else {
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Stars", "CONTINUE");
+					TimeUnit.MILLISECONDS.sleep(1000);
+					processAnimation(Constants.FRONT, print_writers, "anim_Infobar$Stars", "SHOW 0.0");
+					infobar.setStars_on_screen(false);
+				}
+				break;
 			case "i":
 				if(infobar.isFreeHit_on_screen() == false) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Disruptive$BaseIn$noname*TEXTURE*IMAGE SET " 

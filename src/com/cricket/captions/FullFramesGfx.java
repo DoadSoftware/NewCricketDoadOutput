@@ -46859,11 +46859,15 @@ public class FullFramesGfx
 			break;	
 		case "m":
 			//header
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Base$select_Base" + 
+					"*FUNCTION*Omo*vis_con SET 0\0", print_writers);
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchId$Main$Header$Side" + WhichSide + 
 					"$txt_SubHeader*GEOM*TEXT SET "+ matchAllData.getSetup().getMatchIdent() +"\0", print_writers);
 			break;
 		case "Control_Alt_k":
 			//header
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchIdImage$Base$select_Base" + 
+					"*FUNCTION*Omo*vis_con SET 0\0", print_writers);
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_MatchIdImage$Main$Header$txt_SubHeader"
 					+ "*GEOM*TEXT SET "+ matchAllData.getSetup().getMatchIdent() +"\0", print_writers);
 			break;	

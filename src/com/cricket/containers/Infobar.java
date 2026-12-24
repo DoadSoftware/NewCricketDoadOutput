@@ -28,6 +28,7 @@ public class Infobar {
 	private boolean freeHit_on_screen = false;
 	private boolean forced_powerplay_out = false;
 	private boolean superOverThisOverOnScreen = false;
+	private boolean stars_on_screen = false;
 	
 	private int player_id,omo_value,omo_value_bat,infobar_photo_omo;
 	
@@ -453,6 +454,12 @@ public class Infobar {
 	}
 	public void setLast_special_header_section(String last_special_header_section) {
 		this.last_special_header_section = last_special_header_section;
+	}
+	public boolean isStars_on_screen() {
+		return stars_on_screen;
+	}
+	public void setStars_on_screen(boolean stars_on_screen) {
+		this.stars_on_screen = stars_on_screen;
 	}
 	
 }
